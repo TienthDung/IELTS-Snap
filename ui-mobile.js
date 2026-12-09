@@ -415,6 +415,168 @@
         document.getElementById('mobile-dock-search').addEventListener('click', triggerMobileFind);
         document.getElementById('mobile-dock-search-study').addEventListener('click', triggerMobileFind);
 
+        /* ---------- Mobile Home Orb: Nhấn giữ hiện 3 bong bóng Gooey (#460) ---------- */
+        const homeWrap = document.getElementById('home-orb-wrap');
+        const homeBtn = document.getElementById('mobile-dock-home');
+        const homeLayer = document.getElementById('home-goo-layer');
+
+        if (homeWrap && homeBtn && homeLayer) {
+            const homeBlobs = Array.from(homeWrap.querySelectorAll('.home-goo-bb:not(.is-fab)'));
+            const homeFabBlob = homeWrap.querySelector('.home-goo-bb.is-fab');
+            const homeActs = Array.from(homeWrap.querySelectorAll('.home-goo-a'));
+            const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const R = 92;
+            const angles = [-94, -63, -32]; // Bung lên cao hơn thanh dock để không bị đè
+
+            angles.forEach((deg, i) => {
+                if (!homeActs[i]) return;
+                const rad = (deg * Math.PI) / 180;
+                homeActs[i].dataset.x = `${(Math.cos(rad) * R).toFixed(1)}px`;
+                homeActs[i].dataset.y = `${(Math.sin(rad) * R).toFixed(1)}px`;
+            });
+
+            let gooOpen = false;
+            let holdTimer = 0;
+            let openedByHold = false;
+            let suppressNextClick = false;
+            let hoveredActIdx = -1;
+
+            const setGooFilter = () => {
+                // Giữ nguyên bề mặt kính lỏng trong suốt (không dùng SVG feColorMatrix làm đục kính)
+                homeLayer.style.filter = '';
+            };
+
+            const squishFab = (k) => {
+                if (rm || !homeFabBlob || !homeFabBlob.animate) return;
+                homeFabBlob.animate(
+                    [
+                        { transform: 'scale(1)' },
+                        { transform: `scale(${k})`, offset: 0.3 },
+                        { transform: 'scale(1.06)', offset: 0.65 },
+                        { transform: 'scale(1)' },
+                    ],
+                    { duration: 520, easing: 'ease-out' }
+                );
+            };
+
+            const setHomeGooOpen = (open) => {
+                if (gooOpen === open) return;
+                gooOpen = open;
+                setGooFilter(open);
+                homeWrap.classList.toggle('is-open', open);
+                homeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+                homeBlobs.forEach((bb, i) => {
+                    const tx = open && homeActs[i] ? homeActs[i].dataset.x : '0px';
+                    const ty = open && homeActs[i] ? homeActs[i].dataset.y : '0px';
+                    bb.style.setProperty('--htx', tx);
+                    bb.style.setProperty('--hty', ty);
+                    bb.classList.remove('is-hov');
+                });
+
+                homeActs.forEach((a) => {
+                    a.style.setProperty('--htx', open ? a.dataset.x : '0px');
+                    a.style.setProperty('--hty', open ? a.dataset.y : '0px');
+                    a.tabIndex = open ? 0 : -1;
+                });
+
+                hoveredActIdx = -1;
+                squishFab(open ? 0.86 : 0.92);
+            };
+
+            const findHoveredAct = (clientX, clientY) => {
+                for (let i = 0; i < homeActs.length; i++) {
+                    const rect = homeActs[i].getBoundingClientRect();
+                    const cx = rect.left + rect.width / 2;
+                    const cy = rect.top + rect.height / 2;
+                    if (Math.hypot(clientX - cx, clientY - cy) <= 32) return i;
+                }
+                return -1;
+            };
+
+            homeBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+
+            homeBtn.addEventListener('pointerdown', (e) => {
+                if (!isMobile() || e.button > 0) return;
+                clearTimeout(holdTimer);
+                openedByHold = false;
+                suppressNextClick = false;
+
+                holdTimer = setTimeout(() => {
+                    openedByHold = true;
+                    suppressNextClick = true;
+                    setHomeGooOpen(true);
+                }, 340);
+            });
+
+            window.addEventListener(
+                'pointermove',
+                (e) => {
+                    if (!openedByHold || !gooOpen) return;
+                    const idx = findHoveredAct(e.clientX, e.clientY);
+                    if (idx !== hoveredActIdx) {
+                        hoveredActIdx = idx;
+                        homeBlobs.forEach((bb, k) => bb.classList.toggle('is-hov', k === idx));
+                    }
+                },
+                { passive: true }
+            );
+
+            window.addEventListener('pointerup', (e) => {
+                clearTimeout(holdTimer);
+                if (!openedByHold) return;
+                openedByHold = false;
+
+                const idx = findHoveredAct(e.clientX, e.clientY);
+                if (idx >= 0 && homeActs[idx]) {
+                    const href = homeActs[idx].getAttribute('href');
+                    setHomeGooOpen(false);
+                    if (href) window.location.href = href;
+                }
+            });
+
+            window.addEventListener('pointercancel', () => {
+                clearTimeout(holdTimer);
+                openedByHold = false;
+            });
+
+            homeBtn.addEventListener('click', (e) => {
+                if (!isMobile()) return;
+                if (suppressNextClick) {
+                    e.preventDefault();
+                    suppressNextClick = false;
+                    return;
+                }
+                if (gooOpen) {
+                    e.preventDefault();
+                    setHomeGooOpen(false);
+                }
+            });
+
+            homeActs.forEach((a, i) => {
+                a.addEventListener('pointerenter', () => {
+                    if (gooOpen && homeBlobs[i]) homeBlobs[i].classList.add('is-hov');
+                });
+                a.addEventListener('pointerleave', () => {
+                    if (homeBlobs[i]) homeBlobs[i].classList.remove('is-hov');
+                });
+            });
+
+            document.addEventListener('pointerdown', (e) => {
+                if (gooOpen && !homeWrap.contains(e.target)) {
+                    setHomeGooOpen(false);
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (gooOpen && e.key === 'Escape') {
+                    e.preventDefault();
+                    setHomeGooOpen(false);
+                    homeBtn.focus({ preventScroll: true });
+                }
+            });
+        }
+
         /* ---------- Mobile Touch Swipe cho Flashcard (trượt theo tay + Next/Prev) ---------- */
         const fcArea = document.getElementById('flashcard-click-area');
         let touchStartX = 0;

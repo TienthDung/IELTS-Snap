@@ -1,0 +1,806 @@
+/* ==========================================================================
+   IELTS SNAP — OFFICIAL MINIMALIST LANDING PAGE
+   Apple Design · Liquid Glass · Inspired by IELTS Snap Icon (Navy & Gold)
+   ========================================================================== */
+
+:root {
+    /* Bảng màu lấy cảm hứng trực tiếp từ logo IELTS Snap Icon.webp (Dịu mắt Light Mode) */
+    --lp-bg: #ebe8e1;
+    --lp-bg-elevated: #f7f5f0;
+    --lp-navy: #0e1d34;
+    --lp-navy-soft: rgba(14, 29, 52, 0.06);
+    --lp-gold: #b68b3c;
+    --lp-gold-bright: #cfa454;
+    --lp-gold-soft: rgba(182, 139, 60, 0.12);
+
+    --lp-ink: #0e1d34;
+    --lp-ink-2: #4b5565;
+    --lp-ink-3: #7d8696;
+
+    /* Vật liệu Apple Liquid Glass */
+    --lp-glass: rgba(255, 255, 255, 0.68);
+    --lp-glass-strong: rgba(255, 255, 255, 0.86);
+    --lp-glass-hover: rgba(255, 255, 255, 0.94);
+    --lp-border: rgba(255, 255, 255, 0.85);
+    --lp-border-outer: rgba(14, 29, 52, 0.08);
+    --lp-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        inset 0 -1px 0 rgba(14, 29, 52, 0.04);
+    --lp-shadow: 0 16px 40px -14px rgba(14, 29, 52, 0.08),
+        0 2px 10px -2px rgba(14, 29, 52, 0.04);
+    --lp-shadow-hover: 0 28px 60px -16px rgba(14, 29, 52, 0.14),
+        0 6px 18px -4px rgba(14, 29, 52, 0.06);
+
+    --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --radius-xl: 30px;
+    --radius-pill: 999px;
+}
+
+/* Dark Mode đồng bộ với localStorage của toàn bộ dự án */
+[data-theme="dark"] {
+    --lp-bg: #0c0f15;
+    --lp-bg-elevated: #141923;
+    --lp-navy: #f3f5f9;
+    --lp-navy-soft: rgba(255, 255, 255, 0.07);
+    --lp-gold: #d4aa5a;
+    --lp-gold-bright: #e4be74;
+    --lp-gold-soft: rgba(212, 170, 90, 0.16);
+
+    --lp-ink: #f3f5f9;
+    --lp-ink-2: #a8b1c0;
+    --lp-ink-3: #6e7787;
+
+    --lp-glass: rgba(22, 27, 37, 0.72);
+    --lp-glass-strong: rgba(26, 32, 44, 0.86);
+    --lp-glass-hover: rgba(33, 40, 54, 0.94);
+    --lp-border: rgba(255, 255, 255, 0.11);
+    --lp-border-outer: rgba(255, 255, 255, 0.06);
+    --lp-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+    --lp-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.52),
+        0 2px 10px -2px rgba(0, 0, 0, 0.35);
+    --lp-shadow-hover: 0 32px 68px -16px rgba(0, 0, 0, 0.68),
+        0 6px 20px -4px rgba(0, 0, 0, 0.45);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+[role="button"],
+[tabindex] {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+    outline: none;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+    background-color: var(--lp-bg);
+    color: var(--lp-ink);
+    min-height: 100vh;
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================================================
+   NỀN KHUẾCH TÁN KÍNH LỎNG (SUBTLE NAVY & GOLD AMBIENT)
+   ========================================================================== */
+.lp-ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background:
+        radial-gradient(110% 85% at 16% 8%, #f3efe6 0%, transparent 56%),
+        radial-gradient(95% 80% at 86% 16%, #e3e8ee 0%, transparent 54%),
+        linear-gradient(180deg, #edeae3 0%, #e4e1d9 100%);
+}
+
+.lp-ambient::after {
+    content: "";
+    position: absolute;
+    inset: -18%;
+    pointer-events: none;
+    background:
+        radial-gradient(42% 36% at 28% 30%, rgba(182, 139, 60, 0.09) 0%, transparent 72%),
+        radial-gradient(46% 40% at 74% 64%, rgba(56, 86, 130, 0.09) 0%, transparent 72%),
+        radial-gradient(34% 30% at 52% 18%, rgba(255, 255, 255, 0.35) 0%, transparent 70%);
+    animation: lpDayVeil 26s ease-in-out infinite alternate;
+    transition: opacity 0.5s ease;
+}
+
+[data-theme="dark"] .lp-ambient {
+    background: radial-gradient(circle at 50% 0%, #131926 0%, var(--lp-bg) 70%);
+}
+
+[data-theme="dark"] .lp-ambient::after {
+    opacity: 0;
+}
+
+.lp-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(88px);
+    opacity: 0.85;
+    will-change: transform;
+    animation: lpFloat 22s ease-in-out infinite alternate;
+}
+
+.lp-orb-1 {
+    width: 580px;
+    height: 580px;
+    top: -170px;
+    left: -100px;
+    background: radial-gradient(circle, rgba(48, 76, 120, 0.14), transparent 70%);
+}
+
+.lp-orb-2 {
+    width: 540px;
+    height: 540px;
+    top: 6%;
+    right: -130px;
+    background: radial-gradient(circle, rgba(182, 139, 60, 0.18), transparent 70%);
+    animation-delay: -8s;
+}
+
+.lp-orb-3 {
+    width: 500px;
+    height: 500px;
+    bottom: -170px;
+    left: 34%;
+    background: radial-gradient(circle, rgba(58, 126, 94, 0.12), transparent 70%);
+    animation-delay: -15s;
+}
+
+[data-theme="dark"] .lp-orb-1 {
+    background: radial-gradient(circle, rgba(96, 132, 196, 0.14), transparent 70%);
+}
+
+[data-theme="dark"] .lp-orb-2 {
+    background: radial-gradient(circle, rgba(212, 170, 90, 0.12), transparent 70%);
+}
+
+[data-theme="dark"] .lp-orb-3 {
+    background: radial-gradient(circle, rgba(48, 209, 88, 0.07), transparent 70%);
+}
+
+@keyframes lpFloat {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate3d(26px, -22px, 0) scale(1.06);
+    }
+}
+
+@keyframes lpDayVeil {
+    0% {
+        transform: translate3d(-2%, -1%, 0) scale(1);
+    }
+
+    100% {
+        transform: translate3d(3%, 2%, 0) scale(1.05);
+    }
+}
+
+/* ==========================================================================
+   HIỆU ỨNG SAO BĂNG RƠI (CHỈ HIỂN THỊ Ở DARK MODE)
+   ========================================================================== */
+.lp-night-sky {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    overflow: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+[data-theme="dark"] .lp-night-sky {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lp-twinkle {
+    position: absolute;
+    left: var(--x, 50%);
+    top: var(--y, 20%);
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: rgba(243, 245, 249, 0.78);
+    box-shadow: 0 0 6px rgba(212, 170, 90, 0.45);
+    animation: lpTwinkle 3.4s ease-in-out var(--d, 0s) infinite;
+}
+
+@keyframes lpTwinkle {
+    0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 0.95;
+        transform: scale(1.3);
+    }
+}
+
+.lp-meteor {
+    position: absolute;
+    left: var(--mx, 50%);
+    top: var(--my, 0%);
+    width: var(--ml, 120px);
+    height: 1.5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(212, 170, 90, 0.58) 55%, rgba(255, 255, 255, 0.96) 100%);
+    transform-origin: right center;
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: lpMeteor var(--mt, 5s) linear var(--md, 0s) infinite;
+}
+
+.lp-meteor::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    top: 50%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 10px 2px rgba(212, 170, 90, 0.75);
+    transform: translateY(-50%);
+}
+
+@keyframes lpMeteor {
+    0% {
+        opacity: 0;
+        transform: rotate(135deg) translateX(0);
+    }
+
+    5% {
+        opacity: 1;
+    }
+
+    28% {
+        opacity: 0.9;
+    }
+
+    38%, 100% {
+        opacity: 0;
+        transform: rotate(135deg) translateX(-560px);
+    }
+}
+
+/* ==========================================================================
+   STAGGER HERO ENTRANCE ANIMATION
+   ========================================================================== */
+.stagger {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+    animation: staggerReveal 0.85s var(--spring) forwards;
+    animation-delay: calc(80ms + var(--s, 0) * 95ms);
+}
+
+@keyframes staggerReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stagger {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+
+    .lp-orb {
+        animation: none;
+    }
+}
+
+/* ==========================================================================
+   SHELL & APPLE FLOATING LIQUID GLASS NAV
+   ========================================================================== */
+.lp-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 24px 56px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.lp-nav {
+    position: sticky;
+    top: 16px;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 12px 8px 14px;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.38) 100%);
+    backdrop-filter: blur(24px) saturate(200%);
+    -webkit-backdrop-filter: blur(24px) saturate(200%);
+    border: 1px solid var(--lp-border);
+    box-shadow: var(--lp-highlight), 0 12px 32px -12px rgba(14, 29, 52, 0.1);
+}
+
+[data-theme="dark"] .lp-nav {
+    background: linear-gradient(180deg, rgba(24, 30, 42, 0.68) 0%, rgba(16, 20, 29, 0.54) 100%);
+}
+
+.lp-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.lp-logo-img {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    object-fit: cover;
+    box-shadow: 0 2px 8px rgba(14, 29, 52, 0.12);
+}
+
+.lp-wordmark {
+    font-size: 1.02rem;
+    letter-spacing: -0.025em;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.lp-wordmark strong {
+    font-weight: 700;
+    color: var(--lp-navy);
+}
+
+.lp-wordmark span {
+    font-weight: 500;
+    color: var(--lp-gold);
+}
+
+.lp-theme-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--lp-border);
+    background: var(--lp-glass-strong);
+    color: var(--lp-ink-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.92rem;
+    box-shadow: var(--lp-highlight), 0 4px 12px rgba(14, 29, 52, 0.06);
+    transition: transform 0.3s var(--elastic), color 0.2s ease, background-color 0.2s ease;
+}
+
+.lp-theme-btn:hover {
+    color: var(--lp-gold);
+    transform: scale(1.06);
+}
+
+.lp-theme-btn:active {
+    transform: scale(0.92);
+}
+
+/* ==========================================================================
+   HERO SECTION (APPLE KEYNOTE MINIMALISM)
+   ========================================================================== */
+.lp-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 64px 0 40px;
+}
+
+.lp-hero {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 58px;
+}
+
+.lp-emblem-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 14px 6px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--lp-glass-strong);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--lp-border);
+    box-shadow: var(--lp-highlight), 0 8px 24px -10px rgba(14, 29, 52, 0.1);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--lp-ink-2);
+    margin-bottom: 26px;
+}
+
+.lp-emblem-pill img {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    object-fit: cover;
+}
+
+.lp-emblem-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--lp-gold);
+}
+
+.lp-hero h1 {
+    font-size: clamp(2.6rem, 6.2vw, 4.4rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1.06;
+    color: var(--lp-ink);
+    margin-bottom: 20px;
+}
+
+.lp-hero-accent {
+    background: linear-gradient(115deg, var(--lp-navy) 15%, var(--lp-gold) 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.lp-hero-sub {
+    font-size: clamp(1rem, 2vw, 1.18rem);
+    color: var(--lp-ink-2);
+    max-width: 540px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.lp-hero-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.lp-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 26px;
+    border-radius: var(--radius-pill);
+    background: var(--lp-navy);
+    color: #ffffff;
+    font-size: 0.94rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    box-shadow: 0 12px 28px -8px rgba(14, 29, 52, 0.34);
+    transition: transform 0.34s var(--elastic), box-shadow 0.28s var(--spring), background-color 0.2s ease;
+}
+
+[data-theme="dark"] .lp-btn-primary {
+    color: #0c0f15;
+    box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+}
+
+.lp-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px -10px rgba(14, 29, 52, 0.42);
+}
+
+.lp-btn-primary:active {
+    transform: scale(0.96);
+}
+
+.lp-btn-primary i {
+    font-size: 0.82rem;
+    transition: transform 0.3s var(--elastic);
+}
+
+.lp-btn-primary:hover i {
+    transform: translateX(3px);
+}
+
+.lp-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: var(--radius-pill);
+    background: var(--lp-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--lp-border);
+    box-shadow: var(--lp-highlight), 0 6px 18px -8px rgba(14, 29, 52, 0.08);
+    color: var(--lp-ink);
+    font-size: 0.94rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.34s var(--elastic), background-color 0.2s ease;
+}
+
+.lp-btn-ghost:hover {
+    background: var(--lp-glass-hover);
+    transform: translateY(-2px);
+}
+
+.lp-btn-ghost:active {
+    transform: scale(0.96);
+}
+
+/* ==========================================================================
+   3 MODULE BOX PANELS TINH GỌN (KHÔNG ICON · MŨI TÊN NẢY ĐÀN HỒI)
+   ========================================================================== */
+.lp-modules {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.module-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+    min-height: 228px;
+    padding: 24px 26px;
+    border-radius: 26px;
+    background: var(--lp-glass);
+    backdrop-filter: blur(30px) saturate(190%);
+    -webkit-backdrop-filter: blur(30px) saturate(190%);
+    border: 1px solid var(--lp-border);
+    box-shadow: var(--lp-highlight), var(--lp-shadow), 0 0 0 0.5px var(--lp-border-outer);
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+    transition:
+        transform 0.42s var(--elastic),
+        background-color 0.24s ease,
+        box-shadow 0.36s var(--spring),
+        border-color 0.24s ease;
+}
+
+.module-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0) 55%);
+    pointer-events: none;
+}
+
+[data-theme="dark"] .module-panel::before {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 55%);
+}
+
+.module-panel:hover {
+    transform: translateY(-5px);
+    background: var(--lp-glass-hover);
+    border-color: rgba(182, 139, 60, 0.34);
+    box-shadow: var(--lp-highlight), var(--lp-shadow-hover), 0 0 0 0.5px rgba(182, 139, 60, 0.2);
+}
+
+.module-panel:active {
+    transform: scale(0.975);
+    transition-duration: 0.12s;
+}
+
+.panel-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.panel-index {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--lp-ink-3);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--lp-navy-soft);
+    margin-bottom: 14px;
+}
+
+.panel-index.is-ready {
+    color: var(--lp-gold);
+    background: var(--lp-gold-soft);
+}
+
+.panel-head h2 {
+    font-size: 1.48rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--lp-ink);
+    margin-bottom: 8px;
+}
+
+.panel-head p {
+    font-size: 0.9rem;
+    line-height: 1.56;
+    color: var(--lp-ink-2);
+}
+
+.panel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.panel-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.panel-tag {
+    font-size: 0.73rem;
+    font-weight: 500;
+    color: var(--lp-ink-3);
+    background: var(--lp-navy-soft);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+}
+
+.panel-arrow {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--lp-navy-soft);
+    color: var(--lp-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.86rem;
+    transition:
+        transform 0.48s cubic-bezier(0.34, 1.85, 0.64, 1),
+        background-color 0.24s ease,
+        color 0.24s ease,
+        box-shadow 0.28s ease;
+}
+
+.panel-arrow i {
+    transition: transform 0.46s cubic-bezier(0.34, 1.9, 0.64, 1);
+}
+
+.module-panel:hover .panel-arrow {
+    background: var(--lp-navy);
+    color: #ffffff;
+    transform: translateX(4px) scale(1.1);
+    box-shadow: 0 8px 18px -6px rgba(14, 29, 52, 0.36);
+}
+
+.module-panel:hover .panel-arrow i {
+    transform: translateX(2px);
+}
+
+/* Hiệu ứng nảy đàn hồi khi bấm vào card / mũi tên */
+.module-panel:active .panel-arrow {
+    background: var(--lp-gold);
+    color: #ffffff;
+    transform: translateX(10px) scale(0.86);
+    transition-duration: 0.1s;
+}
+
+.module-panel:active .panel-arrow i {
+    transform: translateX(4px);
+    transition-duration: 0.1s;
+}
+
+[data-theme="dark"] .module-panel:hover .panel-arrow {
+    color: #0c0f15;
+    box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .module-panel:active .panel-arrow {
+    color: #0c0f15;
+}
+
+/* ==========================================================================
+   MINIMAL FOOTER
+   ========================================================================== */
+.lp-footer {
+    margin-top: 52px;
+    padding-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.8rem;
+    color: var(--lp-ink-3);
+}
+
+.lp-footer img {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    opacity: 0.85;
+}
+
+/* ==========================================================================
+   RESPONSIVE MOBILE
+   ========================================================================== */
+@media (max-width: 900px) {
+    .lp-modules {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .module-panel {
+        min-height: 220px;
+        padding: 24px;
+    }
+}
+
+@media (max-width: 720px) {
+    .lp-shell {
+        padding: 12px 16px calc(36px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .lp-nav {
+        top: 10px;
+        padding: 7px 10px 7px 12px;
+    }
+
+    .lp-main {
+        padding: 40px 0 24px;
+    }
+
+    .lp-hero {
+        margin-bottom: 38px;
+    }
+
+    .lp-hero h1 {
+        font-size: 2.35rem;
+    }
+
+    .lp-hero-sub {
+        font-size: 0.96rem;
+        margin-bottom: 24px;
+    }
+
+    .lp-hero-actions {
+        width: 100%;
+    }
+
+    .lp-btn-primary,
+    .lp-btn-ghost {
+        width: 100%;
+        justify-content: center;
+    }
+}
