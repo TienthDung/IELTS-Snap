@@ -306,7 +306,7 @@
         document.addEventListener('click', (e) => {
             if (!isMobile() || !App.state.searchOpen) return;
             if (
-                e.target.closest('#search-shell') ||
+                e.target.closest('#search-anchor') ||
                 e.target.closest('#mobile-dock-search') ||
                 e.target.closest('#mobile-dock-search-study')
             ) {
@@ -319,7 +319,7 @@
 
         brandTitle.addEventListener('click', () => {
             if (!isMobile()) return;
-            if (App.state.activeBoxKey) App.navigateToDashboard(false);
+            if (App.state.activeBoxKey || App.state.settingsOpen) App.navigateToDashboard(false);
             else window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
@@ -331,8 +331,12 @@
             clearTimeout(latestOpenTimer);
 
             if (target === 'home') {
-                closeMobileSearch(true);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                if (App.state.settingsOpen) {
+                    App.navigateToDashboard(false);
+                } else {
+                    closeMobileSearch(true);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
             } else if (target === 'latest') {
                 if (App.state.boxes.length > 0) {
                     // Cho hiệu ứng trượt phóng to Liquid Glass hoàn tất nhịp trượt trước khi mở Box
@@ -342,9 +346,11 @@
                 } else {
                     App.showToast('No vocabulary box available to study.');
                     latestOpenTimer = setTimeout(() => {
-                        dashboardDock.setActiveIndex(0, true);
+                        dashboardDock.setActiveIndex(App.state.settingsOpen ? 2 : 0, true);
                     }, 240);
                 }
+            } else if (target === 'settings') {
+                App.openSettings();
             }
         });
 
@@ -374,6 +380,13 @@
 
         App.on('view:dashboard', () => {
             dashboardDock.setActiveIndex(0, false);
+            syncDockVisibility();
+        });
+
+        App.on('view:settings', () => {
+            if (dashboardDock.activeIndex !== 2) {
+                dashboardDock.setActiveIndex(2, false);
+            }
             syncDockVisibility();
         });
 

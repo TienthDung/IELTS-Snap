@@ -21,6 +21,7 @@
         const searchInput = document.getElementById('global-search');
         const backBtn = document.getElementById('btn-back');
         const brandTitle = document.getElementById('brand-title');
+        const settingsBtn = document.getElementById('btn-settings-desktop');
         const desktopIndicator = document.getElementById('segment-indicator');
 
         /* ---------- Desktop Expandable Find Bar ---------- */
@@ -71,7 +72,7 @@
 
         document.addEventListener('click', (e) => {
             if (!isDesktop() || !App.state.searchOpen) return;
-            if (e.target.closest('#search-shell')) return;
+            if (e.target.closest('#search-anchor')) return;
             if (!searchInput.value.trim()) {
                 closeDesktopSearch(false);
             }
@@ -85,9 +86,17 @@
 
         const goHomeDesktop = () => {
             if (!isDesktop()) return;
-            if (App.state.activeBoxKey) App.navigateToDashboard(false);
+            if (App.state.activeBoxKey || App.state.settingsOpen) App.navigateToDashboard(false);
             else window.scrollTo({ top: 0, behavior: 'smooth' });
         };
+
+        if (settingsBtn) {
+            settingsBtn.addEventListener('click', () => {
+                if (!isDesktop()) return;
+                if (App.state.settingsOpen) App.navigateToDashboard(false);
+                else App.openSettings();
+            });
+        }
 
         brandTitle.addEventListener('click', goHomeDesktop);
         brandTitle.addEventListener('keydown', (e) => {
