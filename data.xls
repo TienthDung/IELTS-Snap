@@ -27,3 +27,35 @@ id	term	partOfSpeech	meaning	example	synonyms	date
 26	relative expense	noun phrase	chi phí tương đối cao	European producers struggle to compete due to the relative expense of local production compared to Asia.	comparative cost, higher expenditure	09.12.2026
 27	annual global production	noun phrase	sản lượng toàn cầu hằng năm	A World Bank report estimates that annual global production of seaweed could reach 500 million dry tons by 2050.	yearly worldwide output, global annual yield	09.12.2026
 28	boost the world's food supply	collocation	gia tăng nguồn cung lương thực thế giới	Reaching the 500-million-ton target would boost the world's food supply by roughly ten percent.	increase global food availability, expand food reserves	09.12.2026
+
+id	term	partOfSpeech	meaning	example	synonyms	date
+1	closely related to	adjective phrase	có họ hàng gần với	Genetic studies reveal that sloths are more closely related to anteaters than to armadillos.	kin to, allied with, connected to	08.12.2026
+2	distantly related	collocation	có họ hàng xa	Although the two sloth families are only distantly related, they share remarkably similar physical traits.	remotely linked, far removed	08.12.2026
+3	resemble each other	verb phrase	trông giống nhau	Despite evolving along separate paths, two-toed and three-toed sloths closely resemble each other.	look alike, bear a similarity	08.12.2026
+4	grip branches firmly	collocation	bám chặt vào cành cây	Long curved claws allow arboreal mammals to grip branches firmly even while fast asleep.	hold tightly onto branches, grasp limbs securely	08.12.2026
+5	provide camouflage	collocation	tạo lớp ngụy trang	Green algae growing in a sloth's damp fur help provide camouflage among tropical forest leaves.	offer concealment, disguise	08.12.2026
+6	strict herbivores	noun phrase	động vật ăn thực vật hoàn toàn	Unlike two-toed sloths that occasionally eat insects, three-toed sloths are strict herbivores.	exclusive plant-eaters, pure vegetarians	08.12.2026
+7	grow continuously	collocation	mọc liên tục, phát triển không ngừng	Because their teeth lack protective enamel, they must grow continuously throughout the animal's lifespan.	develop constantly, lengthen endlessly	08.12.2026
+8	compensate for	verb phrase	bù đắp cho	Continuous tooth growth helps compensate for the gradual wear caused by chewing fibrous leaves.	make up for, offset, counterbalance	08.12.2026
+9	tough foliage	collocation	tán lá dai, cứng	Digesting tough foliage requires specialized stomach bacteria and a slow fermentation process.	fibrous leaves, coarse vegetation	08.12.2026
+10	slow metabolism	collocation	quá trình trao đổi chất chậm	Sloths can survive on a low-energy leaf diet largely because of their exceptionally slow metabolism.	low metabolic rate, sluggish energy burn	08.12.2026
+11	empty their bowels	collocation	bài tiết, đi tiêu	Because digestion takes days, sloths climb down from the canopy to empty their bowels roughly once a week.	defecate, excrete waste	08.12.2026
+12	vulnerable to predators	collocation	dễ bị tổn thương trước kẻ săn mồi	While moving slowly on the forest floor, sloths become highly vulnerable to predators.	exposed to hunters, defenceless against attacks	08.12.2026
+13	fluctuate with	verb phrase	dao động theo, thay đổi theo	Unable to shiver for warmth, a sloth allows its body temperature to fluctuate with the surrounding air.	vary according to, rise and fall with	08.12.2026
+14	regulate body temperature	collocation	điều hòa thân nhiệt	Canopy animals often shift between sunlit branches and shade to regulate body temperature.	control internal heat, maintain thermal balance	08.12.2026
+15	widespread species	collocation	loài phân bố rộng rãi	The brown-throated sloth is the most widespread species, inhabiting forests from Honduras to Bolivia.	common organism, broadly distributed animal	08.12.2026
+16	at altitudes of up to	prepositional phrase	ở độ cao lên tới	Though typically found in lowland rainforests, these mammals have been recorded at altitudes of up to 2,400 metres.	at elevations reaching, as high as	08.12.2026
+17	overlap with	verb phrase	chồng lấn với, giao nhau với	In north-eastern South America, the habitat of the brown-throated sloth happens to overlap with that of a closely related species.	coincide with, intersect with	08.12.2026
+18	exposed to the sun	collocation	tiếp xúc trực tiếp với ánh nắng mặt trời	Sloths often rest in upper canopy branches exposed to the sun to absorb external warmth.	unshaded, open to sunlight	08.12.2026
+19	nocturnal animal	collocation	động vật hoạt động về đêm	Hoffmann's two-toed sloth is a larger nocturnal animal that forages mainly after sunset.	night-active creature, nighttime species	08.12.2026
+20	separate population	collocation	quần thể tách biệt	In addition to Central American habitats, a separate population lives east of the Andes in Peru and Bolivia.	isolated group, distinct community	08.12.2026
+21	recognised as	verb phrase	được công nhận là	Living exclusively on a tiny Panamanian island, the pygmy sloth was only recognised as a distinct species in 2001.	identified as, classified as, acknowledged as	08.12.2026
+22	of particular concern	prepositional phrase	đặc biệt đáng lo ngại	Among the six surviving sloth species, two are of particular concern to international conservationists.	especially worrying, of major alarm	08.12.2026
+23	critically endangered	collocation	cực kỳ nguy cấp	With only around one hundred individuals remaining, the pygmy sloth is listed as critically endangered.	facing imminent extinction, severely threatened	08.12.2026
+24	disturbed by human activity	collocation	bị xáo trộn bởi hoạt động của con người	Fragile island ecosystems are increasingly being disturbed by human activity and tourism.	disrupted by people, altered by human interference	08.12.2026
+25	continuing deforestation	collocation	nạn phá rừng tiếp diễn	Coastal forest habitats in eastern Brazil have shrunk dramatically due to continuing deforestation.	ongoing forest clearance, persistent logging	08.12.2026
+26	urban sprawl	noun phrase	sự mở rộng đô thị tự phát	Agricultural expansion, cattle ranching, and urban sprawl remain major drivers of wildlife habitat loss.	uncontrolled city growth, suburban expansion	08.12.2026
+27	principal cause of	collocation	nguyên nhân chính của	Habitat destruction is widely regarded as the principal cause of the maned sloth's rapid population decline.	main reason for, primary driver of	08.12.2026
+28	captured in the wild	collocation	bị đánh bắt ngoài tự nhiên	Illegal wildlife trafficking remains a serious threat, with hundreds of sloths captured in the wild and sold abroad.	trapped in nature, taken from natural habitats	08.12.2026
+29	for commercial purposes	prepositional phrase	vì mục đích thương mại	Customs records show that hundreds of wild animals were imported into the country for commercial purposes.	for profit, for trade, for business gain	08.12.2026
+30	protective plastic covers	noun phrase	lớp vỏ nhựa bảo vệ	Conservationists persuaded utility companies to fit protective plastic covers over exposed overhead power lines.	insulating shields, safety casings	08.12.2026

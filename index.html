@@ -1,17 +1,24 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>IELTS Snap — IELTS Collocations & Phrases</title>
+    <title>IELTS Snap — IELTS Phrases & Collocations</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
     <!-- Hỗ trợ đọc cả file .xls/.xlsx nhị phân lẫn TSV UTF-8 -->
     <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+    <!-- Tách riêng Core Engine, Desktop UI/UX và Mobile UI/UX -->
     <script src="app.js" defer></script>
+    <script src="ui-desktop.js" defer></script>
+    <script src="ui-mobile.js" defer></script>
+
+    <link rel="icon" href="IELTS Snap Icon.webp" type="image/png">
+
+
 </head>
 
 <body>
@@ -26,25 +33,23 @@
         <!-- Thanh điều hướng kính nổi -->
         <header class="glass-nav" id="top-nav">
             <div class="nav-left">
-                <button id="btn-back" class="glass-btn btn-subtle hidden" type="button"
-                    aria-label="Quay lại danh sách ngày">
+                <button id="btn-back" class="glass-btn btn-subtle hidden" type="button" aria-label="Back to all days">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="15 18 9 12 15 6"></polyline>
                     </svg>
-                    <span>Tất cả ngày</span>
                 </button>
-                <div class="brand" id="brand-title" role="button" tabindex="0" aria-label="Về trang chủ">
+                <div class="brand" id="brand-title" role="button" tabindex="0" aria-label="Go to home">
                     <span class="brand-name">IELTS Snap</span>
                     <span class="brand-divider"></span>
-                    <span class="brand-sub">IELTS Collocations & Phrases</span>
+                    <span class="brand-sub">Phrases & Collocations</span>
                 </div>
             </div>
 
-            <!-- Thanh Find trượt ngang từ icon kính lúp -->
+            <!-- Thanh Find trượt ngang (Desktop: phải -> trái | Mobile: trái -> phải) -->
             <div class="nav-actions">
                 <div class="search-expandable" id="search-shell">
-                    <button id="btn-search-toggle" class="search-toggle-btn" type="button" aria-label="Tìm kiếm cụm từ"
+                    <button id="btn-search-toggle" class="search-toggle-btn" type="button" aria-label="Search phrases"
                         aria-expanded="false" aria-controls="global-search">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -55,9 +60,9 @@
 
                     <div class="search-field-wrap">
                         <input type="search" id="global-search" class="search-input"
-                            placeholder="Tìm cụm từ, nghĩa, paraphrase hoặc ngày..." autocomplete="off"
+                            placeholder="Search phrases, meanings, paraphrases, or date..." autocomplete="off"
                             spellcheck="false" />
-                        <button id="btn-search-close" class="search-close-btn" type="button" aria-label="Đóng tìm kiếm">
+                        <button id="btn-search-close" class="search-close-btn" type="button" aria-label="Close search">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -80,17 +85,48 @@
                     <div class="hero-metrics glass-panel">
                         <div class="metric-item">
                             <span class="metric-value" id="stat-total">0</span>
-                            <span class="metric-label">Tổng cụm từ</span>
+                            <span class="metric-label">Total Phrases</span>
                         </div>
                         <div class="metric-sep"></div>
                         <div class="metric-item">
                             <span class="metric-value" id="stat-boxes">0</span>
-                            <span class="metric-label">Box theo ngày</span>
+                            <span class="metric-label">Daily Boxes</span>
                         </div>
                         <div class="metric-sep"></div>
                         <div class="metric-item">
                             <span class="metric-value" id="stat-mastered">0%</span>
-                            <span class="metric-label">Đã thuộc</span>
+                            <span class="metric-label">Mastered</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thanh công cụ sắp xếp Box theo ngày / số lượng -->
+                <div class="boxes-toolbar" id="boxes-toolbar">
+                    <div class="sort-dropdown" id="sort-dropdown">
+                        <button class="sort-trigger glass-btn btn-subtle" id="sort-trigger" type="button"
+                            aria-haspopup="listbox" aria-expanded="false">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <line x1="6" y1="12" x2="18" y2="12"></line>
+                                <line x1="9" y1="18" x2="15" y2="18"></line>
+                            </svg>
+                            <span id="sort-label">Date: Newest First</span>
+                            <svg class="sort-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                        <div class="sort-menu glass-panel hidden" id="sort-menu" role="listbox"
+                            aria-label="Sort boxes">
+                            <button class="sort-option active" data-sort="date-desc" role="option" aria-selected="true"
+                                type="button">Date: Newest First</button>
+                            <button class="sort-option" data-sort="date-asc" role="option" aria-selected="false"
+                                type="button">Date: Oldest First</button>
+                            <button class="sort-option" data-sort="count-desc" role="option" aria-selected="false"
+                                type="button">Phrases: High to Low</button>
+                            <button class="sort-option" data-sort="count-asc" role="option" aria-selected="false"
+                                type="button">Phrases: Low to High</button>
                         </div>
                     </div>
                 </div>
@@ -106,18 +142,17 @@
             <section id="view-study" class="view-section hidden">
                 <div class="study-header">
                     <div>
-                        <div class="study-date-badge" id="study-date-label"></div>
                         <h2 id="study-box-title"></h2>
                         <p id="study-box-meta" class="muted-text"></p>
                     </div>
 
-                    <!-- Apple Segmented Control (Desktop / Tablet) -->
+                    <!-- Apple Segmented Control (Desktop Mode) -->
                     <div class="segmented-control glass-panel" role="tablist">
                         <div class="segment-indicator" id="segment-indicator"></div>
-                        <button class="segment-btn active" data-mode="flashcard" role="tab" type="button">Thẻ
-                            nhớ</button>
-                        <button class="segment-btn" data-mode="list" role="tab" type="button">Danh sách</button>
-                        <button class="segment-btn" data-mode="context" role="tab" type="button">Ngữ cảnh</button>
+                        <button class="segment-btn active" data-mode="flashcard" role="tab"
+                            type="button">Flashcards</button>
+                        <button class="segment-btn" data-mode="list" role="tab" type="button">List</button>
+                        <button class="segment-btn" data-mode="context" role="tab" type="button">Context</button>
                     </div>
                 </div>
 
@@ -129,7 +164,7 @@
                             <div class="progress-track">
                                 <div class="progress-fill" id="fc-progress-fill"></div>
                             </div>
-                            <span id="fc-status-tag" class="card-state-tag">Chưa đánh dấu</span>
+                            <span id="fc-status-tag" class="card-state-tag">Unmarked</span>
                         </div>
 
                         <div class="flashcard-perspective" id="flashcard-click-area">
@@ -139,7 +174,7 @@
                                     <div class="card-top-row">
                                         <span class="pos-pill" id="fc-pos"></span>
                                         <button class="glass-icon-btn" id="fc-speak" type="button"
-                                            title="Nghe phát âm (Anh - Anh)" aria-label="Phát âm">
+                                            title="Listen (UK English)" aria-label="Pronounce">
                                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
                                                 stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
                                                 stroke-linejoin="round">
@@ -152,7 +187,7 @@
                                     <div class="card-center">
                                         <h3 class="term-display" id="fc-term"></h3>
                                     </div>
-                                    <div class="card-bottom-hint">Chạm vào thẻ để lật xem nghĩa</div>
+                                    <div class="card-bottom-hint">Tap card to flip for meaning</div>
                                 </div>
 
                                 <!-- Mặt sau -->
@@ -163,15 +198,15 @@
                                     </div>
                                     <div class="card-back-body">
                                         <div class="detail-block">
-                                            <span class="detail-label">Nghĩa tiếng Việt</span>
+                                            <span class="detail-label">Meaning</span>
                                             <p class="meaning-display" id="fc-meaning"></p>
                                         </div>
                                         <div class="detail-block">
-                                            <span class="detail-label">Ngữ cảnh IELTS Reading</span>
+                                            <span class="detail-label">Context</span>
                                             <p class="example-display" id="fc-example"></p>
                                         </div>
                                         <div class="detail-block" id="fc-synonyms-wrap">
-                                            <span class="detail-label">Từ đồng nghĩa / Paraphrase</span>
+                                            <span class="detail-label">Synonyms / Paraphrases</span>
                                             <div class="synonyms-list" id="fc-synonyms"></div>
                                         </div>
                                     </div>
@@ -180,14 +215,14 @@
                         </div>
 
                         <div class="flashcard-controls">
-                            <button id="fc-prev" class="glass-btn btn-subtle" type="button">Trước</button>
+                            <button id="fc-prev" class="glass-btn btn-subtle" type="button">Previous</button>
                             <div class="review-actions">
-                                <button id="fc-mark-review" class="glass-btn btn-review" type="button">Cần ôn
-                                    lại</button>
-                                <button id="fc-mark-mastered" class="glass-btn btn-mastered" type="button">Đã
-                                    thuộc</button>
+                                <button id="fc-mark-review" class="glass-btn btn-review" type="button">Needs
+                                    Review</button>
+                                <button id="fc-mark-mastered" class="glass-btn btn-mastered"
+                                    type="button">Mastered</button>
                             </div>
-                            <button id="fc-next" class="glass-btn btn-subtle" type="button">Tiếp theo</button>
+                            <button id="fc-next" class="glass-btn btn-subtle" type="button">Next</button>
                         </div>
                     </div>
                 </div>
@@ -196,14 +231,14 @@
                 <div id="mode-list" class="study-mode hidden">
                     <div class="list-toolbar">
                         <div class="filter-pills">
-                            <button class="filter-pill active" data-filter="all" type="button">Tất cả</button>
-                            <button class="filter-pill" data-filter="review" type="button">Cần ôn lại</button>
-                            <button class="filter-pill" data-filter="mastered" type="button">Đã thuộc</button>
+                            <button class="filter-pill active" data-filter="all" type="button">All</button>
+                            <button class="filter-pill" data-filter="review" type="button">Needs Review</button>
+                            <button class="filter-pill" data-filter="mastered" type="button">Mastered</button>
                         </div>
                         <label class="toggle-switch">
                             <input type="checkbox" id="toggle-blur-meaning" />
                             <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                            <span class="toggle-label">Che nghĩa để tự nhẩm</span>
+                            <span class="toggle-label">Blur meanings to self-test</span>
                         </label>
                     </div>
                     <div id="vocab-list-container" class="vocab-list"></div>
@@ -214,16 +249,16 @@
                     <div class="quiz-container glass-panel">
                         <div class="quiz-top">
                             <span id="quiz-progress">0 / 0</span>
-                            <span id="quiz-score" class="score-pill">Đúng: 0</span>
+                            <span id="quiz-score" class="score-pill">Correct: 0</span>
                         </div>
-                        <p class="quiz-instruction">Chọn cụm từ phù hợp nhất với câu trích IELTS Reading:</p>
+                        <p class="quiz-instruction">Choose the best phrase for this IELTS Reading sentence:</p>
                         <blockquote class="quiz-sentence" id="quiz-sentence"></blockquote>
                         <p class="quiz-hint" id="quiz-hint"></p>
                         <div class="quiz-options" id="quiz-options"></div>
                         <div class="quiz-footer">
                             <span id="quiz-feedback" class="quiz-feedback"></span>
-                            <button id="quiz-next" class="glass-btn btn-primary hidden" type="button">Câu tiếp
-                                theo</button>
+                            <button id="quiz-next" class="glass-btn btn-primary hidden" type="button">Next
+                                Question</button>
                         </div>
                     </div>
                 </div>
@@ -231,12 +266,13 @@
         </main>
     </div>
 
-    <!-- APPLE DESIGN MOBILE FLOATING LIQUID GLASS NAVIGATOR -->
-    <nav class="apple-mobile-nav" aria-label="Điều hướng di động">
-        <!-- Trạng thái 1: Khi đang ở Dashboard -->
+    <!-- APPLE iOS 27 LIQUID GLASS MOBILE FLOATING NAVIGATOR -->
+    <nav class="apple-mobile-nav" aria-label="Mobile navigation">
+        <!-- Trạng thái 1: Dashboard Dock (có Liquid Glass Indicator trượt + phóng to) -->
         <div class="mobile-dock-group" id="mobile-dock-dashboard">
-            <div class="mobile-dock-pill">
-                <button class="mobile-dock-tab active" data-mobile-nav="home" type="button">
+            <div class="mobile-dock-pill has-indicator" id="mobile-pill-dashboard" role="tablist">
+                <div class="mobile-dock-indicator" id="mobile-dashboard-indicator" aria-hidden="true"></div>
+                <button class="mobile-dock-tab active" data-mobile-nav="home" role="tab" type="button">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
                         stroke-linecap="round" stroke-linejoin="round">
                         <rect x="3" y="3" width="7" height="7" rx="1.8"></rect>
@@ -244,18 +280,18 @@
                         <rect x="3" y="14" width="7" height="7" rx="1.8"></rect>
                         <rect x="14" y="14" width="7" height="7" rx="1.8"></rect>
                     </svg>
-                    <span>Kho từ</span>
+                    <span>Library</span>
                 </button>
-                <button class="mobile-dock-tab" data-mobile-nav="latest" type="button">
+                <button class="mobile-dock-tab" data-mobile-nav="latest" role="tab" type="button">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
                         stroke-linecap="round" stroke-linejoin="round">
                         <rect x="2" y="5" width="20" height="14" rx="3"></rect>
                         <line x1="2" y1="10" x2="22" y2="10"></line>
                     </svg>
-                    <span>Học ngay</span>
+                    <span>Study Now</span>
                 </button>
             </div>
-            <button class="mobile-dock-orb" id="mobile-dock-search" type="button" aria-label="Tìm kiếm">
+            <button class="mobile-dock-orb" id="mobile-dock-search" type="button" aria-label="Search">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="7"></circle>
@@ -264,24 +300,24 @@
             </button>
         </div>
 
-        <!-- Trạng thái 2: Khi đang ở màn hình học (Study View) -->
+        <!-- Trạng thái 2: Study Dock (có Liquid Glass Indicator trượt + phóng to) -->
         <div class="mobile-dock-group hidden" id="mobile-dock-study">
-            <button class="mobile-dock-orb" id="mobile-dock-back" type="button" aria-label="Quay lại kho từ">
+            <button class="mobile-dock-orb" id="mobile-dock-back" type="button" aria-label="Back to library">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
                     stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="15 18 9 12 15 6"></polyline>
                 </svg>
             </button>
 
-            <div class="mobile-dock-pill has-indicator" role="tablist">
-                <div class="mobile-dock-indicator" id="mobile-segment-indicator"></div>
+            <div class="mobile-dock-pill has-indicator" id="mobile-pill-study" role="tablist">
+                <div class="mobile-dock-indicator" id="mobile-segment-indicator" aria-hidden="true"></div>
                 <button class="mobile-dock-tab active" data-mode="flashcard" role="tab" type="button">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
                         stroke-linecap="round" stroke-linejoin="round">
                         <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
                         <path d="M7 9h4"></path>
                     </svg>
-                    <span>Thẻ nhớ</span>
+                    <span>Flashcards</span>
                 </button>
                 <button class="mobile-dock-tab" data-mode="list" role="tab" type="button">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
@@ -293,7 +329,7 @@
                         <circle cx="4" cy="12" r="1"></circle>
                         <circle cx="4" cy="18" r="1"></circle>
                     </svg>
-                    <span>Danh sách</span>
+                    <span>List</span>
                 </button>
                 <button class="mobile-dock-tab" data-mode="context" role="tab" type="button">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
@@ -301,11 +337,11 @@
                         <path d="M12 20h9"></path>
                         <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
                     </svg>
-                    <span>Ngữ cảnh</span>
+                    <span>Context</span>
                 </button>
             </div>
 
-            <button class="mobile-dock-orb" id="mobile-dock-search-study" type="button" aria-label="Tìm kiếm">
+            <button class="mobile-dock-orb" id="mobile-dock-search-study" type="button" aria-label="Search">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="7"></circle>

@@ -4,32 +4,35 @@
    ========================================================================== */
 
 :root {
-    /* Bảng màu trung tính hiện đại, tuyệt đối không neon */
-    --bg-base: #eef2f6;
-    --text-primary: #1d1d1f;
-    --text-secondary: #515154;
-    --text-muted: #86868b;
+    /* Hệ màu Black & White tối giản · Box xám trắng nhẹ */
+    --bg-base: #ffffff;
+    --bg-surface: #f5f5f7;
 
-    /* Vật liệu kính lỏng (Liquid Glass) */
-    --glass-bg: rgba(255, 255, 255, 0.56);
-    --glass-bg-strong: rgba(255, 255, 255, 0.74);
-    --glass-bg-hover: rgba(255, 255, 255, 0.72);
-    --glass-border: rgba(255, 255, 255, 0.72);
-    --glass-border-outer: rgba(15, 23, 42, 0.06);
-    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.25);
-    --glass-shadow: 0 12px 36px -10px rgba(15, 23, 42, 0.08),
-        0 2px 8px -2px rgba(15, 23, 42, 0.04);
-    --glass-shadow-hover: 0 20px 48px -12px rgba(15, 23, 42, 0.12),
-        0 4px 12px -2px rgba(15, 23, 42, 0.05);
+    --text-primary: #111111;
+    --text-secondary: #4a4a4f;
+    --text-muted: #787880;
 
-    /* Điểm nhấn Apple System tinh tế */
-    --accent: #0071e3;
-    --accent-soft: rgba(0, 113, 227, 0.1);
-    --success: #248a3d;
-    --success-soft: rgba(36, 138, 61, 0.11);
-    --warning: #b25000;
-    --warning-soft: rgba(178, 80, 0, 0.1);
+    /* Vật liệu kính lỏng & Box xám trắng nhẹ */
+    --glass-bg: rgba(245, 245, 247, 0.84);
+    --glass-bg-strong: rgba(247, 247, 249, 0.92);
+    --glass-bg-hover: rgba(238, 238, 242, 0.96);
+    --glass-border: rgba(255, 255, 255, 0.88);
+    --glass-border-outer: rgba(17, 17, 17, 0.08);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        inset 0 -1px 0 rgba(17, 17, 17, 0.04);
+    --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.07),
+        0 2px 8px -2px rgba(0, 0, 0, 0.04);
+    --glass-shadow-hover: 0 18px 42px -12px rgba(0, 0, 0, 0.11),
+        0 4px 12px -2px rgba(0, 0, 0, 0.06);
+
+    /* Điểm nhấn tối giản: Đen/Trắng chủ đạo + Xanh lá nhạt & màu ngữ nghĩa tinh tế */
+    --accent: #1f7a3f;
+    --accent-soft: rgba(52, 199, 89, 0.12);
+    --green-light: #34c759;
+    --success: #1f7a3f;
+    --success-soft: rgba(52, 199, 89, 0.14);
+    --warning: #b45309;
+    --warning-soft: rgba(245, 158, 11, 0.13);
 
     /* Đường cong vật lý nhấn & thả tự nhiên */
     --spring-snappy: cubic-bezier(0.22, 1, 0.36, 1);
@@ -71,14 +74,14 @@ body {
     inset: 0;
     z-index: -1;
     overflow: hidden;
-    background: linear-gradient(145deg, #f4f6f9 0%, #e7edf5 50%, #eef1f5 100%);
+    background: linear-gradient(145deg, #ffffff 0%, #f7f7f9 55%, #ffffff 100%);
 }
 
 .ambient-orb {
     position: absolute;
     border-radius: 50%;
     filter: blur(88px);
-    opacity: 0.72;
+    opacity: 0.6;
     will-change: transform;
     animation: floatAmbient 26s ease-in-out infinite alternate;
 }
@@ -88,7 +91,7 @@ body {
     height: 540px;
     top: -140px;
     left: -80px;
-    background: radial-gradient(circle, rgba(196, 217, 240, 0.85), rgba(219, 230, 244, 0));
+    background: radial-gradient(circle, rgba(220, 220, 226, 0.72), rgba(220, 220, 226, 0));
 }
 
 .orb-2 {
@@ -96,7 +99,7 @@ body {
     height: 600px;
     right: -120px;
     top: 12%;
-    background: radial-gradient(circle, rgba(215, 222, 234, 0.9), rgba(235, 239, 245, 0));
+    background: radial-gradient(circle, rgba(206, 238, 217, 0.65), rgba(206, 238, 217, 0));
     animation-delay: -9s;
 }
 
@@ -105,7 +108,7 @@ body {
     height: 520px;
     bottom: -160px;
     left: 34%;
-    background: radial-gradient(circle, rgba(206, 224, 232, 0.72), rgba(232, 238, 244, 0));
+    background: radial-gradient(circle, rgba(218, 232, 224, 0.55), rgba(218, 232, 224, 0));
     animation-delay: -16s;
 }
 
@@ -172,14 +175,14 @@ body {
 }
 
 .glass-btn.btn-primary {
-    background: rgba(29, 29, 31, 0.88);
+    background: #111111;
     color: #ffffff;
     border-color: rgba(255, 255, 255, 0.18);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 22px rgba(29, 29, 31, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 22px rgba(17, 17, 17, 0.18);
 }
 
 .glass-btn.btn-primary:hover {
-    background: rgba(29, 29, 31, 0.96);
+    background: #27272a;
 }
 
 .glass-btn.btn-subtle {
@@ -195,21 +198,21 @@ body {
 .glass-btn.btn-mastered {
     color: var(--success);
     background: var(--success-soft);
-    border-color: rgba(36, 138, 61, 0.18);
+    border-color: rgba(52, 199, 89, 0.24);
 }
 
 .glass-btn.btn-mastered:hover {
-    background: rgba(36, 138, 61, 0.17);
+    background: rgba(52, 199, 89, 0.22);
 }
 
 .glass-btn.btn-review {
     color: var(--warning);
     background: var(--warning-soft);
-    border-color: rgba(178, 80, 0, 0.18);
+    border-color: rgba(245, 158, 11, 0.24);
 }
 
 .glass-btn.btn-review:hover {
-    background: rgba(178, 80, 0, 0.16);
+    background: rgba(245, 158, 11, 0.2);
 }
 
 .glass-icon-btn {
@@ -324,9 +327,9 @@ body {
 
 .search-expandable.is-open {
     width: 340px;
-    background: rgba(255, 255, 255, 0.88);
-    border-color: rgba(0, 113, 227, 0.32);
-    box-shadow: var(--glass-highlight), 0 0 0 4px rgba(0, 113, 227, 0.09), 0 10px 26px rgba(15, 23, 42, 0.07);
+    background: rgba(255, 255, 255, 0.94);
+    border-color: rgba(17, 17, 17, 0.22);
+    box-shadow: var(--glass-highlight), 0 0 0 4px rgba(17, 17, 17, 0.06), 0 10px 26px rgba(0, 0, 0, 0.07);
 }
 
 .search-toggle-btn {
@@ -494,6 +497,91 @@ body {
     background: rgba(29, 29, 31, 0.09);
 }
 
+/* Thanh sắp xếp Box (Sort Dropdown) */
+.boxes-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.sort-dropdown {
+    position: relative;
+    z-index: 30;
+}
+
+.sort-trigger {
+    padding: 8px 14px;
+    font-size: 0.84rem;
+    gap: 8px;
+}
+
+.sort-chevron {
+    transition: transform 0.28s var(--spring-snappy);
+}
+
+.sort-dropdown.is-open .sort-chevron {
+    transform: rotate(180deg);
+}
+
+.sort-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 210px;
+    padding: 6px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transform-origin: top right;
+    animation: sortReveal 0.24s var(--spring-snappy);
+}
+
+@keyframes sortReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.sort-option {
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.sort-option:hover {
+    background: rgba(17, 17, 17, 0.05);
+    color: var(--text-primary);
+}
+
+.sort-option.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+}
+
 /* Lưới các Date Box */
 .boxes-grid {
     display: grid;
@@ -571,9 +659,9 @@ body {
     border-radius: var(--radius-pill);
     font-size: 0.78rem;
     font-weight: 600;
-    background: rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.88);
     color: var(--text-secondary);
-    border: 1px solid rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(17, 17, 17, 0.07);
     white-space: nowrap;
 }
 
@@ -587,7 +675,7 @@ body {
 .preview-chip {
     font-size: 0.78rem;
     color: var(--text-secondary);
-    background: rgba(29, 29, 31, 0.045);
+    background: rgba(17, 17, 17, 0.05);
     padding: 4px 10px;
     border-radius: var(--radius-pill);
     max-width: 100%;
@@ -614,7 +702,7 @@ body {
     width: 100%;
     height: 5px;
     border-radius: var(--radius-pill);
-    background: rgba(29, 29, 31, 0.08);
+    background: rgba(17, 17, 17, 0.09);
     overflow: hidden;
 }
 
@@ -622,7 +710,7 @@ body {
     height: 100%;
     width: 0%;
     border-radius: var(--radius-pill);
-    background: var(--text-primary);
+    background: linear-gradient(90deg, #34c759 0%, #248a47 100%);
     transition: width 0.55s var(--spring-snappy);
 }
 
@@ -760,6 +848,8 @@ body {
     perspective: 1400px;
     cursor: pointer;
     margin-bottom: 24px;
+    touch-action: pan-y;
+    will-change: transform;
 }
 
 .flashcard {
@@ -788,7 +878,7 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background: rgba(255, 255, 255, 0.64);
+    background: rgba(245, 245, 247, 0.9);
 }
 
 .card-back {
@@ -873,8 +963,8 @@ body {
 }
 
 .highlight-term {
-    background: rgba(0, 113, 227, 0.12);
-    color: #0055ad;
+    background: rgba(52, 199, 89, 0.15);
+    color: #1b6e38;
     padding: 1px 6px;
     border-radius: 6px;
     font-weight: 600;
@@ -982,7 +1072,7 @@ body {
 }
 
 .toggle-switch input:checked+.toggle-track {
-    background: var(--text-primary);
+    background: var(--green-light);
 }
 
 .toggle-switch input:checked+.toggle-track .toggle-thumb {
@@ -1189,7 +1279,7 @@ body {
     border-radius: var(--radius-pill);
     font-size: 0.88rem;
     font-weight: 500;
-    background: rgba(29, 29, 31, 0.88);
+    background: rgba(17, 17, 17, 0.92);
     color: #ffffff;
     border-color: rgba(255, 255, 255, 0.14);
     transition: transform 0.38s var(--spring-elastic), opacity 0.25s ease;
@@ -1207,7 +1297,7 @@ body {
 }
 
 /* ==========================================================================
-   APPLE DESIGN MOBILE FLOATING LIQUID GLASS NAVIGATOR & RESPONSIVE
+   APPLE iOS 27 LIQUID GLASS MOBILE FLOATING NAVIGATOR & RESPONSIVE
    ========================================================================== */
 .apple-mobile-nav {
     display: none;
@@ -1215,21 +1305,31 @@ body {
 
 @media (max-width: 720px) {
     .app-shell {
-        padding: 12px 14px calc(108px + env(safe-area-inset-bottom, 0px));
+        padding: 12px 14px calc(114px + env(safe-area-inset-bottom, 0px));
     }
 
-    /* Top bar tinh gọn như iOS header */
+    /* Top bar kiểu iOS: nút Find bên trái, thương hiệu căn giữa */
     .glass-nav {
+        position: sticky;
         top: 10px;
+        height: 56px;
         border-radius: var(--radius-pill);
-        padding: 8px 10px 8px 16px;
+        padding: 8px;
         margin-bottom: 22px;
+        justify-content: center;
         flex-wrap: nowrap;
-        gap: 10px;
+        gap: 0;
     }
 
     .glass-nav #btn-back {
         display: none !important;
+    }
+
+    .nav-left {
+        justify-content: center;
+        transition:
+            opacity 0.28s ease,
+            transform 0.42s var(--spring-snappy);
     }
 
     .brand-divider,
@@ -1237,21 +1337,39 @@ body {
         display: none;
     }
 
-    /* Khi mở Find trên mobile: trượt mở rộng phủ toàn thanh top bar */
+    /* Nút Find cố định ở bên TRÁI, khi bấm trượt mở mượt từ TRÁI -> PHẢI */
+    .nav-actions {
+        position: absolute;
+        inset: 8px;
+        justify-content: flex-start;
+        pointer-events: none;
+    }
+
+    .search-expandable {
+        pointer-events: auto;
+        width: 40px;
+        height: 40px;
+        transform-origin: left center;
+        transition:
+            width 0.48s var(--spring-snappy),
+            background-color 0.26s ease,
+            border-color 0.26s ease,
+            box-shadow 0.32s ease;
+    }
+
+    .search-field-wrap {
+        transform: translateX(-14px);
+    }
+
     .glass-nav.search-active .nav-left {
-        display: none;
+        opacity: 0;
+        transform: translateX(26px) scale(0.94);
+        pointer-events: none;
     }
 
-    .glass-nav.search-active .nav-actions {
-        width: 100%;
-    }
-
-    .glass-nav.search-active .search-expandable.is-open {
-        width: 100%;
-    }
-
+    .glass-nav.search-active .search-expandable.is-open,
     .search-expandable.is-open {
-        width: min(260px, calc(100vw - 130px));
+        width: 100%;
     }
 
     /* Hero & Metrics tối ưu màn hình dọc */
@@ -1292,7 +1410,7 @@ body {
         border-radius: 24px;
     }
 
-    /* Study header: ẩn segmented control cũ vì đã đưa xuống Apple Floating Dock */
+    /* Study header: ẩn segmented control desktop vì đã dùng Apple Floating Dock */
     .study-header {
         margin-bottom: 20px;
         gap: 10px;
@@ -1376,12 +1494,12 @@ body {
 
     /* Nâng Toast lên trên Floating Dock */
     .toast {
-        bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+        bottom: calc(96px + env(safe-area-inset-bottom, 0px));
         max-width: calc(100vw - 32px);
         text-align: center;
     }
 
-    /* Apple iOS 26 Liquid Glass Floating Dock */
+    /* Apple iOS 27 Liquid Glass Floating Dock */
     .apple-mobile-nav {
         display: flex;
         justify-content: center;
@@ -1427,7 +1545,10 @@ body {
         padding: 4px;
         height: 60px;
         border-radius: var(--radius-pill);
-        background: rgba(255, 255, 255, 0.72);
+        overflow: visible;
+        touch-action: none;
+        user-select: none;
+        background: rgba(255, 255, 255, 0.66);
         backdrop-filter: blur(34px) saturate(210%);
         -webkit-backdrop-filter: blur(34px) saturate(210%);
         border: 1px solid rgba(255, 255, 255, 0.86);
@@ -1438,24 +1559,84 @@ body {
             0 2px 10px rgba(15, 23, 42, 0.06);
     }
 
+    /* Thấu kính Liquid Glass trượt + phóng to vượt viền kiểu iOS 27 */
     .mobile-dock-indicator {
         position: absolute;
         top: 4px;
-        left: 4px;
-        width: calc((100% - 8px) / 3);
+        left: 0;
+        width: var(--ind-w, 0px);
         height: calc(100% - 8px);
         border-radius: var(--radius-pill);
-        background: rgba(255, 255, 255, 0.94);
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.96) 0%,
+            rgba(255, 255, 255, 0.82) 100%
+        );
+        border: 1px solid rgba(255, 255, 255, 0.94);
         box-shadow:
-            0 4px 14px rgba(15, 23, 42, 0.09),
-            inset 0 1px 0 #ffffff;
-        transition: transform 0.38s var(--spring-elastic);
+            inset 0 1.5px 1px rgba(255, 255, 255, 1),
+            inset 0 -1px 2px rgba(15, 23, 42, 0.05),
+            0 4px 14px rgba(15, 23, 42, 0.1);
+        transform: translate3d(var(--ind-x, 4px), 0, 0) scaleX(var(--ind-sx, 1)) scaleY(var(--ind-sy, 1));
+        transform-origin: center center;
+        transition:
+            transform 0.44s var(--spring-elastic),
+            width 0.36s var(--spring-snappy),
+            background 0.22s ease,
+            box-shadow 0.24s ease,
+            backdrop-filter 0.22s ease;
         pointer-events: none;
+        will-change: transform;
+        z-index: 1;
+    }
+
+    /* Vệt khúc xạ ánh sáng trên đỉnh thấu kính kính lỏng */
+    .mobile-dock-indicator::before {
+        content: "";
+        position: absolute;
+        inset: 1px 10px auto 10px;
+        height: 46%;
+        border-radius: var(--radius-pill);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 100%);
+        opacity: 0.65;
+        transition: opacity 0.2s ease;
+        pointer-events: none;
+    }
+
+    /* Khi kéo ngón tay trực tiếp: bám theo ngón tay tức thì (không trễ transition) */
+    .mobile-dock-indicator.is-dragging {
+        transition:
+            background 0.18s ease,
+            box-shadow 0.2s ease;
+    }
+
+    /* Trạng thái phóng to thấu kính Liquid Glass (iOS 27 Magnification Lens) */
+    .mobile-dock-indicator.is-magnifying {
+        z-index: 3;
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.62) 0%,
+            rgba(255, 255, 255, 0.24) 48%,
+            rgba(255, 255, 255, 0.5) 100%
+        );
+        backdrop-filter: blur(6px) saturate(240%) brightness(1.08) contrast(1.06);
+        -webkit-backdrop-filter: blur(6px) saturate(240%) brightness(1.08) contrast(1.06);
+        border: 1px solid rgba(255, 255, 255, 0.98);
+        box-shadow:
+            inset 0 2px 3px rgba(255, 255, 255, 1),
+            inset 0 -2px 5px rgba(17, 17, 17, 0.06),
+            0 16px 34px -4px rgba(15, 23, 42, 0.22),
+            0 4px 12px rgba(15, 23, 42, 0.08),
+            0 0 0 0.5px rgba(255, 255, 255, 0.82);
+    }
+
+    .mobile-dock-indicator.is-magnifying::before {
+        opacity: 1;
     }
 
     .mobile-dock-tab {
         position: relative;
-        z-index: 1;
+        z-index: 2;
         height: 100%;
         border: none;
         background: transparent;
@@ -1471,31 +1652,44 @@ body {
         letter-spacing: -0.01em;
         color: var(--text-muted);
         cursor: pointer;
-        transition: color 0.2s ease, transform 0.24s var(--spring-elastic);
+        transition:
+            color 0.2s ease,
+            transform 0.32s var(--spring-elastic);
         -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-dock-tab svg {
+        transition: transform 0.32s var(--spring-elastic), stroke-width 0.2s ease;
     }
 
     .mobile-dock-tab.active {
         color: var(--text-primary);
     }
 
-    #mobile-dock-dashboard .mobile-dock-tab.active {
-        background: rgba(255, 255, 255, 0.92);
-        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff;
+    .mobile-dock-tab.active svg {
+        color: var(--accent);
     }
 
-    .mobile-dock-tab:active {
-        transform: scale(0.92);
+    /* Nút nằm dưới thấu kính Liquid Glass được phóng to rõ ràng khi trượt qua */
+    .mobile-dock-tab.is-lensed {
+        z-index: 4;
+        color: var(--text-primary);
+        transform: scale(1.16) translateY(-1px);
     }
 
-    /* Detached Glass Orb (Search & Back kiểu iOS 26) */
+    .mobile-dock-tab.is-lensed svg {
+        color: var(--accent);
+        transform: scale(1.08);
+    }
+
+    /* Detached Glass Orb (Search & Back kiểu iOS 27) */
     .mobile-dock-orb {
         flex: 0 0 56px;
         width: 56px;
         height: 56px;
         border-radius: 50%;
-        border: 1px solid rgba(255, 255, 255, 0.86);
-        background: rgba(255, 255, 255, 0.74);
+        border: 1px solid rgba(255, 255, 255, 0.88);
+        background: rgba(255, 255, 255, 0.72);
         backdrop-filter: blur(34px) saturate(210%);
         -webkit-backdrop-filter: blur(34px) saturate(210%);
         color: var(--text-primary);
@@ -1504,14 +1698,18 @@ body {
         justify-content: center;
         cursor: pointer;
         box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.96),
+            inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
             0 14px 32px -8px rgba(15, 23, 42, 0.16),
             0 2px 8px rgba(15, 23, 42, 0.06);
-        transition: transform 0.3s var(--spring-elastic), background-color 0.2s ease;
+        transition: transform 0.34s var(--spring-elastic), background-color 0.2s ease, box-shadow 0.25s ease;
         -webkit-tap-highlight-color: transparent;
     }
 
     .mobile-dock-orb:active {
-        transform: scale(0.9);
+        transform: scale(1.14);
+        background: rgba(255, 255, 255, 0.88);
+        box-shadow:
+            inset 0 2px 2px #ffffff,
+            0 16px 34px -6px rgba(15, 23, 42, 0.2);
     }
 }
