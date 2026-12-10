@@ -1,10 +1,10 @@
 /* ==========================================================================
-   IELTS SNAP — OFFICIAL MINIMALIST LANDING PAGE
-   Apple Design · Liquid Glass · Inspired by IELTS Snap Icon (Navy & Gold)
+   IELTS SNAP â€” OFFICIAL MINIMALIST LANDING PAGE
+   Apple Design Â· Liquid Glass Â· Inspired by IELTS Snap Icon (Navy & Gold)
    ========================================================================== */
 
 :root {
-    /* Bảng màu lấy cảm hứng trực tiếp từ logo IELTS Snap Icon.webp (Dịu mắt Light Mode) */
+    /* Báº£ng mÃ u láº¥y cáº£m há»©ng trá»±c tiáº¿p tá»« logo IELTS Snap Icon.webp (Dá»‹u máº¯t Light Mode) */
     --lp-bg: #ebe8e1;
     --lp-bg-elevated: #f7f5f0;
     --lp-navy: #0e1d34;
@@ -17,7 +17,7 @@
     --lp-ink-2: #4b5565;
     --lp-ink-3: #7d8696;
 
-    /* Vật liệu Apple Liquid Glass */
+    /* Váº­t liá»‡u Apple Liquid Glass */
     --lp-glass: rgba(255, 255, 255, 0.68);
     --lp-glass-strong: rgba(255, 255, 255, 0.86);
     --lp-glass-hover: rgba(255, 255, 255, 0.94);
@@ -36,7 +36,7 @@
     --radius-pill: 999px;
 }
 
-/* Dark Mode đồng bộ với localStorage của toàn bộ dự án */
+/* Dark Mode Ä‘á»“ng bá»™ vá»›i localStorage cá»§a toÃ n bá»™ dá»± Ã¡n */
 [data-theme="dark"] {
     --lp-bg: #0c0f15;
     --lp-bg-elevated: #141923;
@@ -102,7 +102,7 @@ body {
 }
 
 /* ==========================================================================
-   NỀN KHUẾCH TÁN KÍNH LỎNG (SUBTLE NAVY & GOLD AMBIENT)
+   Ná»€N KHUáº¾CH TÃN KÃNH Lá»ŽNG (SUBTLE NAVY & GOLD AMBIENT)
    ========================================================================== */
 .lp-ambient {
     position: fixed;
@@ -204,7 +204,7 @@ body {
 }
 
 /* ==========================================================================
-   HIỆU ỨNG SAO BĂNG RƠI (CHỈ HIỂN THỊ Ở DARK MODE)
+   HIá»†U á»¨NG SAO BÄ‚NG RÆ I (CHá»ˆ HIá»‚N THá»Š á»ž DARK MODE)
    ========================================================================== */
 .lp-night-sky {
     position: absolute;
@@ -473,7 +473,7 @@ body {
     margin-bottom: 20px;
 }
 
-/* Lucian UX/UI Prompt #237 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#237 */
+/* Lucian UX/UI Prompt #237 Â· MIT License (c) 2026 Seokwoooo Â· https://lucianlabs.dev/uxui-prompt/#237 */
 .lp-kinetic-h {
     position: relative;
     min-height: calc(2 * 1.12em + 22px);
@@ -634,7 +634,7 @@ body {
 }
 
 /* ==========================================================================
-   3 MODULE BOX PANELS TINH GỌN (KHÔNG ICON · MŨI TÊN NẢY ĐÀN HỒI)
+   3 MODULE BOX PANELS TINH Gá»ŒN (KHÃ”NG ICON Â· MÅ¨I TÃŠN Náº¢Y ÄÃ€N Há»’I)
    ========================================================================== */
 .lp-modules {
     display: grid;
@@ -807,7 +807,7 @@ body {
     transform: translateX(2px);
 }
 
-/* Hiệu ứng nảy đàn hồi khi bấm vào card / mũi tên */
+/* Hiá»‡u á»©ng náº£y Ä‘Ã n há»“i khi báº¥m vÃ o card / mÅ©i tÃªn */
 .module-panel:active .panel-arrow {
     background: var(--lp-gold);
     color: #ffffff;
@@ -960,7 +960,7 @@ body {
 }
 
 
-/* Lucian UX/UI Prompt #002 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#002 */
+/* Lucian UX/UI Prompt #002 Â· MIT License (c) 2026 Seokwoooo Â· https://lucianlabs.dev/uxui-prompt/#002 */
 .lp-u002 {
     --u2-bg: #0e1d34;
     --u2-fg: #f7f5f0;
@@ -1144,3 +1144,377 @@ body {
         animation: none !important;
     }
 }
+
+
+/* ==========================================================================
+   FLOATING VERTICAL CORNER QUICK NAV TRÃŠN LANDING PAGE (DESKTOP & IPAD >= 721px)
+   ========================================================================== */
+.corner-nav-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: 75;
+    pointer-events: none;
+}
+
+.corner-nav-fab {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    pointer-events: auto;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.2) 100%);
+    backdrop-filter: blur(22px) saturate(195%);
+    -webkit-backdrop-filter: blur(22px) saturate(195%);
+    color: var(--lp-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 14px 32px -10px rgba(14, 29, 52, 0.24);
+    transition: transform 0.36s var(--elastic), background-color 0.22s ease;
+}
+
+.corner-nav-fab:hover {
+    transform: translateY(-2px) scale(1.04);
+}
+
+.corner-nav-fab:active {
+    transform: scale(0.92);
+}
+
+.corner-fab-arrow {
+    font-size: 1.38rem;
+    transition: transform 0.42s var(--elastic);
+}
+
+.corner-nav-wrap.is-open .corner-fab-arrow {
+    transform: rotate(180deg);
+}
+
+.corner-nav-tray {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    width: 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(calc(-50% + 18px)) scale(0.92);
+    transform-origin: center right;
+    transition:
+        opacity 0.22s ease,
+        transform 0.4s var(--elastic),
+        visibility 0s linear 0.22s;
+}
+
+.corner-nav-wrap.is-open .corner-nav-tray {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(-50%) scale(1);
+    transition:
+        opacity 0.24s ease,
+        transform 0.44s var(--elastic),
+        visibility 0s;
+}
+
+.corner-stack-group {
+    width: 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.corner-home-wrap {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+}
+
+.corner-orb-btn {
+    position: relative;
+    z-index: 3;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.76);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.28) 100%);
+    backdrop-filter: blur(22px) saturate(195%);
+    -webkit-backdrop-filter: blur(22px) saturate(195%);
+    color: var(--lp-ink-2);
+    font-size: 1.42rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 14px 30px -10px rgba(14, 29, 52, 0.2);
+    transition: transform 0.34s var(--elastic), color 0.2s ease;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.corner-orb-btn:hover {
+    color: var(--lp-ink);
+    transform: scale(1.05);
+}
+
+.corner-orb-btn.is-current {
+    background: var(--lp-navy);
+    color: var(--lp-bg-elevated);
+    border-color: transparent;
+}
+
+.corner-orb-btn:active {
+    transform: scale(0.92);
+}
+
+.corner-home-wrap.is-hold-open .corner-home-orb {
+    color: var(--lp-ink);
+    transform: scale(0.94);
+}
+
+.corner-home-bubbles {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    z-index: 2;
+}
+
+.corner-bubble-a {
+    position: absolute;
+    left: -28px;
+    top: -28px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.38) 100%);
+    backdrop-filter: blur(20px) saturate(195%);
+    -webkit-backdrop-filter: blur(20px) saturate(195%);
+    color: var(--lp-ink-2);
+    font-size: 1.22rem;
+    text-decoration: none;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.94),
+        0 12px 24px -8px rgba(14, 29, 52, 0.22);
+    transform: translate(var(--cbx, 0px), var(--cby, 0px)) scale(0.45);
+    transition:
+        transform 0.45s cubic-bezier(0.55, -0.35, 0.4, 1),
+        opacity 0.16s ease,
+        visibility 0s linear 0.45s,
+        color 0.2s ease;
+    transition-delay: calc((2 - var(--ci, 0)) * 35ms), 0s, 0s, 0s;
+}
+
+.corner-home-wrap.is-hold-open .corner-bubble-a {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(var(--cbx, 0px), var(--cby, 0px)) scale(1);
+    transition:
+        transform 0.62s cubic-bezier(0.3, 1.45, 0.45, 1),
+        opacity 0.24s ease,
+        visibility 0s,
+        color 0.2s ease;
+    transition-delay: calc(var(--ci, 0) * 45ms), calc(var(--ci, 0) * 45ms + 0.08s), 0s, 0s;
+}
+
+.corner-bubble-a:hover,
+.corner-bubble-a.is-current {
+    color: var(--lp-ink);
+}
+
+.corner-dock-pill {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 76px;
+    padding: 5px;
+    gap: 2px;
+    border-radius: 38px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.3) 100%);
+    backdrop-filter: blur(22px) saturate(195%);
+    -webkit-backdrop-filter: blur(22px) saturate(195%);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 16px 34px -12px rgba(14, 29, 52, 0.2);
+}
+
+.corner-dock-pill .mobile-dock-indicator {
+    position: absolute;
+    left: 5px;
+    right: 5px;
+    top: 0;
+    height: var(--ind-h, 64px);
+    border-radius: 33px;
+    background: rgba(255, 255, 255, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.94);
+    transform: translate3d(0, var(--ind-y, 5px), 0);
+    transition: transform 0.42s var(--elastic), height 0.32s var(--spring);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.corner-dock-pill .mobile-dock-tab {
+    position: relative;
+    z-index: 2;
+    width: 66px;
+    height: 64px;
+    border-radius: 33px;
+    color: var(--lp-ink-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.42rem;
+    text-decoration: none;
+    transition: color 0.22s ease;
+}
+
+.corner-dock-pill .mobile-dock-tab:hover,
+.corner-dock-pill .mobile-dock-tab.active {
+    color: var(--lp-ink);
+}
+
+[data-theme="dark"] .corner-nav-fab,
+[data-theme="dark"] .corner-orb-btn,
+[data-theme="dark"] .corner-bubble-a,
+[data-theme="dark"] .corner-dock-pill {
+    background: linear-gradient(180deg, rgba(32, 37, 48, 0.58) 0%, rgba(20, 24, 32, 0.44) 100%);
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 16px 34px -10px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .corner-dock-pill .mobile-dock-indicator {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.24);
+}
+
+[data-theme="dark"] .corner-orb-btn.is-current {
+    background: #f2f3f7;
+    color: #111318;
+    border-color: transparent;
+}
+
+@media (max-width: 720px) {
+    .corner-nav-wrap {
+        display: none !important;
+    }
+}
+
+/* ==========================================================================
+   IPAD PRO 11-INCH RESPONSIVE (PORTRAIT 834px & LANDSCAPE 1194px)
+   ========================================================================== */
+@media (min-width: 721px) and (max-width: 960px) {
+    /* iPad Pro 11" Dá»c (834 x 1194) */
+    .lp-shell {
+        padding: 20px 26px 40px;
+    }
+
+    .lp-main {
+        padding: 40px 0 28px;
+    }
+
+    .lp-hero {
+        margin-bottom: 38px;
+    }
+
+    .lp-modules {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .module-panel {
+        padding: 18px;
+        border-radius: 22px;
+        gap: 16px;
+        min-height: 290px;
+    }
+
+    .panel-head h2 {
+        font-size: 1.24rem;
+    }
+
+    .panel-head p {
+        font-size: 0.83rem;
+        line-height: 1.5;
+    }
+
+    .u002-btn {
+        height: 46px;
+        padding: 0 6px 0 16px;
+    }
+
+    .u002-txt {
+        font-size: 0.84rem;
+    }
+
+    .u002-orb {
+        width: 34px;
+        height: 34px;
+    }
+
+    .u002-fill {
+        clip-path: circle(17px at calc(100% - 23px) 50%);
+    }
+
+    .module-panel:hover .u002-fill,
+    .module-panel:focus-visible .u002-fill {
+        clip-path: circle(160% at calc(100% - 23px) 50%);
+    }
+}
+
+@media (min-width: 961px) and (max-width: 1220px) {
+    /* iPad Pro 11" Ngang (1194 x 834) */
+    .lp-shell {
+        max-width: 1120px;
+        padding: 18px 28px 32px;
+    }
+
+    .lp-main {
+        padding: 28px 0 20px;
+    }
+
+    .lp-hero {
+        margin-bottom: 32px;
+    }
+
+    .lp-hero h1 {
+        font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+    }
+
+    .lp-modules {
+        gap: 18px;
+    }
+
+    .module-panel {
+        padding: 20px 22px;
+        gap: 16px;
+    }
+}
+

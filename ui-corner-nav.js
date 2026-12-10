@@ -1,0 +1,353 @@
+/**
+ * IELTS SNAP — Floating Vertical Corner Quick Navigator (Desktop & iPad >= 721px)
+ * - Nút tròn trong suốt góc phải dưới (to +50%) với mũi tên lên/xuống
+ * - Khi bấm mũi tên hướng lên: bung khay xếp DỌC gọn gàng sát mép phải, thuần ICON (không chữ):
+ *   + Nút tròn Home (ấn giữ 380ms bung 3 bong bóng icon Reading · Speaking · Writing sang trái; bấm nhanh về Home)
+ *   + Thanh dọc .mobile-dock-pill.has-indicator với kính trượt trục Y tương ứng chế độ Dashboard / Study
+ * - Mũi tên xoay xuống 180deg để bấm ẩn đi.
+ */
+
+(function initCornerNav() {
+    const mobileMQ = window.matchMedia('(max-width: 720px)');
+    const isVisibleViewport = () => !mobileMQ.matches;
+
+    function detectPage() {
+        const path = (window.location.pathname || '').toLowerCase();
+        if (path.includes('reading')) return 'reading';
+        if (path.includes('speaking')) return 'speaking';
+        if (path.includes('writing')) return 'writing';
+        return 'index';
+    }
+
+    const STUDY_MODES_BY_PAGE = {
+        reading: [
+            { mode: 'flashcard', label: 'Flashcards', icon: 'fa-solid fa-layer-group' },
+            { mode: 'list', label: 'List', icon: 'fa-solid fa-list' },
+            { mode: 'context', label: 'Context', icon: 'fa-solid fa-pen' },
+        ],
+        speaking: [
+            { mode: 'flashcard', label: 'Practice', icon: 'fa-solid fa-comments' },
+            { mode: 'list', label: 'List', icon: 'fa-solid fa-list' },
+            { mode: 'context', label: 'Phrases', icon: 'fa-solid fa-wand-magic-sparkles' },
+        ],
+        writing: [
+            { mode: 'flashcard', label: 'Write', icon: 'fa-solid fa-pen-to-square' },
+            { mode: 'list', label: 'Outline', icon: 'fa-solid fa-list-check' },
+            { mode: 'context', label: 'Model', icon: 'fa-solid fa-file-lines' },
+        ],
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const page = detectPage();
+        const App = window.LexiconApp || null;
+        const studyModes = STUDY_MODES_BY_PAGE[page] || null;
+
+        const wrap = document.createElement('aside');
+        wrap.className = 'corner-nav-wrap';
+        wrap.id = 'corner-nav';
+        wrap.setAttribute('aria-label', 'Quick vertical navigation');
+
+        const homeHoldHtml = `
+      <div class="corner-home-wrap" id="corner-home-wrap">
+        <a href="index.html" class="corner-orb-btn corner-home-orb${page === 'index' ? ' is-current' : ''}" id="corner-home-orb" aria-label="Home (Hold for modules)" aria-expanded="false" aria-controls="corner-home-bubbles"${page === 'index' ? ' aria-current="page"' : ''}>
+          <i class="fa-solid fa-house" aria-hidden="true"></i>
+        </a>
+        <div class="corner-home-bubbles" id="corner-home-bubbles" role="group" aria-label="IELTS Modules">
+          <a href="reading.html" class="corner-bubble-a${page === 'reading' ? ' is-current' : ''}" style="--ci:0" aria-label="Reading" tabindex="-1">
+            <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+          </a>
+          <a href="speaking.html" class="corner-bubble-a${page === 'speaking' ? ' is-current' : ''}" style="--ci:1" aria-label="Speaking" tabindex="-1">
+            <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+          </a>
+          <a href="writing.html" class="corner-bubble-a${page === 'writing' ? ' is-current' : ''}" style="--ci:2" aria-label="Writing" tabindex="-1">
+            <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>`;
+
+        let dockStackHtml = '';
+        if (App && studyModes) {
+            const studyTabsHtml = studyModes
+                .map(
+                    (m, idx) => `
+          <button class="mobile-dock-tab${idx === 0 ? ' active' : ''}" data-corner-mode="${m.mode}" type="button" aria-label="${m.label}">
+            <i class="${m.icon}" aria-hidden="true"></i>
+          </button>`
+                )
+                .join('');
+
+            dockStackHtml = `
+        <div class="corner-stack-group" id="corner-dock-dashboard">
+          ${homeHoldHtml}
+          <div class="mobile-dock-pill has-indicator corner-dock-pill" id="corner-pill-dashboard">
+            <div class="mobile-dock-indicator" id="corner-ind-dashboard" aria-hidden="true"></div>
+            <button class="mobile-dock-tab active" data-corner-view="dashboard" type="button" aria-label="Library">
+              <i class="fa-solid fa-folder" aria-hidden="true"></i>
+            </button>
+            <button class="mobile-dock-tab" data-corner-view="study" type="button" aria-label="Study Now">
+              <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+            </button>
+            <button class="mobile-dock-tab" data-corner-view="settings" type="button" aria-label="Settings">
+              <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <div class="corner-stack-group hidden" id="corner-dock-study">
+          <button class="corner-orb-btn corner-back-orb" id="corner-back-btn" type="button" aria-label="Back to Library">
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+          </button>
+          <div class="mobile-dock-pill has-indicator corner-dock-pill" id="corner-pill-study">
+            <div class="mobile-dock-indicator" id="corner-ind-study" aria-hidden="true"></div>
+            ${studyTabsHtml}
+          </div>
+        </div>`;
+        } else {
+            dockStackHtml = `
+        <div class="corner-stack-group" id="corner-dock-landing">
+          ${homeHoldHtml}
+          <div class="mobile-dock-pill has-indicator corner-dock-pill" id="corner-pill-landing">
+            <div class="mobile-dock-indicator" id="corner-ind-landing" aria-hidden="true"></div>
+            <a href="reading.html" class="mobile-dock-tab" aria-label="Reading">
+              <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+            </a>
+            <a href="speaking.html" class="mobile-dock-tab" aria-label="Speaking">
+              <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+            </a>
+            <a href="writing.html" class="mobile-dock-tab" aria-label="Writing">
+              <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>`;
+        }
+
+        wrap.innerHTML = `
+      <div class="corner-nav-tray" id="corner-nav-tray" aria-hidden="true">
+        ${dockStackHtml}
+      </div>
+      <button type="button" class="corner-nav-fab" id="corner-nav-toggle" aria-expanded="false" aria-controls="corner-nav-tray" aria-label="Open quick navigation">
+        <i class="fa-solid fa-chevron-up corner-fab-arrow" aria-hidden="true"></i>
+      </button>
+    `;
+
+        document.body.appendChild(wrap);
+
+        const toggleBtn = document.getElementById('corner-nav-toggle');
+        const tray = document.getElementById('corner-nav-tray');
+        const homeWrap = document.getElementById('corner-home-wrap');
+        const homeOrb = document.getElementById('corner-home-orb');
+        const homeBubbles = Array.from(wrap.querySelectorAll('.corner-bubble-a'));
+        let isOpen = false;
+        let homeMenuOpen = false;
+
+        // Tọa độ 3 bong bóng bung thành vòng cung sang TRÁI nút Home (vì tray nằm ở giữa cạnh phải màn hình)
+        const BUBBLE_RADIUS = 96;
+        [-142, 180, 142].forEach((deg, idx) => {
+            const rad = (deg * Math.PI) / 180;
+            const bx = `${(Math.cos(rad) * BUBBLE_RADIUS).toFixed(1)}px`;
+            const by = `${(Math.sin(rad) * BUBBLE_RADIUS).toFixed(1)}px`;
+            if (homeBubbles[idx]) {
+                homeBubbles[idx].dataset.bx = bx;
+                homeBubbles[idx].dataset.by = by;
+            }
+        });
+
+        function setHomeBubblesOpen(next) {
+            if (!homeWrap || !homeOrb || homeMenuOpen === next) return;
+            homeMenuOpen = next;
+            homeWrap.classList.toggle('is-hold-open', next);
+            homeOrb.setAttribute('aria-expanded', String(next));
+            homeBubbles.forEach((b) => {
+                b.style.setProperty('--cbx', next ? b.dataset.bx : '0px');
+                b.style.setProperty('--cby', next ? b.dataset.by : '0px');
+                b.tabIndex = next ? 0 : -1;
+            });
+        }
+
+        // Cơ chế ấn giữ 380ms trên nút Home
+        if (homeOrb && homeWrap) {
+            let holdTimer = 0;
+            let didHold = false;
+
+            const cancelHold = () => {
+                clearTimeout(holdTimer);
+                holdTimer = 0;
+            };
+
+            homeOrb.addEventListener('pointerdown', (e) => {
+                if (e.button !== 0 && e.pointerType === 'mouse') return;
+                didHold = false;
+                cancelHold();
+                holdTimer = setTimeout(() => {
+                    didHold = true;
+                    setHomeBubblesOpen(!homeMenuOpen);
+                    if (navigator.vibrate) {
+                        try { navigator.vibrate(14); } catch { }
+                    }
+                }, 380);
+            });
+
+            homeOrb.addEventListener('pointerup', cancelHold);
+            homeOrb.addEventListener('pointerleave', cancelHold);
+            homeOrb.addEventListener('pointercancel', cancelHold);
+            homeOrb.addEventListener('contextmenu', (e) => e.preventDefault());
+
+            homeOrb.addEventListener('click', (e) => {
+                if (didHold) {
+                    e.preventDefault();
+                    didHold = false;
+                    return;
+                }
+                if (homeMenuOpen) {
+                    e.preventDefault();
+                    setHomeBubblesOpen(false);
+                }
+            });
+        }
+
+        function moveVerticalIndicator(pillEl, indEl, activeIndex) {
+            if (!pillEl || !indEl) return;
+            const tabs = Array.from(pillEl.querySelectorAll('.mobile-dock-tab'));
+            const tab = tabs[activeIndex];
+            if (!tab) return;
+            tabs.forEach((t, i) => t.classList.toggle('active', i === activeIndex));
+            const y = tab.offsetTop;
+            const h = tab.offsetHeight;
+            if (h > 0) {
+                indEl.style.setProperty('--ind-y', `${y}px`);
+                indEl.style.setProperty('--ind-h', `${h}px`);
+            }
+        }
+
+        function syncCornerIndicators() {
+            if (!isOpen || !isVisibleViewport()) return;
+            if (App && studyModes) {
+                const inStudy = Boolean(App.state.activeBoxKey);
+                const dashRow = document.getElementById('corner-dock-dashboard');
+                const studyRow = document.getElementById('corner-dock-study');
+                if (dashRow) dashRow.classList.toggle('hidden', inStudy);
+                if (studyRow) studyRow.classList.toggle('hidden', !inStudy);
+                if (inStudy) setHomeBubblesOpen(false);
+
+                requestAnimationFrame(() => {
+                    if (inStudy) {
+                        const modes = ['flashcard', 'list', 'context'];
+                        const idx = Math.max(0, modes.indexOf(App.state.studyMode));
+                        moveVerticalIndicator(
+                            document.getElementById('corner-pill-study'),
+                            document.getElementById('corner-ind-study'),
+                            idx
+                        );
+                    } else {
+                        const idx = App.state.settingsOpen ? 2 : 0;
+                        moveVerticalIndicator(
+                            document.getElementById('corner-pill-dashboard'),
+                            document.getElementById('corner-ind-dashboard'),
+                            idx
+                        );
+                    }
+                });
+            } else {
+                // Trên trang chủ index.html: nút Home đang active, ẩn indicator trên pill 3 module
+                const landInd = document.getElementById('corner-ind-landing');
+                if (landInd) landInd.style.opacity = '0';
+            }
+        }
+
+        function setOpen(next) {
+            if (isOpen === next) return;
+            isOpen = next;
+            if (!isOpen) setHomeBubblesOpen(false);
+            wrap.classList.toggle('is-open', isOpen);
+            toggleBtn.setAttribute('aria-expanded', String(isOpen));
+            toggleBtn.setAttribute('aria-label', isOpen ? 'Hide quick navigation' : 'Open quick navigation');
+            tray.setAttribute('aria-hidden', String(!isOpen));
+            if (isOpen) syncCornerIndicators();
+        }
+
+        toggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setOpen(!isOpen);
+        });
+
+        document.addEventListener('pointerdown', (e) => {
+            if (homeMenuOpen && homeWrap && !homeWrap.contains(e.target)) {
+                setHomeBubblesOpen(false);
+            }
+            if (isOpen && !wrap.contains(e.target)) {
+                setOpen(false);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (homeMenuOpen) {
+                    setHomeBubblesOpen(false);
+                } else if (isOpen) {
+                    setOpen(false);
+                    toggleBtn.focus({ preventScroll: true });
+                }
+            }
+        });
+
+        if (App && studyModes) {
+            const dashPill = document.getElementById('corner-pill-dashboard');
+            const studyPill = document.getElementById('corner-pill-study');
+            const backBtn = document.getElementById('corner-back-btn');
+
+            if (dashPill) {
+                dashPill.querySelectorAll('[data-corner-view]').forEach((btn, idx) => {
+                    btn.addEventListener('click', () => {
+                        const view = btn.dataset.cornerView;
+                        moveVerticalIndicator(dashPill, document.getElementById('corner-ind-dashboard'), idx);
+                        if (view === 'dashboard') {
+                            if (App.state.activeBoxKey || App.state.settingsOpen) App.navigateToDashboard(false);
+                            else window.scrollTo({ top: 0, behavior: 'smooth' });
+                        } else if (view === 'study') {
+                            if (App.state.boxes && App.state.boxes.length > 0) {
+                                App.openStudyBox(App.state.boxes[0].dateKey);
+                            } else {
+                                App.showToast('No study items available yet.');
+                            }
+                        } else if (view === 'settings') {
+                            App.openSettings();
+                        }
+                    });
+                });
+            }
+
+            if (studyPill) {
+                studyPill.querySelectorAll('[data-corner-mode]').forEach((btn, idx) => {
+                    btn.addEventListener('click', () => {
+                        moveVerticalIndicator(studyPill, document.getElementById('corner-ind-study'), idx);
+                        App.switchStudyMode(btn.dataset.cornerMode);
+                    });
+                });
+            }
+
+            if (backBtn) {
+                backBtn.addEventListener('click', () => App.navigateToDashboard(false));
+            }
+
+            function revealAndSync() {
+                if (!isVisibleViewport()) return;
+                if (!isOpen) setOpen(true);
+                else syncCornerIndicators();
+            }
+
+            App.on('view:dashboard', revealAndSync);
+            App.on('view:study', revealAndSync);
+            App.on('view:settings', revealAndSync);
+            App.on('mode:change', revealAndSync);
+        }
+
+        // Mặc định hiện navigation bar khi vào trang (Desktop & iPad >= 721px)
+        if (isVisibleViewport()) {
+            requestAnimationFrame(() => setOpen(true));
+        }
+
+        window.addEventListener('resize', () => {
+            if (!isVisibleViewport() && isOpen) setOpen(false);
+            else if (isVisibleViewport() && isOpen) syncCornerIndicators();
+        });
+    });
+})();

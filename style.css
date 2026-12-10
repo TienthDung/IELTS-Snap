@@ -4555,3 +4555,385 @@ body {
         -webkit-backdrop-filter: none;
     }
 }
+
+
+/* ==========================================================================
+   FLOATING VERTICAL CORNER QUICK NAV (DESKTOP & IPAD >= 721px)
+   Nút tròn trong suốt (+50%) mũi tên lên/xuống + khay xếp DỌC thuần icon sát góc phải
+   ========================================================================== */
+.corner-nav-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: 75;
+    pointer-events: none;
+}
+
+.corner-nav-fab {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    pointer-events: auto;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.2) 100%);
+    backdrop-filter: blur(22px) saturate(195%);
+    -webkit-backdrop-filter: blur(22px) saturate(195%);
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 14px 32px -10px rgba(14, 29, 52, 0.24);
+    transition:
+        transform 0.36s var(--spring-elastic),
+        background-color 0.22s ease,
+        box-shadow 0.28s ease;
+}
+
+.corner-nav-fab:hover {
+    transform: translateY(-2px) scale(1.04);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.32) 100%);
+}
+
+.corner-nav-fab:active {
+    transform: scale(0.92);
+}
+
+.corner-fab-arrow {
+    font-size: 1.38rem;
+    transition: transform 0.42s var(--spring-elastic);
+}
+
+.corner-nav-wrap.is-open .corner-fab-arrow {
+    transform: rotate(180deg);
+}
+
+.corner-nav-tray {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    width: 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(calc(-50% + 18px)) scale(0.92);
+    transform-origin: center right;
+    transition:
+        opacity 0.22s ease,
+        transform 0.4s var(--spring-elastic),
+        visibility 0s linear 0.22s;
+}
+
+.corner-nav-wrap.is-open .corner-nav-tray {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(-50%) scale(1);
+    transition:
+        opacity 0.24s ease,
+        transform 0.44s var(--spring-elastic),
+        visibility 0s;
+}
+
+.corner-stack-group {
+    width: 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.corner-home-wrap {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+}
+
+.corner-orb-btn {
+    position: relative;
+    z-index: 3;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.76);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.28) 100%);
+    backdrop-filter: blur(22px) saturate(195%);
+    -webkit-backdrop-filter: blur(22px) saturate(195%);
+    color: var(--text-muted);
+    font-size: 1.42rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 14px 30px -10px rgba(14, 29, 52, 0.2);
+    transition: transform 0.34s var(--spring-elastic), color 0.2s ease;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.corner-orb-btn:hover {
+    color: var(--text-primary);
+    transform: scale(1.05);
+}
+
+.corner-orb-btn.is-current {
+    background: var(--text-primary);
+    color: var(--bg-surface);
+    border-color: transparent;
+}
+
+.corner-orb-btn:active {
+    transform: scale(0.92);
+}
+
+.corner-home-wrap.is-hold-open .corner-home-orb {
+    color: var(--text-primary);
+    transform: scale(0.94);
+}
+
+/* 3 bong bóng Reading · Speaking · Writing bung sang TRÁI khi ấn giữ Home */
+.corner-home-bubbles {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    z-index: 2;
+}
+
+.corner-bubble-a {
+    position: absolute;
+    left: -28px;
+    top: -28px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.38) 100%);
+    backdrop-filter: blur(20px) saturate(195%);
+    -webkit-backdrop-filter: blur(20px) saturate(195%);
+    color: var(--text-muted);
+    font-size: 1.22rem;
+    text-decoration: none;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.94),
+        0 12px 24px -8px rgba(14, 29, 52, 0.22);
+    transform: translate(var(--cbx, 0px), var(--cby, 0px)) scale(0.45);
+    transition:
+        transform 0.45s cubic-bezier(0.55, -0.35, 0.4, 1),
+        opacity 0.16s ease,
+        visibility 0s linear 0.45s,
+        color 0.2s ease;
+    transition-delay: calc((2 - var(--ci, 0)) * 35ms), 0s, 0s, 0s;
+}
+
+.corner-home-wrap.is-hold-open .corner-bubble-a {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(var(--cbx, 0px), var(--cby, 0px)) scale(1);
+    transition:
+        transform 0.62s cubic-bezier(0.3, 1.45, 0.45, 1),
+        opacity 0.24s ease,
+        visibility 0s,
+        color 0.2s ease;
+    transition-delay: calc(var(--ci, 0) * 45ms), calc(var(--ci, 0) * 45ms + 0.08s), 0s, 0s;
+}
+
+.corner-bubble-a:hover,
+.corner-bubble-a.is-current {
+    color: var(--text-primary);
+}
+
+/* Thanh dọc .mobile-dock-pill.has-indicator (bằng kích thước .corner-nav-fab 76px, thuần icon) */
+.corner-dock-pill {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 76px;
+    padding: 5px;
+    gap: 2px;
+    border-radius: 38px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.3) 100%);
+    backdrop-filter: blur(22px) saturate(195%);
+    -webkit-backdrop-filter: blur(22px) saturate(195%);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 16px 34px -12px rgba(14, 29, 52, 0.2);
+}
+
+.corner-dock-pill .mobile-dock-indicator {
+    position: absolute;
+    left: 5px;
+    right: 5px;
+    top: 0;
+    height: var(--ind-h, 64px);
+    border-radius: 33px;
+    background: rgba(255, 255, 255, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.94);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        0 6px 14px -4px rgba(14, 29, 52, 0.14);
+    transform: translate3d(0, var(--ind-y, 5px), 0);
+    transition: transform 0.42s var(--spring-elastic), height 0.32s var(--spring-snappy);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.corner-dock-pill .mobile-dock-tab {
+    position: relative;
+    z-index: 2;
+    width: 66px;
+    height: 64px;
+    border: 0;
+    border-radius: 33px;
+    background: transparent;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.42rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.22s ease, transform 0.25s var(--spring-elastic);
+}
+
+.corner-dock-pill .mobile-dock-tab:hover,
+.corner-dock-pill .mobile-dock-tab.active {
+    color: var(--text-primary);
+}
+
+/* Dark Mode cho Vertical Corner Quick Nav */
+[data-theme="dark"] .corner-nav-fab,
+[data-theme="dark"] .corner-orb-btn,
+[data-theme="dark"] .corner-bubble-a,
+[data-theme="dark"] .corner-dock-pill {
+    background: linear-gradient(180deg, rgba(32, 37, 48, 0.56) 0%, rgba(20, 24, 32, 0.42) 100%);
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 16px 34px -10px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .corner-dock-pill .mobile-dock-indicator {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.24);
+}
+
+[data-theme="dark"] .corner-orb-btn.is-current {
+    background: #f2f3f7;
+    color: #111318;
+    border-color: transparent;
+}
+
+@media (max-width: 720px) {
+    .corner-nav-wrap {
+        display: none !important;
+    }
+}
+
+/* ==========================================================================
+   IPAD PRO 11-INCH RESPONSIVE (PORTRAIT 834px & LANDSCAPE 1194px)
+   ========================================================================== */
+@media (min-width: 721px) and (max-width: 960px) {
+    /* iPad Pro 11" Dọc (834 x 1194) */
+    .app-shell {
+        padding: 18px 24px 96px;
+    }
+
+    .glass-nav {
+        padding: 10px 16px;
+        margin-bottom: 26px;
+    }
+
+    .boxes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .boxes-grid.is-speaking-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .rd-stack-stage {
+        max-width: 560px;
+    }
+
+    .rd-deck {
+        min-height: 460px;
+    }
+
+    .rd-b {
+        width: 64px;
+        height: 64px;
+    }
+
+    .wr-outline-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sp-accordion-list {
+        max-width: 740px;
+    }
+
+    .corner-nav-wrap {
+        right: 20px;
+        bottom: 20px;
+    }
+}
+
+@media (min-width: 961px) and (max-width: 1220px) {
+    /* iPad Pro 11" Ngang (1194 x 834) */
+    .app-shell {
+        max-width: 1120px;
+        padding: 16px 28px 84px;
+    }
+
+    .glass-nav {
+        margin-bottom: 24px;
+    }
+
+    .boxes-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .boxes-grid.is-speaking-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .rd-stack-stage {
+        max-width: 580px;
+        gap: 18px;
+    }
+
+    .rd-deck {
+        min-height: 410px;
+    }
+
+    .wr-textarea {
+        min-height: 210px;
+    }
+}
