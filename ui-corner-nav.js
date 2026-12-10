@@ -610,16 +610,29 @@
             }
             const cornerSearchOrb = document.getElementById('corner-search-orb');
             if (cornerSearchOrb) {
-                cornerSearchOrb.addEventListener('click', () => {
+                cornerSearchOrb.addEventListener('click', (e) => {
+                    e.stopPropagation();
                     setOpen(false);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                    const topNav = document.getElementById('top-nav');
                     const searchShell = document.getElementById('search-shell');
                     const searchToggle = document.getElementById('btn-search-toggle');
                     const searchInput = document.getElementById('global-search');
-                    if (searchShell && !searchShell.classList.contains('is-open') && searchToggle) {
-                        searchToggle.click();
-                    } else if (searchInput) {
-                        requestAnimationFrame(() => searchInput.focus());
+
+                    if (window.scrollY > 24) {
+                        window.scrollTo(0, 0);
+                    }
+
+                    if (searchShell) {
+                        App.state.searchOpen = true;
+                        searchShell.classList.add('is-open');
+                    }
+                    if (topNav) topNav.classList.add('search-active');
+                    if (searchToggle) searchToggle.setAttribute('aria-expanded', 'true');
+
+                    // Phải gọi focus() đồng bộ ngay trong nhịp tap của user để Safari iPadOS bung bàn phím ảo
+                    if (searchInput) {
+                        searchInput.focus({ preventScroll: true });
                     }
                 });
             }

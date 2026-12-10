@@ -4915,6 +4915,14 @@ body {
     .study-header .segmented-control {
         display: none;
     }
+
+    .search-expandable.is-open {
+        width: min(360px, 54vw);
+    }
+
+    .search-input {
+        font-size: 1rem;
+    }
 }
 
 @media (min-width: 721px) and (max-width: 960px) {

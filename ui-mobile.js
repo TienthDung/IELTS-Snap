@@ -259,10 +259,7 @@
             topNav.classList.add('search-active');
             searchShell.classList.add('is-open');
             searchToggle.setAttribute('aria-expanded', 'true');
-
-            requestAnimationFrame(() => {
-                searchInput.focus();
-            });
+            searchInput.focus({ preventScroll: true });
         }
 
         function closeMobileSearch(clearQuery = true) {

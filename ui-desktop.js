@@ -29,7 +29,8 @@
             searchShell.classList.add('is-open');
             topNav.classList.add('search-active');
             searchToggle.setAttribute('aria-expanded', 'true');
-            requestAnimationFrame(() => searchInput.focus());
+            // Focus đồng bộ ngay trong user gesture để Safari iPadOS bật bàn phím ảo
+            searchInput.focus({ preventScroll: true });
         }
 
         function closeDesktopSearch(clearQuery = true) {
@@ -71,7 +72,7 @@
 
         document.addEventListener('click', (e) => {
             if (!isDesktop() || !App.state.searchOpen) return;
-            if (e.target.closest('#search-anchor')) return;
+            if (e.target.closest('#search-anchor') || e.target.closest('#corner-search-orb')) return;
             if (!searchInput.value.trim()) {
                 closeDesktopSearch(false);
             }
