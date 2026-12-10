@@ -164,6 +164,20 @@ function normalizeRowsToItems(rows) {
             ...dateInfo,
         };
 
+        const fullDotLower = item.fullLabel.toLowerCase();
+        item._searchText = [
+            term,
+            meaning,
+            synonyms.join(' '),
+            item.dateKey,
+            dateRaw,
+        ].join(' ').toLowerCase();
+        item._dateSearch = [
+            item.shortLabel.toLowerCase(),
+            fullDotLower,
+            fullDotLower.replace(/\b0(\d)/g, '$1'),
+        ].join(' ');
+
         const uniqueKey = getItemKey(item);
         if (seenKeys.has(uniqueKey)) continue;
         seenKeys.add(uniqueKey);
@@ -495,6 +509,7 @@ function renderDashboard(errorMessage = '') {
     const startIdx = (state.boxesPage - 1) * PAGE_SIZE.BOXES;
     const pageBoxes = sortedBoxes.slice(startIdx, startIdx + PAGE_SIZE.BOXES);
 
+    const frag = document.createDocumentFragment();
     for (const box of pageBoxes) {
         const stats = getBoxStats(box);
         const previewChips = box.items
@@ -527,8 +542,9 @@ function renderDashboard(errorMessage = '') {
     `;
 
         card.addEventListener('click', () => openStudyBox(box.dateKey));
-        grid.appendChild(card);
+        frag.appendChild(card);
     }
+    grid.appendChild(frag);
 
     if (boxesPaginator) boxesPaginator.update(state.boxesPage, totalPages);
 }
@@ -538,24 +554,9 @@ function filterItemsByQuery(query) {
     if (!q) return [];
     const qDate = q.replace(/[\/\-]/g, '.');
 
-    return state.items.filter((it) => {
-        const shortDot = it.shortLabel.toLowerCase();
-        const fullDot = it.fullLabel.toLowerCase();
-        const dateKeyLower = it.dateKey.toLowerCase();
-        const rawDateLower = (it.rawDate || '').toLowerCase();
-        const dateNoZero = fullDot.replace(/\b0(\d)/g, '$1');
-
-        return (
-            it.term.toLowerCase().includes(q) ||
-            it.meaning.toLowerCase().includes(q) ||
-            it.synonyms.some((s) => s.toLowerCase().includes(q)) ||
-            shortDot.includes(qDate) ||
-            fullDot.includes(qDate) ||
-            dateNoZero.includes(qDate) ||
-            dateKeyLower.includes(q) ||
-            rawDateLower.includes(q)
-        );
-    });
+    return state.items.filter(
+        (it) => it._searchText.includes(q) || it._dateSearch.includes(qDate)
+    );
 }
 
 function handleGlobalSearch(query, resetPage = true) {
@@ -1057,11 +1058,15 @@ function layoutDeck(box) {
     deckCards.forEach((cardEl, i) => {
         const d = i - state.fcIndex;
         if (d < 0) return;
-        cardEl.style.setProperty('--d', Math.min(d, 2));
-        cardEl.style.zIndex = String(10 - d);
-        cardEl.classList.toggle('hide', d > 2);
+        const isFar = d > 2;
+        cardEl.classList.toggle('is-far', isFar);
+        cardEl.classList.toggle('hide', isFar);
         cardEl.classList.toggle('top', d === 0);
         cardEl.setAttribute('aria-hidden', String(d !== 0));
+        if (!isFar) {
+            cardEl.style.setProperty('--d', d);
+            cardEl.style.zIndex = String(10 - d);
+        }
     });
 
     if (endEl) {
@@ -1095,6 +1100,7 @@ function renderFlashcard() {
 
     deck.querySelectorAll('.rd-card').forEach((el) => el.remove());
 
+    const frag = document.createDocumentFragment();
     box.items.forEach((item, idx) => {
         const card = document.createElement('article');
         card.className = 'rd-card';
@@ -1154,9 +1160,10 @@ function renderFlashcard() {
       </div>
     `;
 
-        deck.appendChild(card);
+        frag.appendChild(card);
         deckCards.push(card);
     });
+    deck.appendChild(frag);
 
     layoutDeck(box);
 }
@@ -1657,9 +1664,19 @@ document.addEventListener('DOMContentLoaded', () => {
         handleGlobalSearch(chosen.term, true);
     }
 
+    let searchDebounceTimer = 0;
     searchInput.addEventListener('input', (e) => {
-        handleGlobalSearch(e.target.value, true);
-        renderAutocomplete();
+        const val = e.target.value;
+        clearTimeout(searchDebounceTimer);
+        if (!val.trim()) {
+            handleGlobalSearch('', true);
+            renderAutocomplete();
+            return;
+        }
+        searchDebounceTimer = setTimeout(() => {
+            handleGlobalSearch(val, true);
+            renderAutocomplete();
+        }, 110);
     });
 
     searchInput.addEventListener('focus', () => {
@@ -1885,9 +1902,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         rdDeck.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight') { e.preventDefault(); flingDeckCard(1); }
-            else if (e.key === 'ArrowLeft') { e.preventDefault(); flingDeckCard(-1); }
-            else if (e.key === 'Backspace' || (e.key === 'z' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); undoDeckCard(); }
+            if (e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); flingDeckCard(1); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); flingDeckCard(-1); }
+            else if (e.code === 'Space') { e.preventDefault(); e.stopPropagation(); flipFlashcard(); }
+            else if (e.key === 'Backspace' || (e.key === 'z' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); e.stopPropagation(); undoDeckCard(); }
         });
     }
 

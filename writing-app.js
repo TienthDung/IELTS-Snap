@@ -288,8 +288,14 @@ const WRITING_PROMPTS = [
     },
 ];
 
+WRITING_PROMPTS.forEach((p) => {
+    p.dateKey = p.id;
+    p._searchText = [p.title, p.category, p.task, p.question, p.lexis.map((l) => l.phrase).join(' ')].join(' ').toLowerCase();
+});
+
 const state = {
     prompts: WRITING_PROMPTS,
+    boxes: WRITING_PROMPTS, // tương thích Mobile Floating Dock (ui-mobile.js)
     taskFilter: 'all', // 'all' | 'Task 1' | 'Task 2'
     activeBoxKey: null, // prompt.id
     settingsOpen: false,
@@ -385,6 +391,7 @@ function renderDashboard() {
     grid.innerHTML = '';
 
     const visible = state.prompts.filter((p) => state.taskFilter === 'all' || p.task === state.taskFilter);
+    const frag = document.createDocumentFragment();
 
     visible.forEach((p) => {
         const words = countWords(state.drafts[p.id]);
@@ -412,21 +419,15 @@ function renderDashboard() {
       </div>
     `;
         card.addEventListener('click', () => openStudyBox(p.id));
-        grid.appendChild(card);
+        frag.appendChild(card);
     });
+    grid.appendChild(frag);
 }
 
 function filterPrompts(query) {
     const q = query.trim().toLowerCase();
     if (!q) return [];
-    return state.prompts.filter(
-        (p) =>
-            p.title.toLowerCase().includes(q) ||
-            p.category.toLowerCase().includes(q) ||
-            p.task.toLowerCase().includes(q) ||
-            p.question.toLowerCase().includes(q) ||
-            p.lexis.some((l) => l.phrase.toLowerCase().includes(q))
-    );
+    return state.prompts.filter((p) => p._searchText.includes(q));
 }
 
 function handleGlobalSearch(query) {
@@ -724,9 +725,107 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Search + Autocomplete đồng bộ với Reading & Speaking
+    const searchAnchor = document.getElementById('search-anchor');
     const searchInput = document.getElementById('global-search');
-    if (searchInput) {
-        searchInput.addEventListener('input', (e) => handleGlobalSearch(e.target.value));
+    const acDrop = document.getElementById('search-autocomplete');
+    const acPill = document.getElementById('search-ac-pill');
+    const acList = document.getElementById('search-ac-list');
+    let acItems = [];
+    let acIndex = -1;
+    let searchDebounceTimer = 0;
+
+    function setAcOpen(open) {
+        if (!searchAnchor || !searchInput) return;
+        searchAnchor.classList.toggle('is-ac-open', open);
+        searchInput.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open) searchInput.removeAttribute('aria-activedescendant');
+    }
+
+    function paintAc(jump) {
+        if (!acList || !acPill) return;
+        acList.querySelectorAll('.ac-item').forEach((el, i) => {
+            el.setAttribute('aria-selected', i === acIndex ? 'true' : 'false');
+        });
+        if (jump) { acPill.style.transition = 'none'; void acPill.offsetWidth; }
+        acPill.style.setProperty('--py', `${Math.max(0, acIndex) * 40}px`);
+        acPill.style.setProperty('--po', acIndex >= 0 ? '1' : '0');
+        if (jump) { void acPill.offsetWidth; acPill.style.transition = ''; }
+    }
+
+    function renderAc() {
+        if (!searchInput || !acList) return;
+        const q = searchInput.value.trim();
+        if (!q) { acItems = []; setAcOpen(false); return; }
+        acItems = filterPrompts(q).slice(0, 5);
+        acList.innerHTML = acItems.length
+            ? acItems.map((p, i) => `
+              <div class="ac-item" role="option" id="ac-opt-${i}" aria-selected="false" style="--i:${i}">
+                <span class="ac-ic" aria-hidden="true">W</span>
+                <span class="ac-text">${escapeHtml(p.title)}</span>
+                <span class="ac-meta">${escapeHtml(p.task)}</span>
+                <span class="ac-enter" aria-hidden="true">↵</span>
+              </div>`).join('')
+            : '<div class="ac-empty">No matching prompts</div>';
+        setAcOpen(true);
+        acIndex = acItems.length ? 0 : -1;
+        paintAc(true);
+    }
+
+    function chooseAc(index) {
+        const chosen = acItems[index];
+        if (!chosen) return;
+        searchInput.value = '';
+        setAcOpen(false);
+        openStudyBox(chosen.id);
+    }
+
+    if (searchInput && acList && acDrop && searchAnchor) {
+        searchInput.addEventListener('input', (e) => {
+            const val = e.target.value;
+            clearTimeout(searchDebounceTimer);
+            if (!val.trim()) {
+                handleGlobalSearch('');
+                renderAc();
+                return;
+            }
+            searchDebounceTimer = setTimeout(() => {
+                handleGlobalSearch(val);
+                renderAc();
+            }, 100);
+        });
+        searchInput.addEventListener('focus', () => { if (searchInput.value.trim()) renderAc(); });
+        searchInput.addEventListener('keydown', (e) => {
+            const open = searchAnchor.classList.contains('is-ac-open');
+            if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && acItems.length) {
+                e.preventDefault();
+                if (!open) { renderAc(); return; }
+                acIndex = (acIndex + (e.key === 'ArrowDown' ? 1 : -1) + acItems.length) % acItems.length;
+                paintAc(false);
+            } else if (e.key === 'Enter' && open && acIndex >= 0) {
+                e.preventDefault();
+                chooseAc(acIndex);
+            } else if (e.key === 'Escape' && open) {
+                e.preventDefault();
+                e.stopPropagation();
+                setAcOpen(false);
+            }
+        });
+        acDrop.addEventListener('mousedown', (e) => e.preventDefault());
+        acList.addEventListener('pointermove', (e) => {
+            const row = e.target.closest('.ac-item');
+            if (!row) return;
+            const i = Array.prototype.indexOf.call(acList.children, row);
+            if (i !== acIndex) { acIndex = i; paintAc(false); }
+        });
+        acList.addEventListener('click', (e) => {
+            const row = e.target.closest('.ac-item');
+            if (row) chooseAc(Array.prototype.indexOf.call(acList.children, row));
+        });
+        searchAnchor.addEventListener('focusout', (e) => {
+            if (e.relatedTarget && !searchAnchor.contains(e.relatedTarget)) setAcOpen(false);
+        });
+        on('search:close', () => setAcOpen(false));
     }
 
     const editor = document.getElementById('wr-editor');

@@ -167,6 +167,7 @@ function normalizeRowsToItems(rows) {
             phrasePairs,
             shortLabel: topic,
             fullLabel: topic,
+            _searchText: [topic, question, cleanSample, notices.join(' '), meanings.join(' ')].join(' ').toLowerCase(),
         };
 
         const uniqueKey = getItemKey(item);
@@ -496,6 +497,7 @@ function renderDashboard(errorMessage = '') {
     const startIdx = (state.boxesPage - 1) * PAGE_SIZE.BOXES;
     const pageBoxes = sortedBoxes.slice(startIdx, startIdx + PAGE_SIZE.BOXES);
 
+    const frag = document.createDocumentFragment();
     for (const box of pageBoxes) {
         const topicImg = TOPIC_IMAGE_MAP[box.shortLabel] || 'assets/images/speaking.jpg';
         const card = document.createElement('button');
@@ -515,8 +517,9 @@ function renderDashboard(errorMessage = '') {
     `;
 
         card.addEventListener('click', () => openStudyBox(box.dateKey));
-        grid.appendChild(card);
+        frag.appendChild(card);
     }
+    grid.appendChild(frag);
 
     if (boxesPaginator) boxesPaginator.update(state.boxesPage, totalPages);
 }
@@ -602,15 +605,7 @@ function switchBoxesLayout(nextLayout) {
 function filterItemsByQuery(query) {
     const q = query.trim().toLowerCase();
     if (!q) return [];
-
-    return state.items.filter(
-        (it) =>
-            it.topic.toLowerCase().includes(q) ||
-            it.question.toLowerCase().includes(q) ||
-            it.sample.toLowerCase().includes(q) ||
-            it.notices.some((n) => n.toLowerCase().includes(q)) ||
-            it.meanings.some((m) => m.toLowerCase().includes(q))
-    );
+    return state.items.filter((it) => it._searchText.includes(q));
 }
 
 function handleGlobalSearch(query, resetPage = true) {
@@ -1611,9 +1606,19 @@ document.addEventListener('DOMContentLoaded', () => {
         handleGlobalSearch(chosen.question, true);
     }
 
+    let searchDebounceTimer = 0;
     searchInput.addEventListener('input', (e) => {
-        handleGlobalSearch(e.target.value, true);
-        renderAutocomplete();
+        const val = e.target.value;
+        clearTimeout(searchDebounceTimer);
+        if (!val.trim()) {
+            handleGlobalSearch('', true);
+            renderAutocomplete();
+            return;
+        }
+        searchDebounceTimer = setTimeout(() => {
+            handleGlobalSearch(val, true);
+            renderAutocomplete();
+        }, 110);
     });
 
     searchInput.addEventListener('focus', () => {

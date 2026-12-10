@@ -130,18 +130,21 @@
                 return;
             }
 
-            if (!App.state.activeBoxKey || App.state.studyMode !== 'flashcard' || isTyping) return;
+            if (!App.state.activeBoxKey || App.state.studyMode !== 'flashcard' || isTyping || e.defaultPrevented) return;
 
-            if (e.code === 'Space') {
+            const isInteractive = Boolean(e.target.closest('button, a, input, textarea, select'));
+            if (e.code === 'Space' && !isInteractive) {
                 e.preventDefault();
                 App.flipFlashcard();
             } else if (e.code === 'ArrowRight') {
+                e.preventDefault();
                 App.stepFlashcard(1);
             } else if (e.code === 'ArrowLeft') {
+                e.preventDefault();
                 App.stepFlashcard(-1);
-            } else if (e.key === '1') {
+            } else if (e.key === '1' && !isInteractive) {
                 App.markCurrentFlashcard('review');
-            } else if (e.key === '2') {
+            } else if (e.key === '2' && !isInteractive) {
                 App.markCurrentFlashcard('mastered');
             }
         });
