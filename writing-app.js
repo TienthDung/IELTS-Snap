@@ -479,9 +479,19 @@ function handleGlobalSearch(query) {
     });
 }
 
+function stopModelSpeech() {
+    if (window.IELTSSnapVoice) window.IELTSSnapVoice.stop();
+    const speakBtn = document.getElementById('wr-model-speak-btn');
+    if (speakBtn) {
+        speakBtn.classList.remove('is-playing');
+        speakBtn.textContent = 'Listen';
+    }
+}
+
 /* ---------- NAVIGATION ---------- */
 function openSettings() {
     stopTimer();
+    stopModelSpeech();
     state.activeBoxKey = null;
     state.settingsOpen = true;
     emit('search:close', { clearQuery: true });
@@ -500,6 +510,7 @@ function openStudyBox(promptId) {
     if (!prompt) return;
 
     stopTimer();
+    stopModelSpeech();
     emit('search:close', { clearQuery: true });
 
     state.activeBoxKey = promptId;
@@ -520,6 +531,7 @@ function openStudyBox(promptId) {
 
 function navigateToDashboard(keepSearch = false) {
     stopTimer();
+    stopModelSpeech();
     state.activeBoxKey = null;
     state.settingsOpen = false;
 
@@ -537,6 +549,7 @@ function navigateToDashboard(keepSearch = false) {
 }
 
 function switchStudyMode(mode) {
+    if (state.studyMode !== mode) stopModelSpeech();
     state.studyMode = mode;
     const modes = ['flashcard', 'list', 'context'];
     const index = Math.max(0, modes.indexOf(mode));
@@ -676,6 +689,36 @@ function renderStudyWorkspace(prompt) {
     document.getElementById('wr-model-body').innerHTML = prompt.modelParagraphs
         .map((p) => `<p>${renderBoldHighlights(p)}</p>`)
         .join('');
+
+    const modelSpeakBtn = document.getElementById('wr-model-speak-btn');
+    if (modelSpeakBtn) {
+        modelSpeakBtn.classList.remove('is-playing');
+        modelSpeakBtn.textContent = 'Listen';
+        modelSpeakBtn.onclick = () => {
+            const Voice = window.IELTSSnapVoice;
+            if (!Voice || !Voice.isSupported()) return;
+            if (modelSpeakBtn.classList.contains('is-playing')) {
+                stopModelSpeech();
+                return;
+            }
+            modelSpeakBtn.classList.add('is-playing');
+            modelSpeakBtn.textContent = 'Stop';
+            Voice.speakPassage(modelText, {
+                onEnd: () => {
+                    modelSpeakBtn.classList.remove('is-playing');
+                    modelSpeakBtn.textContent = 'Listen';
+                },
+                onStop: () => {
+                    modelSpeakBtn.classList.remove('is-playing');
+                    modelSpeakBtn.textContent = 'Listen';
+                },
+                onError: () => {
+                    modelSpeakBtn.classList.remove('is-playing');
+                    modelSpeakBtn.textContent = 'Listen';
+                },
+            });
+        };
+    }
 }
 
 let toastTimer;
@@ -704,7 +747,9 @@ window.LexiconApp = {
     flipFlashcard: () => {},
     stepFlashcard: () => {},
     markCurrentFlashcard: () => {},
-    speakText: () => {},
+    speakText: (text) => {
+        if (window.IELTSSnapVoice) window.IELTSSnapVoice.speakTerm(text);
+    },
     showToast,
 };
 

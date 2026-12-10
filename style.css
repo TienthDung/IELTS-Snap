@@ -4670,7 +4670,8 @@ body {
 
 .corner-home-wrap,
 .corner-back-orb,
-.corner-dock-pill {
+.corner-dock-pill,
+.corner-search-orb {
     will-change: transform, opacity;
 }
 
@@ -5093,4 +5094,450 @@ body {
 .corner-nav-wrap.is-left .corner-nav-tray {
     left: 24px;
     right: auto;
+}
+
+/* ==========================================================================
+   LIQUID GLASS VOICE & PRONUNCIATION SETTINGS (MINIMALIST · MONOCHROME)
+   ========================================================================== */
+.desktop-settings-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.54);
+    box-shadow: var(--glass-highlight), 0 4px 14px rgba(15, 23, 42, 0.05);
+    color: var(--text-secondary);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+        transform 0.3s var(--spring-elastic),
+        background-color 0.22s ease,
+        color 0.2s ease,
+        border-color 0.22s ease;
+}
+
+.desktop-settings-btn:hover,
+.desktop-settings-btn.is-active {
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--text-primary);
+}
+
+.desktop-settings-btn:active {
+    transform: scale(0.93);
+}
+
+[data-theme="dark"] .desktop-settings-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.14);
+    color: var(--text-secondary);
+    box-shadow: none;
+}
+
+[data-theme="dark"] .desktop-settings-btn:hover,
+[data-theme="dark"] .desktop-settings-btn.is-active {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--text-primary);
+}
+
+@media (min-width: 1221px) {
+    .desktop-settings-btn {
+        display: inline-flex;
+    }
+}
+
+.settings-card {
+    overflow: visible;
+}
+
+.voice-settings-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.voice-setting-row {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(14, 29, 52, 0.08);
+}
+
+[data-theme="dark"] .voice-setting-row {
+    border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.voice-controls-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lg-dropdown {
+    position: relative;
+    z-index: 25;
+}
+
+.lg-dropdown.is-open {
+    z-index: 75;
+}
+
+.lg-dd-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    min-width: 206px;
+    max-width: 260px;
+    padding: 0 13px 0 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow:
+        var(--glass-highlight),
+        0 0 0 1px var(--glass-border-outer),
+        0 4px 12px rgba(14, 29, 52, 0.05);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.22s ease,
+        transform 0.28s var(--spring-elastic);
+}
+
+.lg-dropdown-compact .lg-dd-trigger {
+    min-width: 150px;
+    padding-left: 15px;
+}
+
+.lg-dd-trigger:hover,
+.lg-dd-trigger[aria-expanded="true"] {
+    background: var(--glass-bg-hover);
+}
+
+.lg-dd-trigger:focus,
+.lg-dd-trigger:focus-visible,
+.voice-preview-btn:focus,
+.voice-preview-btn:focus-visible {
+    outline: none;
+}
+
+.lg-dd-trigger:focus-visible,
+.voice-preview-btn:focus-visible {
+    box-shadow:
+        var(--glass-highlight),
+        0 0 0 2px rgba(14, 29, 52, 0.22),
+        0 6px 14px rgba(14, 29, 52, 0.08);
+}
+
+.lg-dd-trigger:active {
+    transform: scale(0.97);
+}
+
+.lg-dd-label {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lg-voice-badge {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: var(--radius-pill);
+    background: rgba(14, 29, 52, 0.07);
+    color: var(--text-primary);
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.lg-dd-chevron {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.65;
+    transition: transform 0.46s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.lg-dd-trigger[aria-expanded="true"] .lg-dd-chevron {
+    transform: rotate(180deg);
+}
+
+.lg-dd-menu {
+    position: absolute;
+    top: calc(100% + 9px);
+    right: 0;
+    width: 288px;
+    padding: 6px;
+    border-radius: 20px;
+    background: rgba(252, 251, 248, 0.95);
+    backdrop-filter: blur(28px) saturate(185%);
+    -webkit-backdrop-filter: blur(28px) saturate(185%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 0 0 1px rgba(14, 29, 52, 0.1),
+        0 24px 48px -16px rgba(14, 29, 52, 0.22);
+    transform-origin: 85% -8px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.92);
+    transition:
+        opacity 0.15s ease-in,
+        transform 0.2s ease-in,
+        visibility 0s 0.2s;
+}
+
+.lg-dropdown-compact .lg-dd-menu {
+    width: 228px;
+}
+
+.lg-dropdown.is-open .lg-dd-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+        opacity 0.2s ease,
+        transform 0.5s cubic-bezier(0.25, 1.45, 0.45, 1),
+        visibility 0s;
+}
+
+.lg-dd-hl {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: 0;
+    height: var(--lg-hh, 48px);
+    border-radius: 13px;
+    background: rgba(14, 29, 52, 0.055);
+    opacity: 0;
+    transform: translateY(var(--lg-hy, 6px));
+    transition:
+        transform 0.36s cubic-bezier(0.3, 1.35, 0.5, 1),
+        height 0.22s ease,
+        opacity 0.16s ease;
+    pointer-events: none;
+}
+
+.lg-dd-menu.is-hl .lg-dd-hl {
+    opacity: 1;
+}
+
+.lg-dd-list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-height: 256px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+
+.lg-dd-option {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 13px;
+    background: transparent;
+    font-family: inherit;
+    color: var(--text-primary);
+    text-align: left;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.18s ease, transform 0.28s ease;
+}
+
+.lg-dropdown.is-open .lg-dd-option {
+    opacity: 1;
+    transform: none;
+    transition:
+        opacity 0.24s ease calc(35ms + var(--i, 0) * 24ms),
+        transform 0.42s cubic-bezier(0.3, 1.4, 0.5, 1) calc(35ms + var(--i, 0) * 24ms);
+}
+
+.lg-opt-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.lg-opt-title {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lg-opt-sub {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lg-opt-check {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: var(--text-primary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity 0.16s ease, transform 0.3s var(--spring-elastic);
+}
+
+.lg-dd-option.active .lg-opt-check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.lg-dd-option.active .lg-voice-badge {
+    background: var(--text-primary);
+    color: var(--bg-surface);
+}
+
+.lg-dd-empty {
+    padding: 12px 10px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.voice-preview-btn {
+    height: 40px;
+    min-width: 88px;
+    padding: 0 16px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.72);
+    border-color: var(--glass-border);
+    box-shadow:
+        var(--glass-highlight),
+        0 0 0 1px var(--glass-border-outer),
+        0 4px 12px rgba(14, 29, 52, 0.05);
+}
+
+.voice-preview-btn.is-playing {
+    background: var(--text-primary);
+    color: var(--bg-surface);
+    border-color: transparent;
+    box-shadow: 0 8px 20px -6px rgba(14, 29, 52, 0.28);
+}
+
+.voice-preview-btn.is-playing:hover {
+    background: var(--text-primary);
+    color: var(--bg-surface);
+}
+
+.wr-model-head-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Dark Mode cho Liquid Glass Voice Dropdowns */
+[data-theme="dark"] .lg-dd-trigger,
+[data-theme="dark"] .voice-preview-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .lg-dd-trigger:hover,
+[data-theme="dark"] .lg-dd-trigger[aria-expanded="true"],
+[data-theme="dark"] .voice-preview-btn:hover {
+    background: rgba(255, 255, 255, 0.11);
+}
+
+[data-theme="dark"] .voice-preview-btn.is-playing,
+[data-theme="dark"] .voice-preview-btn.is-playing:hover {
+    background: #f2f3f7;
+    color: #111318;
+    border-color: transparent;
+}
+
+[data-theme="dark"] .lg-voice-badge {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .lg-dd-option.active .lg-voice-badge {
+    background: #f2f3f7;
+    color: #111318;
+}
+
+[data-theme="dark"] .lg-dd-menu {
+    background: rgba(21, 25, 34, 0.96);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 0 0 1px rgba(255, 255, 255, 0.12),
+        0 28px 56px -16px rgba(0, 0, 0, 0.68);
+}
+
+[data-theme="dark"] .lg-dd-hl {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+@media (max-width: 640px) {
+    .voice-setting-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 11px;
+    }
+
+    .voice-setting-row > .lg-dropdown,
+    .voice-setting-row .lg-dd-trigger {
+        width: 100%;
+        max-width: none;
+    }
+
+    .voice-controls-inline {
+        width: 100%;
+        display: flex;
+    }
+
+    .voice-controls-inline .lg-dropdown {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .voice-controls-inline .lg-dd-trigger {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .lg-dd-menu,
+    .lg-dropdown-compact .lg-dd-menu {
+        left: 0;
+        right: 0;
+        width: 100%;
+        transform-origin: 50% -8px;
+    }
 }

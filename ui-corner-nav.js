@@ -22,6 +22,7 @@
     }
 
     const BACK_ICON_SVG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>`;
+    const SEARCH_ICON_SVG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line></svg>`;
 
     const STUDY_TAB_ICONS = {
         flashcard: `<i class="fa-solid fa-folder-closed" aria-hidden="true"></i>`,
@@ -130,9 +131,14 @@
         </div>`;
         }
 
+        const searchOrbHtml = (App && studyModes)
+            ? `<button type="button" class="corner-orb-btn corner-search-orb" id="corner-search-orb" aria-label="Search">${SEARCH_ICON_SVG}</button>`
+            : '';
+
         wrap.innerHTML = `
       <div class="corner-nav-tray" id="corner-nav-tray" aria-hidden="true">
         ${dockStackHtml}
+        ${searchOrbHtml}
       </div>
       <span class="corner-goo-bridge" id="corner-goo-bridge" aria-hidden="true"></span>
       <button type="button" class="corner-nav-fab" id="corner-nav-toggle" aria-expanded="false" aria-controls="corner-nav-tray" aria-label="Open quick navigation">
@@ -309,10 +315,14 @@
 
         function getDropletElements() {
             const group = tray.querySelector('.corner-stack-group:not(.hidden)');
-            if (!group) return [];
-            return Array.from(group.children).filter(
-                (el) => el.classList.contains('corner-dock-pill') || el.classList.contains('corner-home-wrap') || el.classList.contains('corner-back-orb')
-            );
+            const els = group
+                ? Array.from(group.children).filter(
+                    (el) => el.classList.contains('corner-dock-pill') || el.classList.contains('corner-home-wrap') || el.classList.contains('corner-back-orb')
+                )
+                : [];
+            const searchOrb = document.getElementById('corner-search-orb');
+            if (searchOrb) els.push(searchOrb);
+            return els;
         }
 
         function animateDropletTransition(opening) {
@@ -597,6 +607,21 @@
 
             if (backBtn) {
                 backBtn.addEventListener('click', () => App.navigateToDashboard(false));
+            }
+            const cornerSearchOrb = document.getElementById('corner-search-orb');
+            if (cornerSearchOrb) {
+                cornerSearchOrb.addEventListener('click', () => {
+                    setOpen(false);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    const searchShell = document.getElementById('search-shell');
+                    const searchToggle = document.getElementById('btn-search-toggle');
+                    const searchInput = document.getElementById('global-search');
+                    if (searchShell && !searchShell.classList.contains('is-open') && searchToggle) {
+                        searchToggle.click();
+                    } else if (searchInput) {
+                        requestAnimationFrame(() => searchInput.focus());
+                    }
+                });
             }
 
             function revealAndSync() {

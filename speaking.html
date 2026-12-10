@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>Speaking — IELTS Snap</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,6 +12,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="stylesheet" href="style.css" />
     <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+    <script src="voice.js" defer></script>
     <script src="speaking-app.js" defer></script>
     <script src="ui-desktop.js" defer></script>
     <script src="ui-mobile.js" defer></script>
@@ -79,6 +81,16 @@
                         <div class="ac-list" id="search-ac-list" role="listbox" aria-label="Suggestions"></div>
                     </div>
                 </div>
+                <button id="btn-desktop-settings" class="desktop-settings-btn" type="button"
+                    aria-label="Voice Settings">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+                        </path>
+                    </svg>
+                </button>
             </div>
         </header>
 
@@ -245,6 +257,90 @@
                                 <button type="button" class="nav-side-btn active" data-nav-side="right">Right</button>
                             </div>
                         </div>
+
+                        <div id="voice-settings-section" class="voice-settings-section">
+                            <div class="settings-row voice-setting-row">
+                                <div class="settings-info">
+                                    <span class="settings-title">English Voice</span>
+                                    <span class="settings-desc" id="voice-current-desc">British English · en-GB</span>
+                                </div>
+                                <div class="lg-dropdown" id="voice-select-dropdown">
+                                    <button type="button" class="lg-dd-trigger" id="voice-select-trigger"
+                                        aria-haspopup="listbox" aria-expanded="false" aria-controls="voice-select-menu">
+                                        <span class="lg-voice-badge" id="voice-select-badge">UK</span>
+                                        <span class="lg-dd-label" id="voice-select-label">British Standard</span>
+                                        <svg class="lg-dd-chevron" viewBox="0 0 12 12" aria-hidden="true">
+                                            <path d="M3 4.8 6 7.8l3-3" />
+                                        </svg>
+                                    </button>
+                                    <div class="lg-dd-menu" id="voice-select-menu" role="listbox"
+                                        aria-label="Select English voice">
+                                        <span class="lg-dd-hl" aria-hidden="true"></span>
+                                        <div class="lg-dd-list" id="voice-select-list"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="settings-row voice-setting-row">
+                                <div class="settings-info">
+                                    <span class="settings-title">Reading Speed</span>
+                                    <span class="settings-desc" id="voice-rate-desc">Natural IELTS pace (0.95×)</span>
+                                </div>
+                                <div class="voice-controls-inline">
+                                    <div class="lg-dropdown lg-dropdown-compact" id="voice-rate-dropdown">
+                                        <button type="button" class="lg-dd-trigger" id="voice-rate-trigger"
+                                            aria-haspopup="listbox" aria-expanded="false"
+                                            aria-controls="voice-rate-menu">
+                                            <span class="lg-dd-label" id="voice-rate-label">0.95× · Natural</span>
+                                            <svg class="lg-dd-chevron" viewBox="0 0 12 12" aria-hidden="true">
+                                                <path d="M3 4.8 6 7.8l3-3" />
+                                            </svg>
+                                        </button>
+                                        <div class="lg-dd-menu" id="voice-rate-menu" role="listbox"
+                                            aria-label="Select reading speed">
+                                            <span class="lg-dd-hl" aria-hidden="true"></span>
+                                            <div class="lg-dd-list" id="voice-rate-list">
+                                                <button type="button" class="lg-dd-option" role="option"
+                                                    data-value="0.8" style="--i:0">
+                                                    <span class="lg-opt-main">
+                                                        <span class="lg-opt-title">0.8× · Slow</span>
+                                                        <span class="lg-opt-sub">Deliberate articulation</span>
+                                                    </span>
+                                                    <svg class="lg-opt-check" viewBox="0 0 16 16" aria-hidden="true">
+                                                        <path d="M3.5 8.5 6.6 11.5 12.5 4.8" />
+                                                    </svg>
+                                                </button>
+                                                <button type="button" class="lg-dd-option active" role="option"
+                                                    data-value="0.95" style="--i:1">
+                                                    <span class="lg-opt-main">
+                                                        <span class="lg-opt-title">0.95× · Natural</span>
+                                                        <span class="lg-opt-sub">Recommended IELTS pace</span>
+                                                    </span>
+                                                    <svg class="lg-opt-check" viewBox="0 0 16 16" aria-hidden="true">
+                                                        <path d="M3.5 8.5 6.6 11.5 12.5 4.8" />
+                                                    </svg>
+                                                </button>
+                                                <button type="button" class="lg-dd-option" role="option"
+                                                    data-value="1.1" style="--i:2">
+                                                    <span class="lg-opt-main">
+                                                        <span class="lg-opt-title">1.1× · Fast</span>
+                                                        <span class="lg-opt-sub">Fluent native tempo</span>
+                                                    </span>
+                                                    <svg class="lg-opt-check" viewBox="0 0 16 16" aria-hidden="true">
+                                                        <path d="M3.5 8.5 6.6 11.5 12.5 4.8" />
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button type="button" class="glass-btn voice-preview-btn" id="btn-voice-preview"
+                                        aria-label="Preview selected voice">
+                                        <span id="voice-preview-text">Preview</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -260,8 +356,8 @@
                     <filter id="home-goo-filter" x="-40%" y="-40%" width="180%" height="180%"
                         color-interpolation-filters="sRGB">
                         <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b" />
-                        <feColorMatrix in="b" type="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="g" />
+                        <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"
+                            result="g" />
                         <feComposite in="SourceGraphic" in2="g" operator="atop" />
                     </filter>
                 </svg>

@@ -883,7 +883,11 @@ function createReadAloudController() {
     }
 
     function stopSpeech() {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        if (window.IELTSSnapVoice) {
+            window.IELTSSnapVoice.stop();
+        } else if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
     }
 
     function setPlaying(on, fromWordIndex = null) {
@@ -910,37 +914,61 @@ function createReadAloudController() {
             : Math.max(0, words.findIndex((w) => t < w.start + w.dur));
         const speakSlice = words.slice(startIdx).map((w) => w.raw).join('');
 
-        stopSpeech();
-        if ('speechSynthesis' in window && speakSlice.trim()) {
+        const Voice = window.IELTSSnapVoice;
+        const rateScale = (Voice ? Voice.getRate() : 0.95) / 0.95;
+        let hasLiveSpeech = false;
+
+        const handleWordBoundary = (charIndex, name) => {
+            if (!playing || (name && name !== 'word')) return;
+            let acc = 0;
+            for (let k = startIdx; k < words.length; k++) {
+                if (charIndex >= acc && charIndex < acc + words[k].raw.length) {
+                    t = words[k].start;
+                    break;
+                }
+                acc += words[k].raw.length;
+            }
+        };
+
+        const finishPlayback = () => {
+            if (!playing) return;
+            t = totalMs;
+            paint();
+            setPlaying(false);
+        };
+
+        if (Voice && Voice.isSupported() && speakSlice.trim()) {
+            hasLiveSpeech = Voice.speakPassage(speakSlice, {
+                onBoundary: ({ charIndex, name }) => handleWordBoundary(charIndex, name),
+                onEnd: finishPlayback,
+                onStop: () => {
+                    if (playing) setPlaying(false);
+                },
+                onError: finishPlayback,
+            });
+        } else if ('speechSynthesis' in window && speakSlice.trim()) {
+            stopSpeech();
+            hasLiveSpeech = true;
             const utter = new SpeechSynthesisUtterance(speakSlice);
             utter.lang = 'en-GB';
-            utter.rate = 0.94;
-            utter.onboundary = (ev) => {
-                if (!playing || ev.name !== 'word') return;
-                let acc = 0;
-                for (let k = startIdx; k < words.length; k++) {
-                    if (ev.charIndex >= acc && ev.charIndex < acc + words[k].raw.length) {
-                        t = Math.max(t, words[k].start);
-                        break;
-                    }
-                    acc += words[k].raw.length;
-                }
-            };
-            utter.onend = () => {
-                if (!playing) return;
-                t = totalMs;
-                paint();
-                setPlaying(false);
-            };
+            utter.rate = 0.95;
+            utter.onboundary = (ev) => handleWordBoundary(ev.charIndex, ev.name);
+            utter.onend = finishPlayback;
             window.speechSynthesis.speak(utter);
         }
 
         lastTs = performance.now();
         const tick = (nowTs) => {
             if (!playing) return;
-            t += nowTs - lastTs;
+            t += (nowTs - lastTs) * rateScale;
             lastTs = nowTs;
             if (t >= totalMs) {
+                if (hasLiveSpeech) {
+                    t = totalMs * 0.985;
+                    paint();
+                    rafId = requestAnimationFrame(tick);
+                    return;
+                }
                 t = totalMs;
                 paint();
                 setPlaying(false);
@@ -1434,11 +1462,15 @@ function highlightTermsInSentence(sentence, terms) {
 }
 
 function speakText(text) {
+    if (window.IELTSSnapVoice) {
+        window.IELTSSnapVoice.speakTerm(text);
+        return;
+    }
     if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = 'en-GB';
-    utter.rate = 0.94;
+    utter.rate = 0.95;
     window.speechSynthesis.speak(utter);
 }
 
