@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>Reading — IELTS Snap</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -321,6 +321,18 @@
                                     </svg>
                                 </span>
                             </button>
+                        </div>
+                        <div class="settings-row ipad-only-setting">
+                            <div class="settings-info">
+                                <span class="settings-title">Navigation Position</span>
+                                <span class="settings-desc" id="nav-side-desc">Right Side</span>
+                            </div>
+                            <div class="nav-side-switch" id="nav-side-switch" role="group"
+                                aria-label="Navigation position">
+                                <span class="nav-side-pill" aria-hidden="true"></span>
+                                <button type="button" class="nav-side-btn" data-nav-side="left">Left</button>
+                                <button type="button" class="nav-side-btn active" data-nav-side="right">Right</button>
+                            </div>
                         </div>
                     </div>
                 </div>

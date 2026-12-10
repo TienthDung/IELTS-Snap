@@ -9,7 +9,10 @@
 
 (function initCornerNav() {
     const mobileMQ = window.matchMedia('(max-width: 720px)');
+    const ipadMQ = window.matchMedia('(min-width: 721px) and (max-width: 1220px)');
+    const NAV_SIDE_KEY = 'lexicon_ielts_nav_side_v1';
     const isVisibleViewport = () => !mobileMQ.matches;
+    const isIpadViewport = () => ipadMQ.matches;
 
     function detectPage() {
         const path = (window.location.pathname || '').toLowerCase();
@@ -124,6 +127,7 @@
       <div class="corner-nav-tray" id="corner-nav-tray" aria-hidden="true">
         ${dockStackHtml}
       </div>
+      <span class="corner-goo-bridge" id="corner-goo-bridge" aria-hidden="true"></span>
       <button type="button" class="corner-nav-fab" id="corner-nav-toggle" aria-expanded="false" aria-controls="corner-nav-tray" aria-label="Open quick navigation">
         <i class="fa-solid fa-chevron-up corner-fab-arrow" aria-hidden="true"></i>
       </button>
@@ -133,23 +137,66 @@
 
         const toggleBtn = document.getElementById('corner-nav-toggle');
         const tray = document.getElementById('corner-nav-tray');
+        const gooBridge = document.getElementById('corner-goo-bridge');
         const homeWrap = document.getElementById('corner-home-wrap');
         const homeOrb = document.getElementById('corner-home-orb');
         const homeBubbles = Array.from(wrap.querySelectorAll('.corner-bubble-a'));
         let isOpen = false;
         let homeMenuOpen = false;
+        let dropletAnimTimer = 0;
 
-        // Tọa độ 3 bong bóng bung thành vòng cung sang TRÁI nút Home (vì tray nằm ở giữa cạnh phải màn hình)
+        // Tọa độ 3 bong bóng bung vào trong màn hình (bung sang TRÁI khi ở phải, bung sang PHẢI khi ở trái)
         const BUBBLE_RADIUS = 96;
-        [-142, 180, 142].forEach((deg, idx) => {
-            const rad = (deg * Math.PI) / 180;
-            const bx = `${(Math.cos(rad) * BUBBLE_RADIUS).toFixed(1)}px`;
-            const by = `${(Math.sin(rad) * BUBBLE_RADIUS).toFixed(1)}px`;
-            if (homeBubbles[idx]) {
-                homeBubbles[idx].dataset.bx = bx;
-                homeBubbles[idx].dataset.by = by;
+        function updateBubbleAngles(onLeft) {
+            const angles = onLeft ? [-42, 0, 42] : [-142, 180, 142];
+            angles.forEach((deg, idx) => {
+                const rad = (deg * Math.PI) / 180;
+                const bx = `${(Math.cos(rad) * BUBBLE_RADIUS).toFixed(1)}px`;
+                const by = `${(Math.sin(rad) * BUBBLE_RADIUS).toFixed(1)}px`;
+                if (homeBubbles[idx]) {
+                    homeBubbles[idx].dataset.bx = bx;
+                    homeBubbles[idx].dataset.by = by;
+                    if (homeMenuOpen) {
+                        homeBubbles[idx].style.setProperty('--cbx', bx);
+                        homeBubbles[idx].style.setProperty('--cby', by);
+                    }
+                }
+            });
+        }
+
+        let savedSide = 'right';
+        try {
+            savedSide = localStorage.getItem(NAV_SIDE_KEY) === 'left' ? 'left' : 'right';
+        } catch { }
+
+        function applyNavSide(side) {
+            savedSide = side === 'left' ? 'left' : 'right';
+            try { localStorage.setItem(NAV_SIDE_KEY, savedSide); } catch { }
+            const useLeft = savedSide === 'left' && isIpadViewport();
+            wrap.classList.toggle('is-left', useLeft);
+            updateBubbleAngles(useLeft);
+
+            const switchEl = document.getElementById('nav-side-switch');
+            const descEl = document.getElementById('nav-side-desc');
+            if (switchEl) {
+                switchEl.classList.toggle('is-left', savedSide === 'left');
+                switchEl.querySelectorAll('[data-nav-side]').forEach((b) => {
+                    b.classList.toggle('active', b.dataset.navSide === savedSide);
+                });
             }
-        });
+            if (descEl) {
+                descEl.textContent = savedSide === 'left' ? 'Left Side' : 'Right Side';
+            }
+        }
+
+        const navSideSwitch = document.getElementById('nav-side-switch');
+        if (navSideSwitch) {
+            navSideSwitch.querySelectorAll('[data-nav-side]').forEach((btn) => {
+                btn.addEventListener('click', () => applyNavSide(btn.dataset.navSide));
+            });
+        }
+
+        applyNavSide(savedSide);
 
         function setHomeBubblesOpen(next) {
             if (!homeWrap || !homeOrb || homeMenuOpen === next) return;
@@ -253,15 +300,124 @@
             }
         }
 
+        function getDropletElements() {
+            const group = tray.querySelector('.corner-stack-group:not(.hidden)');
+            if (!group) return [];
+            return Array.from(group.children).filter(
+                (el) => el.classList.contains('corner-dock-pill') || el.classList.contains('corner-home-wrap') || el.classList.contains('corner-back-orb')
+            );
+        }
+
+        function animateDropletTransition(opening) {
+            const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const els = getDropletElements();
+            clearTimeout(dropletAnimTimer);
+
+            if (rm || !toggleBtn.animate || els.length === 0) {
+                els.forEach((el) => {
+                    el.style.transform = '';
+                    el.style.opacity = opening ? '1' : '0';
+                });
+                return;
+            }
+
+            const fabRect = toggleBtn.getBoundingClientRect();
+            const fabCenterY = fabRect.top + fabRect.height / 2;
+
+            // 1. Nút Fab bóp nhẹ tạo lực tách giọt nước (nhanh & mượt)
+            toggleBtn.animate(
+                [
+                    { transform: 'scale(1)' },
+                    { transform: opening ? 'scale(1.07, 0.93)' : 'scale(0.93, 1.07)', offset: 0.16 },
+                    { transform: opening ? 'scale(0.88, 1.13)' : 'scale(1.05, 0.95)', offset: 0.48 },
+                    { transform: 'scale(1)' },
+                ],
+                { duration: 660, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+            );
+
+            // 2. Cổ giọt nước nối từ đỉnh .corner-nav-fab kéo căng rồi đứt tự nhiên
+            if (gooBridge && opening) {
+                gooBridge.animate(
+                    [
+                        { opacity: 0, transform: 'translate3d(0, 0, 0) scale(0.9, 0.6)' },
+                        { opacity: 0.9, transform: 'translate3d(0, -34px, 0) scale(0.68, 2.1)', offset: 0.28 },
+                        { opacity: 0.45, transform: 'translate3d(0, -86px, 0) scale(0.35, 1.35)', offset: 0.6 },
+                        { opacity: 0, transform: 'translate3d(0, -118px, 0) scale(0.15, 0.4)' },
+                    ],
+                    { duration: 680, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+                );
+            }
+
+            // 3. Từng phần tử tách trực tiếp từ tâm nút Fab và trôi êm như giọt nước lên giữa màn hình
+            els.forEach((el, idx) => {
+                el.getAnimations().forEach((a) => a.cancel());
+                const rect = el.getBoundingClientRect();
+                const elCenterY = rect.top + rect.height / 2;
+                const dy = fabCenterY - elCenterY;
+                const delay = opening ? idx * 65 : (els.length - 1 - idx) * 42;
+                const duration = opening ? 660 + idx * 65 : 390;
+
+                if (opening) {
+                    el.animate(
+                        [
+                            { opacity: 0, transform: `translate3d(0, ${dy}px, 0) scale(0.48, 0.54)` },
+                            { opacity: 0.98, transform: `translate3d(0, ${dy * 0.66}px, 0) scale(0.75, 1.2)`, offset: 0.3 },
+                            { opacity: 1, transform: `translate3d(0, ${dy * 0.16}px, 0) scale(0.95, 1.05)`, offset: 0.66 },
+                            { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1, 1)' },
+                        ],
+                        {
+                            duration,
+                            delay,
+                            easing: 'cubic-bezier(0.22, 1.15, 0.34, 1)',
+                            fill: 'both',
+                        }
+                    );
+                } else {
+                    el.animate(
+                        [
+                            { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1, 1)' },
+                            { opacity: 0.9, transform: `translate3d(0, ${dy * 0.38}px, 0) scale(0.8, 1.16)`, offset: 0.42 },
+                            { opacity: 0, transform: `translate3d(0, ${dy}px, 0) scale(0.45, 0.5)` },
+                        ],
+                        {
+                            duration,
+                            delay,
+                            easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+                            fill: 'forwards',
+                        }
+                    );
+                }
+            });
+
+            if (!opening) {
+                dropletAnimTimer = setTimeout(() => {
+                    if (!isOpen) {
+                        wrap.classList.remove('is-open');
+                        tray.setAttribute('aria-hidden', 'true');
+                    }
+                }, 450);
+            }
+        }
+
         function setOpen(next) {
             if (isOpen === next) return;
             isOpen = next;
             if (!isOpen) setHomeBubblesOpen(false);
-            wrap.classList.toggle('is-open', isOpen);
             toggleBtn.setAttribute('aria-expanded', String(isOpen));
             toggleBtn.setAttribute('aria-label', isOpen ? 'Hide quick navigation' : 'Open quick navigation');
-            tray.setAttribute('aria-hidden', String(!isOpen));
-            if (isOpen) syncCornerIndicators();
+
+            if (isOpen) {
+                wrap.classList.add('is-open');
+                tray.setAttribute('aria-hidden', 'false');
+                syncCornerIndicators();
+                requestAnimationFrame(() => animateDropletTransition(true));
+            } else {
+                wrap.classList.add('is-closing');
+                animateDropletTransition(false);
+                setTimeout(() => {
+                    if (!isOpen) wrap.classList.remove('is-closing');
+                }, 460);
+            }
         }
 
         toggleBtn.addEventListener('click', (e) => {
@@ -289,39 +445,147 @@
             }
         });
 
+        function bindVerticalLiquidScrub(pillEl, indEl, onPick) {
+            if (!pillEl || !indEl) return;
+            const tabs = Array.from(pillEl.querySelectorAll('.mobile-dock-tab'));
+            let magTimer = 0;
+            let dragging = false;
+            let pid = null;
+            let startY = 0;
+            let lastY = 0;
+            let didScrub = false;
+            let hovIdx = -1;
+
+            const pulseMag = (ms = 420) => {
+                clearTimeout(magTimer);
+                pillEl.classList.add('is-magnifying');
+                indEl.classList.add('is-magnifying');
+                magTimer = setTimeout(() => {
+                    if (!dragging) {
+                        pillEl.classList.remove('is-magnifying');
+                        indEl.classList.remove('is-magnifying');
+                        tabs.forEach((t) => t.classList.remove('is-lensed'));
+                    }
+                }, ms);
+            };
+
+            const setLensed = (idx) => {
+                tabs.forEach((t, i) => t.classList.toggle('is-lensed', i === idx));
+            };
+
+            tabs.forEach((tab, idx) => {
+                tab.addEventListener('pointerdown', (e) => {
+                    if (e.button !== 0 && e.pointerType === 'mouse') return;
+                    dragging = true;
+                    didScrub = false;
+                    pid = e.pointerId;
+                    startY = e.clientY;
+                    lastY = e.clientY;
+                    hovIdx = idx;
+                    try { pillEl.setPointerCapture(pid); } catch { }
+                    pulseMag(500);
+                    setLensed(idx);
+                    indEl.style.setProperty('--ind-sx', '1.24');
+                    indEl.style.setProperty('--ind-sy', '1.16');
+                });
+            });
+
+            pillEl.addEventListener('pointermove', (e) => {
+                if (!dragging || e.pointerId !== pid) return;
+                const dy = e.clientY - startY;
+                if (!didScrub && Math.abs(dy) > 6) didScrub = true;
+                if (!didScrub) return;
+
+                const rect = pillEl.getBoundingClientRect();
+                const tabH = tabs[0] ? tabs[0].offsetHeight : 64;
+                const maxTop = Math.max(5, pillEl.clientHeight - tabH - 5);
+                const targetY = Math.max(5, Math.min(maxTop, e.clientY - rect.top - tabH / 2));
+                const vel = Math.abs(e.clientY - lastY);
+                lastY = e.clientY;
+
+                indEl.style.transition = 'none';
+                indEl.style.setProperty('--ind-y', `${targetY}px`);
+                indEl.style.setProperty('--ind-sx', String(Math.min(1.28, 1.22 + vel * 0.005)));
+                indEl.style.setProperty('--ind-sy', String(Math.min(1.24, 1.14 + vel * 0.008)));
+
+                let nearest = 0;
+                let bestDist = Infinity;
+                tabs.forEach((t, i) => {
+                    const center = t.offsetTop + t.offsetHeight / 2;
+                    const d = Math.abs((targetY + tabH / 2) - center);
+                    if (d < bestDist) {
+                        bestDist = d;
+                        nearest = i;
+                    }
+                });
+                hovIdx = nearest;
+                setLensed(nearest);
+            });
+
+            const finishScrub = (e) => {
+                if (!dragging || e.pointerId !== pid) return;
+                dragging = false;
+                indEl.style.transition = '';
+                indEl.style.setProperty('--ind-sx', '1');
+                indEl.style.setProperty('--ind-sy', '1');
+                pillEl.classList.remove('is-magnifying');
+                indEl.classList.remove('is-magnifying');
+                tabs.forEach((t) => t.classList.remove('is-lensed'));
+                try { pillEl.releasePointerCapture(pid); } catch { }
+
+                if (didScrub && hovIdx >= 0) {
+                    onPick(hovIdx, tabs[hovIdx]);
+                } else {
+                    const activeIdx = Math.max(0, tabs.findIndex((t) => t.classList.contains('active')));
+                    moveVerticalIndicator(pillEl, indEl, activeIdx);
+                }
+            };
+
+            pillEl.addEventListener('pointerup', finishScrub);
+            pillEl.addEventListener('pointercancel', finishScrub);
+        }
+
         if (App && studyModes) {
             const dashPill = document.getElementById('corner-pill-dashboard');
             const studyPill = document.getElementById('corner-pill-study');
             const backBtn = document.getElementById('corner-back-btn');
 
+            const handleDashPick = (idx, btn) => {
+                if (!btn) return;
+                const view = btn.dataset.cornerView;
+                moveVerticalIndicator(dashPill, document.getElementById('corner-ind-dashboard'), idx);
+                if (view === 'dashboard') {
+                    if (App.state.activeBoxKey || App.state.settingsOpen) App.navigateToDashboard(false);
+                    else window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (view === 'study') {
+                    if (App.state.boxes && App.state.boxes.length > 0) {
+                        App.openStudyBox(App.state.boxes[0].dateKey);
+                    } else {
+                        App.showToast('No study items available yet.');
+                    }
+                } else if (view === 'settings') {
+                    App.openSettings();
+                }
+            };
+
+            const handleStudyPick = (idx, btn) => {
+                if (!btn) return;
+                moveVerticalIndicator(studyPill, document.getElementById('corner-ind-study'), idx);
+                App.switchStudyMode(btn.dataset.cornerMode);
+            };
+
             if (dashPill) {
                 dashPill.querySelectorAll('[data-corner-view]').forEach((btn, idx) => {
-                    btn.addEventListener('click', () => {
-                        const view = btn.dataset.cornerView;
-                        moveVerticalIndicator(dashPill, document.getElementById('corner-ind-dashboard'), idx);
-                        if (view === 'dashboard') {
-                            if (App.state.activeBoxKey || App.state.settingsOpen) App.navigateToDashboard(false);
-                            else window.scrollTo({ top: 0, behavior: 'smooth' });
-                        } else if (view === 'study') {
-                            if (App.state.boxes && App.state.boxes.length > 0) {
-                                App.openStudyBox(App.state.boxes[0].dateKey);
-                            } else {
-                                App.showToast('No study items available yet.');
-                            }
-                        } else if (view === 'settings') {
-                            App.openSettings();
-                        }
-                    });
+                    btn.addEventListener('click', () => handleDashPick(idx, btn));
                 });
+                bindVerticalLiquidScrub(dashPill, document.getElementById('corner-ind-dashboard'), handleDashPick);
             }
 
             if (studyPill) {
                 studyPill.querySelectorAll('[data-corner-mode]').forEach((btn, idx) => {
-                    btn.addEventListener('click', () => {
-                        moveVerticalIndicator(studyPill, document.getElementById('corner-ind-study'), idx);
-                        App.switchStudyMode(btn.dataset.cornerMode);
-                    });
+                    btn.addEventListener('click', () => handleStudyPick(idx, btn));
                 });
+                bindVerticalLiquidScrub(studyPill, document.getElementById('corner-ind-study'), handleStudyPick);
             }
 
             if (backBtn) {
@@ -346,6 +610,7 @@
         }
 
         window.addEventListener('resize', () => {
+            applyNavSide(savedSide);
             if (!isVisibleViewport() && isOpen) setOpen(false);
             else if (isVisibleViewport() && isOpen) syncCornerIndicators();
         });

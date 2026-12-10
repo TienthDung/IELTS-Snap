@@ -61,6 +61,7 @@ label,
 [role="button"],
 [tabindex] {
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
 }
 
 button:focus:not(:focus-visible),
@@ -75,6 +76,7 @@ html {
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
     max-width: 100%;
+    touch-action: manipulation;
 }
 
 body {
@@ -4605,11 +4607,33 @@ body {
 
 .corner-fab-arrow {
     font-size: 1.38rem;
-    transition: transform 0.42s var(--spring-elastic);
+    transition: transform 0.65s var(--spring-elastic);
 }
 
-.corner-nav-wrap.is-open .corner-fab-arrow {
+.corner-nav-wrap.is-open:not(.is-closing) .corner-fab-arrow {
     transform: rotate(180deg);
+}
+
+/* Cổ giọt nước nối từ đỉnh .corner-nav-fab khi tách ra */
+.corner-goo-bridge {
+    position: fixed;
+    right: 34px;
+    bottom: 42px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.18) 100%);
+    backdrop-filter: blur(18px) saturate(190%);
+    -webkit-backdrop-filter: blur(18px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 74;
+}
+
+[data-theme="dark"] .corner-goo-bridge {
+    background: linear-gradient(180deg, rgba(32, 37, 48, 0.56) 0%, rgba(20, 24, 32, 0.4) 100%);
+    border-color: rgba(255, 255, 255, 0.15);
 }
 
 .corner-nav-tray {
@@ -4624,23 +4648,23 @@ body {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translateY(calc(-50% + 18px)) scale(0.92);
-    transform-origin: center right;
-    transition:
-        opacity 0.22s ease,
-        transform 0.4s var(--spring-elastic),
-        visibility 0s linear 0.22s;
+    transform: translateY(-50%);
 }
 
 .corner-nav-wrap.is-open .corner-nav-tray {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transform: translateY(-50%) scale(1);
-    transition:
-        opacity 0.24s ease,
-        transform 0.44s var(--spring-elastic),
-        visibility 0s;
+}
+
+.corner-nav-wrap.is-closing .corner-nav-tray {
+    pointer-events: none;
+}
+
+.corner-home-wrap,
+.corner-back-orb,
+.corner-dock-pill {
+    will-change: transform, opacity;
 }
 
 .corner-stack-group {
@@ -4780,6 +4804,9 @@ body {
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.92),
         0 16px 34px -12px rgba(14, 29, 52, 0.2);
+    touch-action: none;
+    user-select: none;
+    overflow: visible;
 }
 
 .corner-dock-pill .mobile-dock-indicator {
@@ -4794,10 +4821,25 @@ body {
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.96),
         0 6px 14px -4px rgba(14, 29, 52, 0.14);
-    transform: translate3d(0, var(--ind-y, 5px), 0);
-    transition: transform 0.42s var(--spring-elastic), height 0.32s var(--spring-snappy);
+    transform: translate3d(0, var(--ind-y, 5px), 0) scale(var(--ind-sx, 1), var(--ind-sy, 1));
+    transition:
+        transform 0.42s var(--spring-elastic),
+        height 0.32s var(--spring-snappy),
+        background 0.22s ease,
+        box-shadow 0.25s ease;
     pointer-events: none;
     z-index: 1;
+}
+
+.corner-dock-pill .mobile-dock-indicator.is-magnifying {
+    z-index: 3;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.18) 100%);
+    backdrop-filter: blur(8px) saturate(210%) brightness(1.06);
+    -webkit-backdrop-filter: blur(8px) saturate(210%) brightness(1.06);
+    border-color: rgba(255, 255, 255, 0.96);
+    box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        0 16px 32px -6px rgba(14, 29, 52, 0.22);
 }
 
 .corner-dock-pill .mobile-dock-tab {
@@ -4815,7 +4857,13 @@ body {
     font-size: 1.42rem;
     text-decoration: none;
     cursor: pointer;
-    transition: color 0.22s ease, transform 0.25s var(--spring-elastic);
+    transition: color 0.22s ease, transform 0.28s var(--spring-elastic);
+}
+
+.corner-dock-pill .mobile-dock-tab.is-lensed {
+    z-index: 4;
+    transform: scale(1.22);
+    color: var(--text-primary);
 }
 
 .corner-dock-pill .mobile-dock-tab:hover,
@@ -4936,4 +4984,100 @@ body {
     .wr-textarea {
         min-height: 210px;
     }
+}
+
+
+/* ==========================================================================
+   IPAD-ONLY SETTING: CHUYỂN NAVIGATION SANG TRÁI / PHẢI
+   ========================================================================== */
+.ipad-only-setting {
+    display: none;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(14, 29, 52, 0.08);
+}
+
+[data-theme="dark"] .ipad-only-setting {
+    border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 721px) and (max-width: 1220px) {
+    .ipad-only-setting {
+        display: flex;
+    }
+}
+
+.nav-side-switch {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: repeat(2, 66px);
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    background: rgba(14, 29, 52, 0.06);
+    border: 1px solid rgba(14, 29, 52, 0.08);
+}
+
+.nav-side-pill {
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    width: 66px;
+    height: 34px;
+    border-radius: var(--radius-pill);
+    background: var(--text-primary);
+    transform: translateX(66px);
+    transition: transform 0.36s var(--spring-elastic);
+    pointer-events: none;
+}
+
+.nav-side-switch.is-left .nav-side-pill {
+    transform: translateX(0);
+}
+
+.nav-side-btn {
+    position: relative;
+    z-index: 1;
+    width: 66px;
+    height: 34px;
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.22s ease;
+}
+
+.nav-side-btn.active {
+    color: var(--bg-surface);
+}
+
+[data-theme="dark"] .nav-side-switch {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="dark"] .nav-side-pill {
+    background: #f2f3f7;
+}
+
+[data-theme="dark"] .nav-side-btn.active {
+    color: #111318;
+}
+
+/* Giao diện Navigation khi người dùng iPad chuyển sang BÊN TRÁI */
+.corner-nav-wrap.is-left .corner-nav-fab {
+    left: 24px;
+    right: auto;
+}
+
+.corner-nav-wrap.is-left .corner-goo-bridge {
+    left: 34px;
+    right: auto;
+}
+
+.corner-nav-wrap.is-left .corner-nav-tray {
+    left: 24px;
+    right: auto;
 }
