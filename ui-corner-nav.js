@@ -8,11 +8,10 @@
  */
 
 (function initCornerNav() {
-    const mobileMQ = window.matchMedia('(max-width: 720px)');
     const ipadMQ = window.matchMedia('(min-width: 721px) and (max-width: 1220px)');
     const NAV_SIDE_KEY = 'lexicon_ielts_nav_side_v1';
-    const isVisibleViewport = () => !mobileMQ.matches;
     const isIpadViewport = () => ipadMQ.matches;
+    const isVisibleViewport = () => ipadMQ.matches;
 
     function detectPage() {
         const path = (window.location.pathname || '').toLowerCase();
@@ -22,21 +21,29 @@
         return 'index';
     }
 
+    const BACK_ICON_SVG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>`;
+
+    const STUDY_TAB_ICONS = {
+        flashcard: `<i class="fa-solid fa-folder-closed" aria-hidden="true"></i>`,
+        list: `<i class="fa-solid fa-table-list" aria-hidden="true"></i>`,
+        context: `<i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>`,
+    };
+
     const STUDY_MODES_BY_PAGE = {
         reading: [
-            { mode: 'flashcard', label: 'Flashcards', icon: 'fa-solid fa-layer-group' },
-            { mode: 'list', label: 'List', icon: 'fa-solid fa-list' },
-            { mode: 'context', label: 'Context', icon: 'fa-solid fa-pen' },
+            { mode: 'flashcard', label: 'Flashcards', iconHtml: STUDY_TAB_ICONS.flashcard },
+            { mode: 'list', label: 'List', iconHtml: STUDY_TAB_ICONS.list },
+            { mode: 'context', label: 'Quizzes', iconHtml: STUDY_TAB_ICONS.context },
         ],
         speaking: [
-            { mode: 'flashcard', label: 'Practice', icon: 'fa-solid fa-comments' },
-            { mode: 'list', label: 'List', icon: 'fa-solid fa-list' },
-            { mode: 'context', label: 'Phrases', icon: 'fa-solid fa-wand-magic-sparkles' },
+            { mode: 'flashcard', label: 'Practice', iconHtml: STUDY_TAB_ICONS.flashcard },
+            { mode: 'list', label: 'List', iconHtml: STUDY_TAB_ICONS.list },
+            { mode: 'context', label: 'Quizzes', iconHtml: STUDY_TAB_ICONS.context },
         ],
         writing: [
-            { mode: 'flashcard', label: 'Write', icon: 'fa-solid fa-pen-to-square' },
-            { mode: 'list', label: 'Outline', icon: 'fa-solid fa-list-check' },
-            { mode: 'context', label: 'Model', icon: 'fa-solid fa-file-lines' },
+            { mode: 'flashcard', label: 'Write', iconHtml: STUDY_TAB_ICONS.flashcard },
+            { mode: 'list', label: 'Outline', iconHtml: STUDY_TAB_ICONS.list },
+            { mode: 'context', label: 'Model', iconHtml: STUDY_TAB_ICONS.context },
         ],
     };
 
@@ -74,7 +81,7 @@
                 .map(
                     (m, idx) => `
           <button class="mobile-dock-tab${idx === 0 ? ' active' : ''}" data-corner-mode="${m.mode}" type="button" aria-label="${m.label}">
-            <i class="${m.icon}" aria-hidden="true"></i>
+            ${m.iconHtml}
           </button>`
                 )
                 .join('');
@@ -97,7 +104,7 @@
         </div>
         <div class="corner-stack-group hidden" id="corner-dock-study">
           <button class="corner-orb-btn corner-back-orb" id="corner-back-btn" type="button" aria-label="Back to Library">
-            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            ${BACK_ICON_SVG}
           </button>
           <div class="mobile-dock-pill has-indicator corner-dock-pill" id="corner-pill-study">
             <div class="mobile-dock-indicator" id="corner-ind-study" aria-hidden="true"></div>

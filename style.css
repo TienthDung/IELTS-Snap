@@ -4567,7 +4567,14 @@ body {
     position: fixed;
     inset: 0;
     z-index: 75;
+    display: none;
     pointer-events: none;
+}
+
+@media (min-width: 721px) and (max-width: 1220px) {
+    .corner-nav-wrap {
+        display: block;
+    }
 }
 
 .corner-nav-fab {
@@ -4894,7 +4901,7 @@ body {
     border-color: transparent;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 720px), (min-width: 1221px) {
     .corner-nav-wrap {
         display: none !important;
     }
@@ -4903,6 +4910,12 @@ body {
 /* ==========================================================================
    IPAD PRO 11-INCH RESPONSIVE (PORTRAIT 834px & LANDSCAPE 1194px)
    ========================================================================== */
+@media (min-width: 721px) and (max-width: 1220px) {
+    .study-header .segmented-control {
+        display: none;
+    }
+}
+
 @media (min-width: 721px) and (max-width: 960px) {
     /* iPad Pro 11" Dọc (834 x 1194) */
     .app-shell {

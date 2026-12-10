@@ -10,11 +10,16 @@ const STORAGE_KEYS = {
 };
 
 const PAGE_SIZE = {
-    BOXES: 8,
+    BOXES_DESKTOP: 12,
+    BOXES_MOBILE: 8,
     QUESTIONS: 10,
     LIST: 8,
     SEARCH: 8,
 };
+
+function getBoxesPageSize() {
+    return window.innerWidth <= 760 ? PAGE_SIZE.BOXES_MOBILE : PAGE_SIZE.BOXES_DESKTOP;
+}
 
 const TOPIC_IMAGE_MAP = {
     'Work & Studies': 'assets/images/topic-work-studies.jpg',
@@ -492,10 +497,11 @@ function renderDashboard(errorMessage = '') {
         return;
     }
 
-    const totalPages = Math.ceil(sortedBoxes.length / PAGE_SIZE.BOXES);
+    const boxesPerPage = getBoxesPageSize();
+    const totalPages = Math.ceil(sortedBoxes.length / boxesPerPage);
     if (state.boxesPage > totalPages) state.boxesPage = totalPages;
-    const startIdx = (state.boxesPage - 1) * PAGE_SIZE.BOXES;
-    const pageBoxes = sortedBoxes.slice(startIdx, startIdx + PAGE_SIZE.BOXES);
+    const startIdx = (state.boxesPage - 1) * boxesPerPage;
+    const pageBoxes = sortedBoxes.slice(startIdx, startIdx + boxesPerPage);
 
     const frag = document.createDocumentFragment();
     for (const box of pageBoxes) {
@@ -625,7 +631,7 @@ function handleGlobalSearch(query, resetPage = true) {
     if (!q) {
         if (toolbar) toolbar.classList.remove('hidden');
         grid.classList.remove('hidden');
-        if (boxesPg && Math.ceil(state.boxes.length / PAGE_SIZE.BOXES) > 1) {
+        if (boxesPg && Math.ceil(state.boxes.length / getBoxesPageSize()) > 1) {
             boxesPg.classList.remove('hidden');
         }
         resultsEl.classList.add('hidden');
@@ -1665,6 +1671,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     on('search:close', () => setAcOpen(false));
+
+    const mobileBoxesMQ = window.matchMedia('(max-width: 760px)');
+    const onBoxesViewportChange = () => {
+        if (!state.activeBoxKey && !state.settingsOpen && !state.lastSearchQuery.trim()) {
+            renderDashboard();
+        }
+    };
+    if (mobileBoxesMQ.addEventListener) mobileBoxesMQ.addEventListener('change', onBoxesViewportChange);
+    else if (mobileBoxesMQ.addListener) mobileBoxesMQ.addListener(onBoxesViewportChange);
 
     // Grid-to-List Morph Toggle
     const viewMorphToggle = document.getElementById('view-morph-toggle');
