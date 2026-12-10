@@ -20,11 +20,12 @@
         '1.1': { value: 1.1, short: '1.1×', label: '1.1× · Fast', sub: 'Fluent exam tempo (1.1×)' },
     };
 
-    // Cấu hình giọng chuẩn dự phòng khi trình duyệt/WebView chưa trả danh sách getVoices() kịp
-    const FALLBACK_VOICES = [
+    // Bộ 3 giọng chuẩn IELTS (UK / US / AU) luôn đảm bảo có mặt kể cả trên Chrome Android chỉ cài sẵn 1 gói giọng offline
+    const CORE_LOCALE_PROFILES = [
         {
             voice: null,
-            voiceURI: '__fallback_en-GB',
+            id: '__locale_en-GB',
+            voiceURI: '__locale_en-GB',
             name: 'British English',
             displayName: 'British Standard',
             lang: 'en-GB',
@@ -34,10 +35,12 @@
             priority: 0,
             quality: 10,
             isFallback: true,
+            isLocaleMode: true,
         },
         {
             voice: null,
-            voiceURI: '__fallback_en-US',
+            id: '__locale_en-US',
+            voiceURI: '__locale_en-US',
             name: 'American English',
             displayName: 'American Standard',
             lang: 'en-US',
@@ -47,10 +50,12 @@
             priority: 1,
             quality: 9,
             isFallback: true,
+            isLocaleMode: true,
         },
         {
             voice: null,
-            voiceURI: '__fallback_en-AU',
+            id: '__locale_en-AU',
+            voiceURI: '__locale_en-AU',
             name: 'Australian English',
             displayName: 'Australian Standard',
             lang: 'en-AU',
@@ -60,6 +65,7 @@
             priority: 2,
             quality: 8,
             isFallback: true,
+            isLocaleMode: true,
         },
     ];
 
@@ -146,9 +152,21 @@
         }
     }
 
-    /* ---------- 2. LỌC & SẮP XẾP GIỌNG TIẾNG ANH CHẤT LƯỢNG CAO ---------- */
+    /* ---------- 2. LỌC & SẮP XẾP GIỌNG TIẾNG ANH CHẤT LƯỢNG CAO (DESKTOP + IOS + ANDROID) ---------- */
     function normalizeLang(lang) {
-        return String(lang || '').trim().replace(/_/g, '-');
+        let s = String(lang || '').trim().replace(/_/g, '-');
+        // Chuẩn hóa mã ngôn ngữ 3 ký tự trên Samsung TTS / Google TTS Android (eng-GBR, eng-USA, eng-AUS, en-UK...)
+        s = s.replace(/^eng(?=-|$)/i, 'en');
+        s = s
+            .replace(/^en-GBR\b/i, 'en-GB')
+            .replace(/^en-UK\b/i, 'en-GB')
+            .replace(/^en-USA\b/i, 'en-US')
+            .replace(/^en-AUS\b/i, 'en-AU')
+            .replace(/^en-CAN\b/i, 'en-CA')
+            .replace(/^en-IRL\b/i, 'en-IE')
+            .replace(/^en-NZL\b/i, 'en-NZ')
+            .replace(/^en-IND\b/i, 'en-IN');
+        return s;
     }
 
     function getLocalePriority(langNorm) {
@@ -162,35 +180,57 @@
 
     function getRegionMeta(langNorm) {
         const lower = langNorm.toLowerCase();
-        if (lower.startsWith('en-gb')) return { code: 'UK', region: 'British English', locale: 'en-GB' };
-        if (lower.startsWith('en-us')) return { code: 'US', region: 'American English', locale: 'en-US' };
-        if (lower.startsWith('en-au')) return { code: 'AU', region: 'Australian English', locale: 'en-AU' };
-        if (lower.startsWith('en-ie')) return { code: 'IE', region: 'Irish English', locale: 'en-IE' };
-        if (lower.startsWith('en-ca')) return { code: 'CA', region: 'Canadian English', locale: 'en-CA' };
-        if (lower.startsWith('en-nz')) return { code: 'NZ', region: 'New Zealand English', locale: 'en-NZ' };
-        if (lower.startsWith('en-in')) return { code: 'IN', region: 'Indian English', locale: 'en-IN' };
-        return { code: 'EN', region: 'English', locale: langNorm || 'en' };
+        if (lower.startsWith('en-gb')) return { code: 'UK', region: 'British English', locale: 'en-GB', standardLabel: 'British Standard' };
+        if (lower.startsWith('en-us')) return { code: 'US', region: 'American English', locale: 'en-US', standardLabel: 'American Standard' };
+        if (lower.startsWith('en-au')) return { code: 'AU', region: 'Australian English', locale: 'en-AU', standardLabel: 'Australian Standard' };
+        if (lower.startsWith('en-ie')) return { code: 'IE', region: 'Irish English', locale: 'en-IE', standardLabel: 'Irish Standard' };
+        if (lower.startsWith('en-ca')) return { code: 'CA', region: 'Canadian English', locale: 'en-CA', standardLabel: 'Canadian Standard' };
+        if (lower.startsWith('en-nz')) return { code: 'NZ', region: 'New Zealand English', locale: 'en-NZ', standardLabel: 'New Zealand Standard' };
+        if (lower.startsWith('en-in')) return { code: 'IN', region: 'Indian English', locale: 'en-IN', standardLabel: 'Indian Standard' };
+        return { code: 'EN', region: 'English', locale: langNorm || 'en', standardLabel: 'English Standard' };
     }
 
-    function cleanVoiceDisplayName(rawName) {
-        let name = String(rawName || 'English Voice').trim();
+    function cleanVoiceDisplayName(rawName, meta) {
+        let name = String(rawName || '').trim();
+        if (!name) return (meta && meta.standardLabel) || 'English Voice';
+
+        // Chrome Android thường trả tên vùng dịch theo ngôn ngữ máy (vd: "Tiếng Anh Hoa Kỳ", "Tiếng Anh (Anh)", "English (United States)")
+        if (
+            /^Tiếng\s+Anh\b/i.test(name) ||
+            /^English\s*\([^\x29]+\)$/i.test(name) ||
+            /^English\s+(United Kingdom|United States|Australia|India|Canada|Ireland|New Zealand)$/i.test(name)
+        ) {
+            return (meta && meta.standardLabel) || 'English Standard';
+        }
+
+        // Mã giọng nội bộ Google TTS trên Android (vd: "en-gb-x-gba-local", "en-us-x-sfg#male_1-network")
+        const androidCodec = name.match(/^en-[a-z]{2}-x-([a-z0-9]+)(?:[#_-]([a-z0-9_]+))?-(local|network)$/i);
+        if (androidCodec) {
+            const tag = androidCodec[1].toUpperCase();
+            const mode = androidCodec[3].toLowerCase() === 'network' ? 'Online' : 'Device';
+            return `Google ${(meta && meta.code) || 'EN'} · ${tag} (${mode})`;
+        }
+
         const isNatural = /\b(Natural|Enhanced|Premium)\b/i.test(name);
         const qualityTag = name.match(/\b(Enhanced|Premium|Natural)\b/i);
 
         name = name
+            .replace(/^Android\s+Speech\s+Recognition\s+and\s+Synthesis\s+from\s+Google\s+/i, 'Google ')
+            .replace(/^com\.google\.android\.tts[:\s-]*/i, 'Google ')
+            .replace(/^com\.samsung\.SMT[:\s-]*/i, 'Samsung ')
             .replace(/^Microsoft\s+/i, '')
             .replace(/\s+Online\s*\(Natural\)/i, '')
             .replace(/\s*-\s*English\s*\([^\x29]*\)/i, '')
             .replace(/^Google\s+UK\s+English\s+/i, 'Google UK ')
             .replace(/^Google\s+US\s+English$/i, 'Google US')
             .replace(/^Apple\s+/i, '')
-            .replace(/\s*\(en-[A-Z]{2}\)/i, '')
+            .replace(/\s*\(en[-_][A-Za-z]{2,3}\)/i, '')
             .trim();
 
         if (isNatural && qualityTag && !new RegExp(`\\b${qualityTag[1]}\\b`, 'i').test(name)) {
             name = `${name} (${qualityTag[1]})`;
         }
-        return name || 'English Voice';
+        return name || (meta && meta.standardLabel) || 'English Voice';
     }
 
     function scoreVoiceQuality(voice) {
@@ -210,11 +250,19 @@
     function describeVoice(voice) {
         const langNorm = normalizeLang(voice.lang);
         const meta = getRegionMeta(langNorm);
+        const rawURI = String(voice.voiceURI || '').trim();
+        const rawName = String(voice.name || '').trim();
+        // Khóa định danh kết hợp cả URI + name + lang để không gộp nhầm các giọng có cùng voiceURI rỗng/chung trên Mobile
+        const uniqueId = rawURI && rawName && rawURI !== rawName
+            ? `${rawURI}||${rawName}||${langNorm}`
+            : `${rawURI || rawName || 'voice'}||${langNorm}`;
+
         return {
             voice,
-            voiceURI: voice.voiceURI,
-            name: voice.name,
-            displayName: cleanVoiceDisplayName(voice.name),
+            id: uniqueId,
+            voiceURI: rawURI || rawName || meta.locale,
+            name: rawName,
+            displayName: cleanVoiceDisplayName(rawName, meta),
             lang: langNorm,
             code: meta.code,
             region: meta.region,
@@ -222,30 +270,62 @@
             priority: getLocalePriority(langNorm),
             quality: scoreVoiceQuality(voice),
             isFallback: false,
+            isLocaleMode: false,
         };
     }
 
+    /**
+     * Luôn bảo đảm người dùng trên Mobile (đặc biệt Chrome Android chỉ báo 1 giọng en-US trong getVoices())
+     * vẫn có đủ cả 3 chuẩn giọng IELTS (UK en-GB, US en-US, AU en-AU) để chuyển đổi qua cơ chế utter.lang!
+     */
     function getDisplayVoiceList() {
-        return englishVoices.length > 0 ? englishVoices : FALLBACK_VOICES;
+        if (!englishVoices.length) return CORE_LOCALE_PROFILES;
+
+        const hasLocale = {
+            'en-gb': englishVoices.some((v) => v.locale.toLowerCase() === 'en-gb'),
+            'en-us': englishVoices.some((v) => v.locale.toLowerCase() === 'en-us'),
+            'en-au': englishVoices.some((v) => v.locale.toLowerCase() === 'en-au'),
+        };
+
+        const supplemented = englishVoices.slice();
+        CORE_LOCALE_PROFILES.forEach((profile) => {
+            if (!hasLocale[profile.locale.toLowerCase()]) {
+                supplemented.push(profile);
+            }
+        });
+
+        supplemented.sort((a, b) => {
+            const tierA = a.priority <= 2 ? 0 : 1;
+            const tierB = b.priority <= 2 ? 0 : 1;
+            if (tierA !== tierB) return tierA - tierB;
+            if (a.priority !== b.priority) return a.priority - b.priority;
+            if (a.isLocaleMode !== b.isLocaleMode) return a.isLocaleMode ? 1 : -1;
+            if (b.quality !== a.quality) return b.quality - a.quality;
+            return a.displayName.localeCompare(b.displayName);
+        });
+
+        return supplemented;
     }
 
-    /**
-     * Tuyệt đối KHÔNG gọi refreshVoices() bên trong getSelectedVoiceItem()
-     * để tránh đệ quy vô hạn: refreshVoices() -> notifyListeners() -> getSelectedVoiceItem() -> refreshVoices()
-     * khi synth.getVoices() trả mảng rỗng [] lúc mới tải trang!
-     */
+    function findVoiceInList(list, key) {
+        if (!key) return null;
+        const exact = list.find((v) => v.id === key || v.voiceURI === key);
+        if (exact) return exact;
+        if (key.indexOf('__fallback_') === 0 || key.indexOf('__locale_') === 0) {
+            const targetLocale = key.replace(/^__(?:fallback|locale)_/, '').toLowerCase();
+            const realMatch = list.find((v) => !v.isLocaleMode && v.locale.toLowerCase() === targetLocale);
+            if (realMatch) return realMatch;
+            return list.find((v) => v.locale.toLowerCase() === targetLocale) || null;
+        }
+        return null;
+    }
+
     function getSelectedVoiceItem() {
         const list = getDisplayVoiceList();
         if (!list.length) return null;
         if (savedVoiceURI) {
-            const exact = list.find((v) => v.voiceURI === savedVoiceURI);
-            if (exact) return exact;
-            // Nếu trước đó user chọn preset dự phòng (__fallback_en-US) và nay danh sách giọng thật đã nạp xong, khớp sang giọng thật cùng vùng
-            if (savedVoiceURI.indexOf('__fallback_') === 0) {
-                const targetLocale = savedVoiceURI.replace('__fallback_', '').toLowerCase();
-                const byLocale = list.find((v) => v.locale.toLowerCase() === targetLocale);
-                if (byLocale) return byLocale;
-            }
+            const matched = findVoiceInList(list, savedVoiceURI);
+            if (matched) return matched;
         }
         return list[0];
     }
@@ -266,7 +346,12 @@
                 }
 
                 const allEn = rawVoices
-                    .filter((v) => /^en(-|$)/i.test(normalizeLang(v.lang)))
+                    .filter((v) => {
+                        const norm = normalizeLang(v.lang);
+                        if (/^en(-|$)/i.test(norm)) return true;
+                        // Dự phòng trường hợp Android TTS để v.lang rỗng nhưng tên giọng ghi English / Tiếng Anh
+                        return !norm && /\b(English|Tiếng\s+Anh)\b/i.test(String(v.name || ''));
+                    })
                     .map(describeVoice);
 
                 const nonNovelty = allEn.filter((item) => !NOVELTY_VOICE_RX.test(item.name));
@@ -275,10 +360,24 @@
                 const seen = new Set();
                 const deduped = [];
                 pool.forEach((item) => {
-                    const key = `${item.voiceURI}::${item.lang}`;
-                    if (!seen.has(key)) {
-                        seen.add(key);
+                    if (!seen.has(item.id)) {
+                        seen.add(item.id);
                         deduped.push(item);
+                    }
+                });
+
+                // Đánh số hậu tố nếu có nhiều giọng trùng tên rút gọn trong cùng 1 vùng (vd: 2 giọng Google UK trên Android)
+                const labelCount = {};
+                deduped.forEach((item) => {
+                    const k = `${item.code}::${item.displayName}`;
+                    labelCount[k] = (labelCount[k] || 0) + 1;
+                });
+                const labelIndex = {};
+                deduped.forEach((item) => {
+                    const k = `${item.code}::${item.displayName}`;
+                    if (labelCount[k] > 1) {
+                        labelIndex[k] = (labelIndex[k] || 0) + 1;
+                        item.displayName = `${item.displayName} #${labelIndex[k]}`;
                     }
                 });
 
@@ -295,13 +394,16 @@
                 const otherAccents = deduped.filter((v) => v.priority > 2);
                 englishVoices = coreAccents.concat(otherAccents);
 
-                if (englishVoices.length > 0) {
+                const displayList = getDisplayVoiceList();
+                if (displayList.length > 0) {
                     if (!savedVoiceURI) {
-                        savedVoiceURI = englishVoices[0].voiceURI;
-                    } else if (savedVoiceURI.indexOf('__fallback_') === 0) {
-                        const targetLocale = savedVoiceURI.replace('__fallback_', '').toLowerCase();
-                        const promoted = englishVoices.find((v) => v.locale.toLowerCase() === targetLocale) || englishVoices[0];
-                        saveVoiceURI(promoted.voiceURI);
+                        savedVoiceURI = displayList[0].id;
+                    } else if (savedVoiceURI.indexOf('__fallback_') === 0 || savedVoiceURI.indexOf('__locale_') === 0) {
+                        const targetLocale = savedVoiceURI.replace(/^__(?:fallback|locale)_/, '').toLowerCase();
+                        const realPromoted = englishVoices.find((v) => v.locale.toLowerCase() === targetLocale);
+                        if (realPromoted) {
+                            saveVoiceURI(realPromoted.id);
+                        }
                     }
                 }
             }
@@ -315,11 +417,14 @@
 
     function getSelectedVoice() {
         const item = getSelectedVoiceItem();
-        if (!item || item.isFallback) return null;
+        if (!item || item.isFallback || item.isLocaleMode) return null;
         if (synth) {
             try {
                 const liveVoices = synth.getVoices() || [];
-                const live = liveVoices.find((v) => v.voiceURI === item.voiceURI);
+                const live =
+                    liveVoices.find((v) => v.voiceURI === item.voiceURI && v.name === item.name) ||
+                    liveVoices.find((v) => v.voiceURI === item.voiceURI) ||
+                    liveVoices.find((v) => v.name === item.name);
                 if (live) return live;
             } catch (e) {
                 // ignore
@@ -797,13 +902,13 @@
     }
 
     /* ---------- 5. PUBLIC STATE SETTERS & EVENTS ---------- */
-    function setVoice(voiceURI) {
+    function setVoice(voiceIdOrURI) {
         const list = getDisplayVoiceList();
-        const found = list.find((v) => v.voiceURI === voiceURI);
+        const found = findVoiceInList(list, voiceIdOrURI);
         if (found) {
-            saveVoiceURI(found.voiceURI);
+            saveVoiceURI(found.id || found.voiceURI);
         } else {
-            saveVoiceURI(voiceURI);
+            saveVoiceURI(voiceIdOrURI);
         }
         if (speakingState) stop();
         notifyListeners();
@@ -1126,6 +1231,9 @@
             {
                 onBeforeOpen: () => {
                     refreshVoices();
+                    if (englishVoices.length <= 1) {
+                        setTimeout(refreshVoices, 350);
+                    }
                 },
             }
         );
@@ -1174,12 +1282,13 @@
             }
 
             if (voiceListEl) {
-                const activeURI = selected ? selected.voiceURI : '';
+                const activeId = selected ? (selected.id || selected.voiceURI) : '';
                 voiceListEl.innerHTML = voices
                     .map((v, idx) => {
-                        const isAct = v.voiceURI === activeURI;
+                        const valId = v.id || v.voiceURI;
+                        const isAct = valId === activeId;
                         return `
-                            <button type="button" class="lg-dd-option${isAct ? ' active' : ''}" role="option" aria-selected="${isAct}" data-value="${escapeHtml(v.voiceURI)}" style="--i:${Math.min(idx, 8)}">
+                            <button type="button" class="lg-dd-option${isAct ? ' active' : ''}" role="option" aria-selected="${isAct}" data-value="${escapeHtml(valId)}" style="--i:${Math.min(idx, 8)}">
                                 <span class="lg-voice-badge">${escapeHtml(v.code)}</span>
                                 <span class="lg-opt-main">
                                     <span class="lg-opt-title">${escapeHtml(v.displayName)}</span>
@@ -1264,7 +1373,11 @@
         } catch (e) {
             // ignore
         }
-        [250, 800, 2000].forEach((ms) => setTimeout(refreshVoices, ms));
+        [180, 500, 1200, 2500, 4500].forEach((ms) => {
+            setTimeout(() => {
+                if (englishVoices.length <= 1) refreshVoices();
+            }, ms);
+        });
     }
 
     window.addEventListener('pagehide', stop);

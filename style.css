@@ -5293,7 +5293,7 @@ body {
     width: 288px;
     padding: 6px;
     border-radius: 20px;
-    background: rgba(252, 251, 248, 0.95);
+    background: rgba(252, 251, 248, 0.99);
     backdrop-filter: blur(28px) saturate(185%);
     -webkit-backdrop-filter: blur(28px) saturate(185%);
     box-shadow:
