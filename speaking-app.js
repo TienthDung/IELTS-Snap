@@ -10,16 +10,46 @@ const STORAGE_KEYS = {
 };
 
 const PAGE_SIZE = {
-    BOXES: 9,
+    BOXES: 8,
+    QUESTIONS: 10,
     LIST: 8,
     SEARCH: 8,
+};
+
+const TOPIC_IMAGE_MAP = {
+    'Work & Studies': 'assets/images/topic-work-studies.jpg',
+    'Hometown & Accommodation': 'assets/images/topic-hometown.jpg',
+    'Family & Friends': 'assets/images/topic-family-friends.jpg',
+    'Daily Routine & Time Management': 'assets/images/topic-daily-routine.jpg',
+    'Childhood & Memories': 'assets/images/topic-childhood.jpg',
+    'Personal Qualities & Emotions': 'assets/images/topic-qualities.jpg',
+    'Dreams, Goals & Decisions': 'assets/images/topic-dreams-goals.jpg',
+    'Hobbies & Free Time Activities': 'assets/images/topic-hobbies.svg',
+    'Books & Reading': 'assets/images/topic-books-reading.jpg',
+    'Movies & TV Shows': 'assets/images/topic-movies-tv.svg',
+    'Music & Musical Instruments': 'assets/images/topic-music.svg',
+    'Art, Photography & Museums': 'assets/images/topic-art-photography.svg',
+    'Sports & Outdoor Activities': 'assets/images/topic-sports-outdoor.jpg',
+    'Technology & Gadgets': 'assets/images/topic-technology.jpg',
+    'Social Media & Internet': 'assets/images/topic-social-media.jpg',
+    'Apps & Websites': 'assets/images/topic-apps-websites.jpg',
+    'News & Advertising': 'assets/images/topic-news-advertising.svg',
+    'Artificial Intelligence & Science': 'assets/images/topic-ai-science.svg',
+    'Travel & Holidays': 'assets/images/topic-travel-holidays.svg',
+    'Transportation & Traffic': 'assets/images/topic-transportation.svg',
+    'Architecture & Buildings': 'assets/images/topic-architecture.svg',
+    'Parks, Gardens & Public Spaces': 'assets/images/topic-parks-gardens.svg',
+    'Culture, Traditions & Festivals': 'assets/images/topic-culture-festivals.svg',
+    'Languages & Globalisation': 'assets/images/topic-languages.svg',
 };
 
 const state = {
     items: [],
     boxes: [], // [{ dateKey: 'topic-0', shortLabel: 'Work & Studies', fullLabel: 'Work & Studies', order: 0, items: [...] }]
-    sortBy: 'default', // 'default' | 'topic-asc' | 'topic-desc' | 'progress-asc'
+    sortBy: 'default', // 'default' | 'topic-asc' | 'topic-desc'
+    boxesLayout: 'grid', // 'grid' | 'list'
     boxesPage: 1,
+    questionsPage: 1,
     listPage: 1,
     searchPage: 1,
     lastSearchQuery: '',
@@ -28,6 +58,8 @@ const state = {
     settingsOpen: false,
     theme: 'light',
     studyMode: 'flashcard',
+    openQuestionIdx: -1,
+    openKeysIdx: -1,
     fcIndex: 0,
     fcFlipped: false,
     fcAdvanceTimer: null,
@@ -434,21 +466,18 @@ function createPaginationController(containerId, onPageChange) {
 }
 
 let boxesPaginator = null;
+let questionsPaginator = null;
 let listPaginator = null;
 let searchPaginator = null;
 
 function renderDashboard(errorMessage = '') {
     const total = state.items.length;
-    const totalMastered = state.items.filter(
-        (it) => state.progress[getItemKey(it)] === 'mastered'
-    ).length;
-    const percentAll = total ? Math.round((totalMastered / total) * 100) : 0;
 
     document.getElementById('stat-total').textContent = total;
     document.getElementById('stat-boxes').textContent = state.boxes.length;
-    document.getElementById('stat-mastered').textContent = `${percentAll}%`;
 
     const grid = document.getElementById('boxes-grid');
+    grid.classList.toggle('is-list-layout', state.boxesLayout === 'list');
     grid.innerHTML = '';
 
     const sortedBoxes = getSortedBoxes();
@@ -468,29 +497,21 @@ function renderDashboard(errorMessage = '') {
     const pageBoxes = sortedBoxes.slice(startIdx, startIdx + PAGE_SIZE.BOXES);
 
     for (const box of pageBoxes) {
-        const stats = getBoxStats(box);
-
+        const topicImg = TOPIC_IMAGE_MAP[box.shortLabel] || 'assets/images/speaking.jpg';
         const card = document.createElement('button');
         card.type = 'button';
-        card.className = 'date-box is-minimal-box';
+        card.className = 'date-box is-minimal-box is-topic-visual';
         card.innerHTML = `
-      <div>
-        <div class="box-top">
-          <div>
-            <div class="box-date-short is-topic-title">${escapeHtml(box.shortLabel)}</div>
-          </div>
-          <span class="box-count-pill">${box.items.length} Qs</span>
-        </div>
+      <div class="topic-box-media">
+        <img src="${escapeHtml(topicImg)}" alt="${escapeHtml(box.shortLabel)}" loading="lazy" />
       </div>
-      <div class="box-footer">
-        <div class="box-progress-row">
-          <span>Mastered ${stats.mastered}/${box.items.length}</span>
-          <span>${stats.percent}%</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" style="width: ${stats.percent}%"></div>
-        </div>
+      <div class="topic-box-content">
+        <div class="box-date-short is-topic-title">${escapeHtml(box.shortLabel)}</div>
+        <div class="topic-list-meta">${box.items.length} questions · Parts 1–3</div>
       </div>
+      <span class="topic-list-arrow" aria-hidden="true">
+        <i class="fa-solid fa-chevron-right"></i>
+      </span>
     `;
 
         card.addEventListener('click', () => openStudyBox(box.dateKey));
@@ -498,6 +519,84 @@ function renderDashboard(errorMessage = '') {
     }
 
     if (boxesPaginator) boxesPaginator.update(state.boxesPage, totalPages);
+}
+
+function switchBoxesLayout(nextLayout) {
+    if (nextLayout === state.boxesLayout) return;
+    const grid = document.getElementById('boxes-grid');
+    const toggle = document.getElementById('view-morph-toggle');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (toggle) {
+        toggle.classList.toggle('is-list', nextLayout === 'list');
+        toggle.querySelectorAll('.view-morph-btn').forEach((btn) => {
+            const active = btn.dataset.layout === nextLayout;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-pressed', String(active));
+        });
+    }
+
+    if (!grid) {
+        state.boxesLayout = nextLayout;
+        return;
+    }
+
+    const cards = Array.from(grid.querySelectorAll('.date-box'));
+    const firstCards = cards.map((el) => el.getBoundingClientRect());
+    const firstMedia = cards.map((el) => {
+        const m = el.querySelector('.topic-box-media');
+        return m ? m.getBoundingClientRect() : null;
+    });
+
+    state.boxesLayout = nextLayout;
+    grid.classList.toggle('is-list-layout', nextLayout === 'list');
+
+    if (reducedMotion || cards.length === 0) return;
+
+    const lastCards = cards.map((el) => el.getBoundingClientRect());
+    const lastMedia = cards.map((el) => {
+        const m = el.querySelector('.topic-box-media');
+        return m ? m.getBoundingClientRect() : null;
+    });
+
+    const timing = { duration: 460, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'none' };
+
+    cards.forEach((card, i) => {
+        const f = firstCards[i];
+        const l = lastCards[i];
+        if (f && l && l.width > 0 && l.height > 0 && card.animate) {
+            const dx = f.left - l.left;
+            const dy = f.top - l.top;
+            const sx = f.width / l.width;
+            const sy = f.height / l.height;
+            card.style.transformOrigin = '0 0';
+            card.animate(
+                [
+                    { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` },
+                    { transform: 'translate(0, 0) scale(1, 1)' },
+                ],
+                timing
+            );
+        }
+
+        const fm = firstMedia[i];
+        const lm = lastMedia[i];
+        const mediaEl = card.querySelector('.topic-box-media');
+        if (mediaEl && fm && lm && lm.width > 0 && lm.height > 0 && mediaEl.animate) {
+            const mdx = fm.left - lm.left;
+            const mdy = fm.top - lm.top;
+            const msx = fm.width / lm.width;
+            const msy = fm.height / lm.height;
+            mediaEl.style.transformOrigin = '0 0';
+            mediaEl.animate(
+                [
+                    { transform: `translate(${mdx}px, ${mdy}px) scale(${msx}, ${msy})` },
+                    { transform: 'translate(0, 0) scale(1, 1)' },
+                ],
+                timing
+            );
+        }
+    });
 }
 
 function filterItemsByQuery(query) {
@@ -661,6 +760,9 @@ function openStudyBox(topicKey) {
 
     state.activeBoxKey = topicKey;
     state.settingsOpen = false;
+    state.questionsPage = 1;
+    state.openQuestionIdx = -1;
+    state.openKeysIdx = -1;
     state.fcIndex = 0;
     state.fcFlipped = false;
     state.listFilter = 'all';
@@ -722,12 +824,9 @@ function switchStudyMode(mode) {
 function renderStudyHeader() {
     const box = getActiveBox();
     if (!box) return;
-    const stats = getBoxStats(box);
-
     document.getElementById('study-date-label').textContent = 'TOPIC';
     document.getElementById('study-box-title').textContent = box.fullLabel;
-    document.getElementById('study-box-meta').textContent =
-        `${box.items.length} questions · Mastered ${stats.mastered}/${box.items.length} (${stats.percent}%)`;
+    document.getElementById('study-box-meta').textContent = `${box.items.length} questions`;
 }
 
 function renderStudyView() {
@@ -738,10 +837,10 @@ function renderStudyView() {
 
 /* ---------- READ-ALOUD & WORD-BY-WORD RUNNING TEXT ---------- */
 function createReadAloudController() {
-    const root = document.getElementById('fc-read-aloud');
-    const playBtn = document.getElementById('fc-ra-play');
-    const timeEl = document.getElementById('fc-ra-time');
-    const textEl = document.getElementById('fc-example');
+    let root = null;
+    let playBtn = null;
+    let timeEl = null;
+    let textEl = null;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let words = [];
@@ -852,8 +951,40 @@ function createReadAloudController() {
         rafId = requestAnimationFrame(tick);
     }
 
-    function load(sentence, highlightTerms = []) {
+    function load(sentence, highlightTerms = [], targetRoot = null) {
         setPlaying(false);
+        if (targetRoot) {
+            root = targetRoot;
+            playBtn = root.querySelector('.ra-play-btn');
+            timeEl = root.querySelector('.ra-time');
+            textEl = root.querySelector('.ra-text');
+            if (playBtn && !playBtn.dataset.raBound) {
+                playBtn.dataset.raBound = '1';
+                playBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (!playing && t >= totalMs) {
+                        t = 0;
+                        paint();
+                    }
+                    setPlaying(!playing);
+                });
+            }
+            if (textEl && !textEl.dataset.raBound) {
+                textEl.dataset.raBound = '1';
+                textEl.addEventListener('click', (e) => {
+                    const target = e.target.closest('.ra-w');
+                    if (!target) return;
+                    e.stopPropagation();
+                    const idx = words.findIndex((w) => w.el === target);
+                    if (idx < 0) return;
+                    t = words[idx].start;
+                    curWord = -2;
+                    if (root) root.classList.add('is-active');
+                    paint();
+                    setPlaying(true, idx);
+                });
+            }
+        }
         words = [];
         fullText = sentence || '';
         totalMs = 0;
@@ -914,32 +1045,6 @@ function createReadAloudController() {
         paint();
     }
 
-    if (playBtn) {
-        playBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (!playing && t >= totalMs) {
-                t = 0;
-                paint();
-            }
-            setPlaying(!playing);
-        });
-    }
-
-    if (textEl) {
-        textEl.addEventListener('click', (e) => {
-            const target = e.target.closest('.ra-w');
-            if (!target) return;
-            e.stopPropagation();
-            const idx = words.findIndex((w) => w.el === target);
-            if (idx < 0) return;
-            t = words[idx].start;
-            curWord = -2;
-            if (root) root.classList.add('is-active');
-            paint();
-            setPlaying(true, idx);
-        });
-    }
-
     return {
         load,
         stop: () => setPlaying(false),
@@ -948,81 +1053,149 @@ function createReadAloudController() {
 
 let readAloud = null;
 
-/* ---------- CHẾ ĐỘ 1: PRACTICE FLASHCARD ---------- */
+/* ---------- CHẾ ĐỘ 1: ACCORDION CÂU HỎI (LUCIAN #424 · Q1..QN -> SAMPLE -> KEYS) ---------- */
+function buildQuestionBodyHtml(item, idx) {
+    const isKeysOpen = state.openKeysIdx === idx;
+    const keysHtml = item.phrasePairs.length > 0
+        ? `
+        <div class="sp-keys-section${isKeysOpen ? ' is-open' : ''}">
+          <button type="button" class="sp-keys-toggle" aria-expanded="${isKeysOpen}">
+            <span>Key Phrases &amp; Meanings (${item.phrasePairs.length})</span>
+            <i class="fa-solid fa-chevron-down sp-keys-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="sp-keys-collapse${isKeysOpen ? ' is-open' : ''}">
+            <div class="sp-keys-inner">
+              ${renderPhrasePairsHtml(item.phrasePairs, false)}
+            </div>
+          </div>
+        </div>`
+        : '';
+
+    return `
+      <div class="sp-sample-box" id="sp-ra-root-${idx}">
+        <div class="ra-header">
+          <span class="detail-label">Sample Answer</span>
+          <div class="ra-controls">
+            <span class="ra-time" aria-hidden="true">0:00 / 0:00</span>
+            <button type="button" class="ra-play-btn" aria-label="Read sample aloud" title="Listen &amp; follow words">
+              <svg class="ra-ring" viewBox="0 0 44 44" aria-hidden="true">
+                <circle cx="22" cy="22" r="20" />
+              </svg>
+              <span class="ra-ic" aria-hidden="true"><i></i><i></i></span>
+            </button>
+          </div>
+        </div>
+        <p class="example-display ra-text"></p>
+      </div>
+      ${keysHtml}
+    `;
+}
+
 function renderFlashcard() {
     const box = getActiveBox();
-    if (!box || box.items.length === 0) return;
+    const container = document.getElementById('sp-question-accordion');
+    if (!container) return;
 
-    if (state.fcIndex >= box.items.length) state.fcIndex = 0;
-    if (state.fcIndex < 0) state.fcIndex = box.items.length - 1;
-
-    const item = box.items[state.fcIndex];
-    const status = state.progress[getItemKey(item)] || '';
-
-    document.getElementById('fc-counter').textContent = `${state.fcIndex + 1} / ${box.items.length}`;
-    document.getElementById('fc-progress-fill').style.width = `${((state.fcIndex + 1) / box.items.length) * 100}%`;
-
-    const tag = document.getElementById('fc-status-tag');
-    tag.className = 'card-state-tag';
-    if (status === 'mastered') {
-        tag.textContent = 'Mastered';
-        tag.classList.add('is-mastered');
-    } else if (status === 'review') {
-        tag.textContent = 'Needs Review';
-        tag.classList.add('is-review');
-    } else {
-        tag.textContent = 'Unmarked';
+    if (!box || box.items.length === 0) {
+        container.innerHTML = '<div class="empty-state glass-panel">No questions found in this topic.</div>';
+        if (questionsPaginator) questionsPaginator.update(1, 1);
+        return;
     }
 
-    document.getElementById('fc-pos').textContent = `Q${state.fcIndex + 1}`;
-    document.getElementById('fc-pos-back').textContent = `Q${state.fcIndex + 1}`;
-    document.getElementById('fc-term').textContent = item.question;
-    document.getElementById('fc-term-back').textContent = item.question;
+    if (readAloud) readAloud.stop();
 
-    if (readAloud) {
-        readAloud.load(item.sample, item.highlightTerms);
-    } else {
-        document.getElementById('fc-example').innerHTML = highlightTermsInSentence(item.sample, item.highlightTerms);
+    const totalPages = Math.ceil(box.items.length / PAGE_SIZE.QUESTIONS);
+    if (state.questionsPage > totalPages) state.questionsPage = totalPages;
+    const startIdx = (state.questionsPage - 1) * PAGE_SIZE.QUESTIONS;
+    const pageItems = box.items.slice(startIdx, startIdx + PAGE_SIZE.QUESTIONS);
+
+    container.innerHTML = pageItems
+        .map((item, localIdx) => {
+            const idx = startIdx + localIdx;
+            const isOpen = state.openQuestionIdx === idx;
+
+            return `
+        <article class="sp-q-item glass-panel${isOpen ? ' is-open' : ''}" data-q-idx="${idx}">
+          <button type="button" class="sp-q-head" aria-expanded="${isOpen}">
+            <span class="sp-q-badge">Q${idx + 1}</span>
+            <span class="sp-q-title">${escapeHtml(item.question)}</span>
+            <i class="sp-pm" aria-hidden="true"></i>
+          </button>
+          <div class="sp-q-collapse${isOpen ? ' is-open' : ''}">
+            <div class="sp-q-body">
+              <div class="sp-q-body-inner">${isOpen ? buildQuestionBodyHtml(item, idx) : ''}</div>
+            </div>
+          </div>
+        </article>
+      `;
+        })
+        .join('');
+
+    if (state.openQuestionIdx >= startIdx && state.openQuestionIdx < startIdx + pageItems.length && box.items[state.openQuestionIdx]) {
+        const activeItem = box.items[state.openQuestionIdx];
+        const raRoot = document.getElementById(`sp-ra-root-${state.openQuestionIdx}`);
+        if (readAloud && raRoot) {
+            readAloud.load(activeItem.sample, activeItem.highlightTerms, raRoot);
+        }
     }
 
-    const synWrap = document.getElementById('fc-synonyms-wrap');
-    const synContainer = document.getElementById('fc-synonyms');
-    if (item.phrasePairs.length > 0) {
-        synWrap.classList.remove('hidden');
-        synContainer.innerHTML = renderPhrasePairsHtml(item.phrasePairs, false);
+    if (questionsPaginator) questionsPaginator.update(state.questionsPage, totalPages);
+}
+
+function toggleQuestionAccordion(idx) {
+    const box = getActiveBox();
+    const container = document.getElementById('sp-question-accordion');
+    if (!box || !container || !box.items[idx]) return;
+
+    const prevIdx = state.openQuestionIdx;
+    if (readAloud) readAloud.stop();
+
+    if (prevIdx === idx) {
+        state.openQuestionIdx = -1;
+        state.openKeysIdx = -1;
     } else {
-        synWrap.classList.add('hidden');
+        state.openQuestionIdx = idx;
+        state.openKeysIdx = -1;
     }
 
-    document.getElementById('flashcard-inner').classList.toggle('is-flipped', state.fcFlipped);
+    container.querySelectorAll('.sp-q-item').forEach((cardEl) => {
+        const qIdx = Number(cardEl.dataset.qIdx);
+        const shouldOpen = qIdx === state.openQuestionIdx;
+        const headBtn = cardEl.querySelector('.sp-q-head');
+        const collapseEl = cardEl.querySelector('.sp-q-collapse');
+        const bodyInner = cardEl.querySelector('.sp-q-body-inner');
+
+        cardEl.classList.toggle('is-open', shouldOpen);
+        if (headBtn) headBtn.setAttribute('aria-expanded', String(shouldOpen));
+        if (collapseEl) collapseEl.classList.toggle('is-open', shouldOpen);
+
+        if (shouldOpen && bodyInner && !bodyInner.firstElementChild) {
+            const item = box.items[qIdx];
+            bodyInner.innerHTML = buildQuestionBodyHtml(item, qIdx);
+            const raRoot = document.getElementById(`sp-ra-root-${qIdx}`);
+            if (readAloud && raRoot) {
+                readAloud.load(item.sample, item.highlightTerms, raRoot);
+            }
+        } else if (!shouldOpen && bodyInner) {
+            bodyInner.innerHTML = '';
+        }
+    });
 }
 
 function flipFlashcard() {
-    state.fcFlipped = !state.fcFlipped;
-    if (!state.fcFlipped && readAloud) readAloud.stop();
-    document.getElementById('flashcard-inner').classList.toggle('is-flipped', state.fcFlipped);
+    if (state.openQuestionIdx >= 0) toggleQuestionAccordion(state.openQuestionIdx);
 }
 
 function stepFlashcard(delta) {
     const box = getActiveBox();
-    if (!box) return;
-    clearTimeout(state.fcAdvanceTimer);
-    if (readAloud) readAloud.stop();
-    state.fcFlipped = false;
-    state.fcIndex = (state.fcIndex + delta + box.items.length) % box.items.length;
-    renderFlashcard();
+    if (!box || !box.items.length) return;
+    const base = state.openQuestionIdx >= 0 ? state.openQuestionIdx : 0;
+    const nextIdx = (base + delta + box.items.length) % box.items.length;
+    toggleQuestionAccordion(nextIdx);
 }
 
-function markCurrentFlashcard(status) {
-    const box = getActiveBox();
-    if (!box) return;
-    const item = box.items[state.fcIndex];
-    state.progress[getItemKey(item)] = status;
-    saveProgress();
-    renderStudyView();
-
-    clearTimeout(state.fcAdvanceTimer);
-    state.fcAdvanceTimer = setTimeout(() => stepFlashcard(1), 220);
+function markCurrentFlashcard() {
+    // Progress & mastery removed on Speaking
 }
 
 /* ---------- CHẾ ĐỘ 2: DANH SÁCH SPEAKING ---------- */
@@ -1033,12 +1206,7 @@ function renderVocabList() {
     const container = document.getElementById('vocab-list-container');
     container.classList.toggle('blur-mode', state.blurMeaning);
 
-    const filtered = box.items.filter((item) => {
-        const st = state.progress[getItemKey(item)] || '';
-        if (state.listFilter === 'mastered') return st === 'mastered';
-        if (state.listFilter === 'review') return st === 'review';
-        return true;
-    });
+    const filtered = box.items;
 
     if (filtered.length === 0) {
         container.innerHTML = `<div class="empty-state glass-panel">No questions match this filter.</div>`;
@@ -1053,8 +1221,6 @@ function renderVocabList() {
 
     container.innerHTML = pageItems
         .map((item) => {
-            const key = getItemKey(item);
-            const st = state.progress[key] || '';
             const chipsHtml = renderPhrasePairsHtml(item.phrasePairs, true);
 
             return `
@@ -1073,9 +1239,6 @@ function renderVocabList() {
                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
               </svg>
             </button>
-            <button class="glass-btn ${st === 'mastered' ? 'btn-mastered' : 'btn-subtle'}" data-toggle-mastered="${escapeHtml(key)}" type="button">
-              ${st === 'mastered' ? 'Mastered' : 'Mark Mastered'}
-            </button>
           </div>
         </article>`;
         })
@@ -1087,15 +1250,6 @@ function renderVocabList() {
 
     container.querySelectorAll('.vocab-row-meaning').forEach((el) => {
         el.addEventListener('click', () => el.classList.toggle('revealed'));
-    });
-
-    container.querySelectorAll('[data-toggle-mastered]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const k = btn.dataset.toggleMastered;
-            state.progress[k] = state.progress[k] === 'mastered' ? 'review' : 'mastered';
-            saveProgress();
-            renderStudyView();
-        });
     });
 
     if (listPaginator) listPaginator.update(state.listPage, totalPages);
@@ -1332,6 +1486,14 @@ document.addEventListener('DOMContentLoaded', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
+    questionsPaginator = createPaginationController('sp-questions-pagination', (page) => {
+        state.questionsPage = page;
+        state.openQuestionIdx = -1;
+        state.openKeysIdx = -1;
+        renderFlashcard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
     listPaginator = createPaginationController('list-pagination', (page) => {
         state.listPage = page;
         renderVocabList();
@@ -1499,139 +1661,55 @@ document.addEventListener('DOMContentLoaded', () => {
 
     on('search:close', () => setAcOpen(false));
 
-    // Sort Dropdown (Topic Order, A-Z, Z-A, Least Mastered)
-    const sortDropdown = document.getElementById('sort-dropdown');
-    const sortTrigger = document.getElementById('sort-trigger');
-    const sortMenu = document.getElementById('sort-menu');
-    const sortHl = document.getElementById('sort-hl');
-    const sortLabel = document.getElementById('sort-label');
-    const sortOptions = Array.from(sortMenu.querySelectorAll('.sort-option'));
-    let sortOpen = false;
-    let sortCur = -1;
-    let sortOpenTimer = 0;
-    let sortCloseTimer = 0;
-    let sortHoverAt = 0;
-
-    function markSort(i, focus = false) {
-        sortCur = i;
-        sortOptions.forEach((btn, k) => btn.classList.toggle('is-on', k === i));
-        sortMenu.classList.toggle('is-hl', i >= 0);
-        if (i >= 0 && sortOptions[i]) {
-            sortHl.style.setProperty('--hy', `${sortOptions[i].offsetTop + 6}px`);
-            if (focus) sortOptions[i].focus({ preventScroll: true });
-        }
-    }
-
-    function setSortOpen(open, focusTrigger = false) {
-        clearTimeout(sortOpenTimer);
-        clearTimeout(sortCloseTimer);
-        if (open === sortOpen) return;
-        sortOpen = open;
-        sortDropdown.classList.toggle('is-open', open);
-        sortTrigger.setAttribute('aria-expanded', String(open));
-        if (!open) {
-            markSort(-1);
-            if (focusTrigger) sortTrigger.focus({ preventScroll: true });
-        }
-    }
-
-    [sortTrigger, sortMenu].forEach((el) => {
-        el.addEventListener('pointerenter', (e) => {
-            if (e.pointerType !== 'mouse') return;
-            clearTimeout(sortCloseTimer);
-            if (!sortOpen) {
-                clearTimeout(sortOpenTimer);
-                sortOpenTimer = setTimeout(() => {
-                    sortHoverAt = Date.now();
-                    setSortOpen(true);
-                }, 110);
-            }
-        });
-        el.addEventListener('pointerleave', (e) => {
-            if (e.pointerType !== 'mouse') return;
-            clearTimeout(sortOpenTimer);
-            if (sortOpen) {
-                clearTimeout(sortCloseTimer);
-                sortCloseTimer = setTimeout(() => setSortOpen(false), 220);
-            }
-        });
-    });
-
-    sortMenu.addEventListener('pointerleave', () => markSort(-1));
-
-    sortTrigger.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (sortOpen && Date.now() - sortHoverAt < 450) return;
-        setSortOpen(!sortOpen);
-    });
-
-    sortTrigger.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-            e.preventDefault();
-            setSortOpen(true);
-            markSort(e.key === 'ArrowDown' ? 0 : sortOptions.length - 1, true);
-        } else if (e.key === 'Escape' && sortOpen) {
-            e.preventDefault();
-            setSortOpen(false, true);
-        }
-    });
-
-    sortMenu.addEventListener('keydown', (e) => {
-        const n = sortOptions.length;
-        const i = sortCur < 0 ? sortOptions.indexOf(document.activeElement) : sortCur;
-        if (e.key === 'Escape') {
-            e.preventDefault();
-            setSortOpen(false, true);
-            return;
-        }
-        const to = e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowUp' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : null;
-        if (to === null) return;
-        e.preventDefault();
-        markSort((to + n) % n, true);
-    });
-
-    sortOptions.forEach((opt, idx) => {
-        opt.addEventListener('pointerenter', () => markSort(idx));
-        opt.addEventListener('click', () => {
-            state.sortBy = opt.dataset.sort;
-            state.boxesPage = 1;
-            sortLabel.textContent = opt.dataset.label || opt.textContent.trim();
-            sortOptions.forEach((o) => {
-                const active = o === opt;
-                o.classList.toggle('active', active);
-                o.setAttribute('aria-selected', String(active));
+    // Grid-to-List Morph Toggle
+    const viewMorphToggle = document.getElementById('view-morph-toggle');
+    if (viewMorphToggle) {
+        viewMorphToggle.querySelectorAll('.view-morph-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                switchBoxesLayout(btn.dataset.layout);
             });
-            setSortOpen(false, true);
-            renderDashboard();
         });
-    });
+    }
 
-    document.addEventListener('pointerdown', (e) => {
-        if (sortOpen && !sortDropdown.contains(e.target)) {
-            setSortOpen(false);
-        }
-    });
+    // Question Accordion (Lucian #424: Q1..QN -> Sample + ReadAloud -> Keys, keyboard nav)
+    const accordionEl = document.getElementById('sp-question-accordion');
+    if (accordionEl) {
+        accordionEl.addEventListener('click', (e) => {
+            const headBtn = e.target.closest('.sp-q-head');
+            if (headBtn) {
+                const cardEl = headBtn.closest('.sp-q-item');
+                if (cardEl) toggleQuestionAccordion(Number(cardEl.dataset.qIdx));
+                return;
+            }
 
-    // Flashcard
-    document.getElementById('flashcard-click-area').addEventListener('click', (e) => {
-        if (e.target.closest('#fc-speak') || e.target.closest('#fc-ra-play') || e.target.closest('.ra-w')) return;
-        if (e.currentTarget.dataset.swipeHandled === '1') {
-            e.currentTarget.dataset.swipeHandled = '0';
-            return;
-        }
-        flipFlashcard();
-    });
+            const keysToggle = e.target.closest('.sp-keys-toggle');
+            if (keysToggle) {
+                const cardEl = keysToggle.closest('.sp-q-item');
+                if (!cardEl) return;
+                const qIdx = Number(cardEl.dataset.qIdx);
+                const keysSection = keysToggle.closest('.sp-keys-section');
+                const keysCollapse = keysSection && keysSection.querySelector('.sp-keys-collapse');
+                const nextOpen = state.openKeysIdx !== qIdx;
+                state.openKeysIdx = nextOpen ? qIdx : -1;
+                if (keysSection) keysSection.classList.toggle('is-open', nextOpen);
+                if (keysCollapse) keysCollapse.classList.toggle('is-open', nextOpen);
+                keysToggle.setAttribute('aria-expanded', String(nextOpen));
+            }
+        });
 
-    document.getElementById('fc-speak').addEventListener('click', (e) => {
-        e.stopPropagation();
-        const box = getActiveBox();
-        if (box && box.items[state.fcIndex]) speakText(box.items[state.fcIndex].question);
-    });
-
-    document.getElementById('fc-prev').addEventListener('click', () => stepFlashcard(-1));
-    document.getElementById('fc-next').addEventListener('click', () => stepFlashcard(1));
-    document.getElementById('fc-mark-mastered').addEventListener('click', () => markCurrentFlashcard('mastered'));
-    document.getElementById('fc-mark-review').addEventListener('click', () => markCurrentFlashcard('review'));
+        accordionEl.addEventListener('keydown', (e) => {
+            const headBtn = e.target.closest('.sp-q-head');
+            if (!headBtn) return;
+            const heads = Array.from(accordionEl.querySelectorAll('.sp-q-head'));
+            const i = heads.indexOf(headBtn);
+            if (i < 0) return;
+            const n = heads.length;
+            const to = e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowUp' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : null;
+            if (to === null) return;
+            e.preventDefault();
+            heads[(to + n) % n].focus();
+        });
+    }
 
     // List filters & blur
     document.querySelectorAll('.filter-pill').forEach((pill) => {

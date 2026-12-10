@@ -1,0 +1,21 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE4E1"/>
+      <stop offset="55%" stop-color="#FFF2D6"/>
+      <stop offset="100%" stop-color="#F3E5FF"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="160" y1="60" x2="480" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.22"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="0.5" cy="0.4" r="0.6">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="140" cy="80" r="160" fill="url(#orb)"/>
+  <circle cx="510" cy="290" r="180" fill="url(#orb)" opacity="0.7"/>
+  <ellipse cx="268" cy="176" rx="44" ry="58" fill="#EF4444" fill-opacity="0.82"/><ellipse cx="372" cy="176" rx="44" ry="58" fill="#F59E0B" fill-opacity="0.82"/><rect x="292" y="114" width="56" height="124" rx="28" fill="url(#glass)" stroke="#fff" stroke-opacity="0.9" stroke-width="2.5"/><circle cx="320" cy="176" r="16" fill="#EC4899"/>
+</svg>

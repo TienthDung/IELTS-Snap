@@ -234,7 +234,9 @@ body {
 }
 
 @keyframes lpTwinkle {
-    0%, 100% {
+
+    0%,
+    100% {
         opacity: 0.25;
         transform: scale(0.8);
     }
@@ -286,7 +288,8 @@ body {
         opacity: 0.9;
     }
 
-    38%, 100% {
+    38%,
+    100% {
         opacity: 0;
         transform: rotate(135deg) translateX(-560px);
     }
@@ -462,12 +465,82 @@ body {
 }
 
 .lp-hero h1 {
-    font-size: clamp(2.6rem, 6.2vw, 4.4rem);
+    font-size: clamp(2.5rem, 6vw, 4.25rem);
     font-weight: 700;
     letter-spacing: -0.045em;
     line-height: 1.06;
     color: var(--lp-ink);
     margin-bottom: 20px;
+}
+
+/* Lucian UX/UI Prompt #237 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#237 */
+.lp-kinetic-h {
+    position: relative;
+    min-height: calc(2 * 1.12em + 22px);
+}
+
+.lp-k-cp {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.lp-k-ln {
+    display: block;
+    overflow: hidden;
+    padding: 0 0.06em 0.08em;
+    line-height: 1.06;
+}
+
+.lp-k-in {
+    display: inline-block;
+    transform: translateY(108%) rotate(4deg);
+    transform-origin: 0 100%;
+}
+
+.lp-k-cp.is-in .lp-k-in {
+    transform: none;
+    transition: transform 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) calc(var(--i) * 95ms);
+}
+
+.lp-k-cp.is-out .lp-k-in {
+    transform: translateY(-108%) rotate(-2deg);
+    transition: transform 0.55s cubic-bezier(0.6, 0, 0.4, 1) calc(var(--i) * 55ms);
+}
+
+.lp-kinetic-u {
+    position: absolute;
+    left: 50%;
+    top: calc(2 * 1.06em + 4px);
+    transform: translateX(-50%);
+    width: 210px;
+    height: 18px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--lp-gold);
+    stroke-width: 3.6;
+    stroke-linecap: round;
+    stroke-dasharray: 240;
+    stroke-dashoffset: 240;
+    transition: stroke-dashoffset 0.2s ease, width 0.35s var(--spring);
+    pointer-events: none;
+}
+
+.lp-hero.is-drawn .lp-kinetic-u {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.7s cubic-bezier(0.6, 0, 0.2, 1), width 0.35s var(--spring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .lp-k-in,
+    .lp-kinetic-u {
+        transition: none !important;
+    }
 }
 
 .lp-hero-accent {
@@ -623,6 +696,31 @@ body {
     align-items: flex-start;
 }
 
+.panel-media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--lp-navy-soft);
+    border: 1px solid var(--lp-border-outer);
+}
+
+.panel-media img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.55s var(--spring), filter 0.3s ease;
+}
+
+.module-panel:hover .panel-media img {
+    transform: scale(1.04);
+}
+
+[data-theme="dark"] .panel-media img {
+    filter: brightness(0.88) contrast(1.04);
+}
+
 .panel-index {
     font-size: 0.72rem;
     font-weight: 600;
@@ -735,21 +833,77 @@ body {
    MINIMAL FOOTER
    ========================================================================== */
 .lp-footer {
-    margin-top: 52px;
-    padding-top: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    font-size: 0.8rem;
+    width: 100%;
+    margin-top: 40px;
+    padding: 26px 24px calc(26px + env(safe-area-inset-bottom, 0px));
+    background: var(--lp-glass);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border-top: 1px solid var(--lp-border);
+    box-shadow: var(--lp-highlight);
+    font-size: 0.82rem;
     color: var(--lp-ink-3);
 }
 
-.lp-footer img {
-    width: 20px;
-    height: 20px;
-    border-radius: 6px;
-    opacity: 0.85;
+.lp-footer-container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.lp-footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.lp-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.lp-footer-brand img {
+    width: 60px;
+    height: 60px;
+    border-radius: 9px;
+    object-fit: cover;
+}
+
+.lp-footer-brand strong {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--lp-ink);
+    letter-spacing: -0.02em;
+}
+
+.lp-footer-brand p {
+    font-size: 0.8rem;
+    color: var(--lp-ink-2);
+    margin-top: 2px;
+}
+
+.lp-footer-bottom {
+    padding-top: 14px;
+    border-top: 1px solid var(--lp-border-outer);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+    color: var(--lp-ink-3);
+}
+
+.lp-footer-bottom strong {
+    color: var(--lp-ink);
+    font-weight: 600;
 }
 
 /* ==========================================================================
@@ -802,5 +956,191 @@ body {
     .lp-btn-ghost {
         width: 100%;
         justify-content: center;
+    }
+}
+
+
+/* Lucian UX/UI Prompt #002 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#002 */
+.lp-u002 {
+    --u2-bg: #0e1d34;
+    --u2-fg: #f7f5f0;
+    --u2-blob: linear-gradient(135deg, #1b3661, #b68b3c 62%, #cfa454);
+    --u2-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --u2-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+[data-theme="dark"] .lp-u002 {
+    --u2-bg: #f4f0e8;
+    --u2-fg: #121117;
+    --u2-blob: linear-gradient(135deg, #274472, #d4aa5a 62%, #e4be74);
+}
+
+.u002-mag {
+    width: 100%;
+    transition: translate 0.9s var(--u2-spring);
+}
+
+.u002-btn {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    height: 54px;
+    padding: 0 7px 0 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--u2-bg);
+    color: var(--u2-fg);
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow: 0 18px 34px -20px rgba(14, 29, 52, 0.55), 0 0 0 1px color-mix(in srgb, var(--u2-fg) 8%, transparent);
+    transition: transform 0.6s var(--u2-spring), box-shadow 0.6s var(--u2-ease);
+}
+
+.module-panel:hover .u002-btn {
+    box-shadow: 0 24px 44px -18px rgba(182, 139, 60, 0.52), 0 0 0 1px transparent;
+}
+
+.module-panel:active .u002-btn {
+    transform: scale(0.96);
+}
+
+.u002-fill {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--u2-blob);
+    clip-path: circle(20px at calc(100% - 27px) 50%);
+    transition: clip-path 0.8s var(--u2-ease);
+}
+
+.module-panel:hover .u002-fill,
+.module-panel:focus-visible .u002-fill {
+    clip-path: circle(160% at calc(100% - 27px) 50%);
+}
+
+.u002-txt {
+    position: relative;
+    overflow: hidden;
+    padding: 4px 0;
+    font-size: 0.94rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    transition: translate 0.7s var(--u2-spring), color 0.5s var(--u2-ease);
+}
+
+.module-panel:hover .u002-txt {
+    color: #fff;
+}
+
+.u002-txt span {
+    display: block;
+    transition: transform 0.6s var(--u2-spring), opacity 0.35s var(--u2-ease);
+}
+
+.u002-txt span+span {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    transform: translateY(130%);
+    opacity: 0;
+}
+
+.lp-u002[data-state="go"] .u002-txt span:first-child {
+    transform: translateY(-130%);
+    opacity: 0;
+}
+
+.lp-u002[data-state="go"] .u002-txt span+span {
+    transform: none;
+    opacity: 1;
+}
+
+.u002-orb {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    overflow: hidden;
+    flex: none;
+    transition: translate 0.7s var(--u2-spring);
+}
+
+.u002-orb svg {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.u002-orb svg:last-child {
+    transform: translateX(-40px);
+}
+
+.lp-u002[data-state="go"] .u002-orb svg:first-child {
+    animation: u002-out 0.55s var(--u2-ease) forwards;
+}
+
+.lp-u002[data-state="go"] .u002-orb svg:last-child {
+    animation: u002-in 0.6s var(--u2-spring) 0.22s forwards;
+}
+
+@keyframes u002-out {
+    to {
+        transform: translateX(40px);
+    }
+}
+
+@keyframes u002-in {
+    to {
+        transform: none;
+    }
+}
+
+.u002-glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 240px;
+    height: 80px;
+    margin: -30px 0 0 -120px;
+    border-radius: 50%;
+    background: var(--u2-blob);
+    filter: blur(32px);
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.7s var(--u2-ease);
+    pointer-events: none;
+}
+
+.module-panel:hover .u002-glow {
+    opacity: 0.42;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .u002-mag,
+    .u002-btn,
+    .u002-fill,
+    .u002-txt,
+    .u002-txt span,
+    .u002-orb,
+    .u002-glow {
+        transition: none !important;
+        animation: none !important;
     }
 }

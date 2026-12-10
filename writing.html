@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Writing — IELTS Snap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="writing-app.js" defer></script>
+    <script src="ui-desktop.js" defer></script>
+    <script src="ui-mobile.js" defer></script>
+    <link rel="icon" href="IELTS Snap Icon.png" type="image/png" />
+</head>
+
+<body>
+    <!-- Nền khuếch tán nhẹ đồng bộ toàn dự án -->
+    <div class="ambient-canvas" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+    </div>
+
+    <div class="app-shell">
+        <!-- Thanh điều hướng kính nổi (giữ nguyên cấu trúc với Reading & Speaking) -->
+        <header class="glass-nav" id="top-nav">
+            <div class="nav-left">
+                <button id="btn-back" class="glass-btn btn-subtle hidden" type="button" aria-label="Back to prompts">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <a href="index.html" class="brand-home-link" aria-label="IELTS Snap Home">
+                    <img src="IELTS Snap Icon.png" alt="IELTS Snap logo" class="brand-logo" />
+                    <span class="brand-wordmark"><strong>IELTS</strong><span>SNAP</span></span>
+                </a>
+                <div class="brand" id="brand-title" role="button" tabindex="0" aria-label="Writing Library">
+                    <span class="brand-divider"></span>
+                    <span class="brand-sub">Writing</span>
+                </div>
+            </div>
+
+            <!-- Thanh Find trượt ngang + Autocomplete -->
+            <div class="nav-actions">
+                <div class="search-anchor" id="search-anchor">
+                    <div class="search-expandable" id="search-shell">
+                        <button id="btn-search-toggle" class="search-toggle-btn" type="button"
+                            aria-label="Search prompts" aria-expanded="false" aria-controls="global-search">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </button>
+
+                        <div class="search-field-wrap">
+                            <input type="search" id="global-search" class="search-input" role="combobox"
+                                aria-expanded="false" aria-autocomplete="list" aria-controls="search-ac-list"
+                                placeholder="" autocomplete="off" spellcheck="false" />
+                            <button id="btn-search-close" class="search-close-btn" type="button"
+                                aria-label="Close search">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="search-autocomplete" id="search-autocomplete">
+                        <i class="ac-pill" id="search-ac-pill" aria-hidden="true"></i>
+                        <div class="ac-list" id="search-ac-list" role="listbox" aria-label="Suggestions"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-container">
+            <!-- MÀN HÌNH 1: THƯ VIỆN ĐỀ WRITING PROTOTYPE -->
+            <section id="view-dashboard" class="view-section active">
+                <div class="hero-header reading-compact-header">
+                    <div class="hero-metrics glass-panel">
+                        <div class="metric-item">
+                            <span class="metric-value" id="stat-total">0</span>
+                            <span class="metric-label">Prompts</span>
+                        </div>
+                        <div class="metric-sep"></div>
+                        <div class="metric-item">
+                            <span class="metric-value" id="stat-tasks">2</span>
+                            <span class="metric-label">Task Types</span>
+                        </div>
+                        <div class="metric-sep"></div>
+                        <div class="metric-item">
+                            <span class="metric-value" id="stat-drafts">0</span>
+                            <span class="metric-label">Saved Drafts</span>
+                        </div>
+                    </div>
+
+                    <div class="boxes-toolbar" id="boxes-toolbar">
+                        <div class="wr-task-filter" id="wr-task-filter" role="group" aria-label="Filter by task">
+                            <button class="filter-pill active" data-task="all" type="button">All Tasks</button>
+                            <button class="filter-pill" data-task="Task 1" type="button">Task 1</button>
+                            <button class="filter-pill" data-task="Task 2" type="button">Task 2</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lưới các Prompt Box -->
+                <div id="boxes-grid" class="boxes-grid wr-prompts-grid"></div>
+                <div id="boxes-pagination" class="pagination-wrap hidden"></div>
+
+                <!-- Kết quả tìm kiếm toàn cục -->
+                <div id="global-search-results" class="search-results hidden"></div>
+                <div id="search-pagination" class="pagination-wrap hidden"></div>
+            </section>
+
+            <!-- MÀN HÌNH 2: KHÔNG GIAN LUYỆN VIẾT (WRITE · OUTLINE & LEXIS · MODEL) -->
+            <section id="view-study" class="view-section hidden">
+                <div class="study-header">
+                    <div>
+                        <span class="study-date-badge" id="study-date-label">WRITING</span>
+                        <h2 id="study-box-title"></h2>
+                        <p id="study-box-meta" class="muted-text"></p>
+                    </div>
+
+                    <div class="segmented-control glass-panel" role="tablist">
+                        <div class="segment-indicator" id="segment-indicator"></div>
+                        <button class="segment-btn active" data-mode="flashcard" role="tab" type="button">Write</button>
+                        <button class="segment-btn" data-mode="list" role="tab" type="button">Outline</button>
+                        <button class="segment-btn" data-mode="context" role="tab" type="button">Model</button>
+                    </div>
+                </div>
+
+                <!-- CHẾ ĐỘ 1: STUDIO VIẾT BÀI + WORD COUNTER + TIMER + CHÈN CỤM TỪ NHANH -->
+                <div id="mode-flashcard" class="study-mode active">
+                    <div class="wr-studio">
+                        <div class="wr-prompt-card glass-panel">
+                            <div class="wr-prompt-top">
+                                <span class="pos-pill" id="wr-prompt-badge">Task 2 · Opinion</span>
+                                <div class="wr-timer-group" aria-label="Writing timer">
+                                    <span class="wr-timer-display" id="wr-timer-display">40:00</span>
+                                    <button type="button" class="glass-btn btn-subtle wr-mini-btn" id="wr-timer-toggle">Start</button>
+                                    <button type="button" class="glass-btn btn-subtle wr-mini-btn" id="wr-timer-reset" aria-label="Reset timer">Reset</button>
+                                </div>
+                            </div>
+                            <p class="wr-prompt-question" id="wr-prompt-question"></p>
+                        </div>
+
+                        <div class="wr-editor-card glass-panel">
+                            <div class="wr-editor-bar">
+                                <div class="wr-word-stat">
+                                    <strong id="wr-word-count">0</strong>
+                                    <span id="wr-word-target">/ 250 words</span>
+                                </div>
+                                <div class="progress-track wr-word-track">
+                                    <div class="progress-fill" id="wr-word-fill"></div>
+                                </div>
+                                <span class="wr-save-badge" id="wr-save-badge">Auto-saved</span>
+                            </div>
+
+                            <textarea id="wr-editor" class="wr-textarea" rows="11"
+                                placeholder="Start drafting your IELTS response here... Your draft is automatically saved locally."></textarea>
+
+                            <div class="wr-quick-bar">
+                                <span class="wr-quick-label">Quick insert:</span>
+                                <div class="wr-quick-chips" id="wr-quick-chips"></div>
+                                <button type="button" class="glass-btn btn-subtle wr-mini-btn" id="wr-clear-btn">Clear</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHẾ ĐỘ 2: DÀN Ý 4 ĐOẠN & TỪ VỰNG BAND 8+ -->
+                <div id="mode-list" class="study-mode hidden">
+                    <div class="wr-outline-grid">
+                        <div class="wr-outline-col" id="wr-outline-list"></div>
+                        <div class="wr-lexis-col glass-panel">
+                            <div class="wr-lexis-head">
+                                <h3>High-Scoring Vocabulary</h3>
+                                <p class="muted-text">Tap any phrase to insert into your essay</p>
+                            </div>
+                            <div class="wr-lexis-list" id="wr-lexis-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHẾ ĐỘ 3: BÀI MẪU BAND 8.0+ & ĐỐI CHIẾU -->
+                <div id="mode-context" class="study-mode hidden">
+                    <div class="wr-model-card glass-panel">
+                        <div class="wr-model-head">
+                            <div>
+                                <span class="detail-label">Band 8.0+ Model Response</span>
+                                <h3 id="wr-model-title">Sample Essay</h3>
+                            </div>
+                            <span class="score-pill" id="wr-model-words">0 words</span>
+                        </div>
+                        <div class="wr-model-body" id="wr-model-body"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MÀN HÌNH 3: SETTINGS (MOBILE THEME SWITCH) -->
+            <section id="view-settings" class="view-section hidden">
+                <div class="settings-stage">
+                    <div class="settings-header">
+                        <h2>Settings</h2>
+                    </div>
+                    <div class="settings-card glass-panel">
+                        <div class="settings-row">
+                            <div class="settings-info">
+                                <span class="settings-title">Appearance</span>
+                                <span class="settings-desc" id="theme-status-desc">Light Mode</span>
+                            </div>
+                            <button id="btn-theme-toggle" class="sky-toggle" type="button" role="switch"
+                                aria-checked="false" aria-label="Dark mode">
+                                <span class="sky-day" aria-hidden="true"></span>
+                                <span class="sky-night" aria-hidden="true"></span>
+                                <svg class="sky-stars" viewBox="0 0 90 58" aria-hidden="true">
+                                    <path d="M14 9Q14 14 19 14Q14 14 14 19Q14 14 9 14Q14 14 14 9Z" />
+                                    <path d="M42 6Q42 10 46 10Q42 10 42 14Q42 10 38 10Q42 10 42 6Z" />
+                                    <path d="M28 31Q28 35 32 35Q28 35 28 39Q28 35 24 35Q28 35 28 31Z" />
+                                    <path d="M60 23Q60 26 63 26Q60 26 60 29Q60 26 57 26Q60 26 60 23Z" />
+                                    <circle cx="7" cy="31" r="1.3" />
+                                    <circle cx="50" cy="42" r="1.1" />
+                                    <circle cx="68" cy="10" r="1.3" />
+                                    <circle cx="36" cy="51" r="1" />
+                                    <circle cx="76" cy="38" r="1" />
+                                </svg>
+                                <span class="sky-halo" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <svg class="sky-clouds" viewBox="0 0 136 68" aria-hidden="true">
+                                    <g fill="#CFE7FF">
+                                        <circle cx="34" cy="46" r="18" />
+                                        <circle cx="58" cy="36" r="20" />
+                                        <circle cx="86" cy="40" r="18" />
+                                        <circle cx="110" cy="28" r="21" />
+                                        <circle cx="132" cy="40" r="18" />
+                                    </g>
+                                    <g fill="#FFFFFF">
+                                        <circle cx="22" cy="60" r="16" />
+                                        <circle cx="46" cy="52" r="18" />
+                                        <circle cx="74" cy="56" r="18" />
+                                        <circle cx="98" cy="46" r="19" />
+                                        <circle cx="124" cy="54" r="19" />
+                                    </g>
+                                </svg>
+                                <span class="sky-thumb" aria-hidden="true">
+                                    <svg viewBox="0 0 62 62" aria-hidden="true">
+                                        <circle cx="22" cy="24" r="6.5" />
+                                        <circle cx="40" cy="38" r="8" />
+                                        <circle cx="39" cy="18" r="3.6" />
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- APPLE iOS 27 LIQUID GLASS MOBILE FLOATING NAVIGATOR -->
+    <nav class="apple-mobile-nav" aria-label="Mobile navigation">
+        <!-- Trạng thái 1: Dashboard Dock (Ấn giữ Home hiện 3 bong bóng Reading · Speaking · Writing) -->
+        <div class="mobile-dock-group" id="mobile-dock-dashboard">
+            <div class="home-orb-wrap" id="home-orb-wrap">
+                <svg class="home-goo-defs" aria-hidden="true" focusable="false">
+                    <filter id="home-goo-filter" x="-40%" y="-40%" width="180%" height="180%"
+                        color-interpolation-filters="sRGB">
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b" />
+                        <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"
+                            result="g" />
+                        <feComposite in="SourceGraphic" in2="g" operator="atop" />
+                    </filter>
+                </svg>
+
+                <div class="home-goo-stage" aria-hidden="true">
+                    <div class="home-goo-layer" id="home-goo-layer">
+                        <i class="home-goo-bb" style="--hi:0"></i>
+                        <i class="home-goo-bb" style="--hi:1"></i>
+                        <i class="home-goo-bb" style="--hi:2"></i>
+                        <i class="home-goo-bb is-fab"></i>
+                    </div>
+                </div>
+
+                <a href="index.html" class="mobile-dock-orb" id="mobile-dock-home" aria-label="Home (Hold for modules)"
+                    aria-expanded="false" aria-controls="home-goo-actions">
+                    <i class="fa-solid fa-house" aria-hidden="true"></i>
+                </a>
+
+                <div class="home-goo-actions" id="home-goo-actions" role="group" aria-label="IELTS Modules">
+                    <a href="reading.html" class="home-goo-a" style="--hi:0" aria-label="Reading" tabindex="-1">
+                        <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                    </a>
+                    <a href="speaking.html" class="home-goo-a" style="--hi:1" aria-label="Speaking" tabindex="-1">
+                        <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+                    </a>
+                    <a href="writing.html" class="home-goo-a is-current" style="--hi:2" aria-label="Writing"
+                        tabindex="-1">
+                        <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="mobile-dock-pill has-indicator" id="mobile-pill-dashboard">
+                <div class="mobile-dock-indicator" id="mobile-dashboard-indicator" aria-hidden="true"></div>
+                <button class="mobile-dock-tab active" data-view="dashboard" type="button" aria-label="Writing Prompts">
+                    <i class="fa-solid fa-folder" aria-hidden="true"></i>
+                </button>
+                <button class="mobile-dock-tab" data-view="study" type="button" aria-label="Write Now">
+                    <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
+                </button>
+                <button class="mobile-dock-tab" data-view="settings" type="button" aria-label="Settings">
+                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <button class="mobile-dock-orb" id="mobile-dock-search" type="button" aria-label="Search">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Trạng thái 2: Study Dock -->
+        <div class="mobile-dock-group hidden" id="mobile-dock-study">
+            <button class="mobile-dock-orb" id="mobile-dock-back" type="button" aria-label="Back to prompts">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+
+            <div class="mobile-dock-pill has-indicator" id="mobile-pill-study" role="tablist">
+                <div class="mobile-dock-indicator" id="mobile-segment-indicator" aria-hidden="true"></div>
+                <button class="mobile-dock-tab active" data-mode="flashcard" role="tab" type="button"
+                    aria-label="Write">
+                    <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                </button>
+                <button class="mobile-dock-tab" data-mode="list" role="tab" type="button" aria-label="Outline">
+                    <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+                </button>
+                <button class="mobile-dock-tab" data-mode="context" role="tab" type="button" aria-label="Model">
+                    <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <button class="mobile-dock-orb" id="mobile-dock-search-study" type="button" aria-label="Search">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="toast" class="toast glass-panel" role="status" aria-live="polite"></div>
+</body>
+
+</html>

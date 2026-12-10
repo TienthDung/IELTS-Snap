@@ -512,7 +512,6 @@ function renderDashboard(errorMessage = '') {
           <div>
             <div class="box-date-short">${escapeHtml(box.shortLabel)}</div>
           </div>
-          <span class="box-count-pill">${box.items.length} phrases</span>
         </div>
         <div class="box-preview-terms">${previewChips}${extraCount}</div>
       </div>
@@ -801,10 +800,10 @@ function renderStudyView() {
 
 /* ---------- READ-ALOUD & RUNNING TEXT (tham khảo #476) ---------- */
 function createReadAloudController() {
-    const root = document.getElementById('fc-read-aloud');
-    const playBtn = document.getElementById('fc-ra-play');
-    const timeEl = document.getElementById('fc-ra-time');
-    const textEl = document.getElementById('fc-example');
+    let root = null;
+    let playBtn = null;
+    let timeEl = null;
+    let textEl = null;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let words = [];
@@ -917,8 +916,40 @@ function createReadAloudController() {
         rafId = requestAnimationFrame(tick);
     }
 
-    function load(sentence, targetTerm) {
+    function load(sentence, targetTerm, targetRoot = null) {
         setPlaying(false);
+        if (targetRoot) {
+            root = targetRoot;
+            playBtn = root.querySelector('.ra-play-btn');
+            timeEl = root.querySelector('.ra-time');
+            textEl = root.querySelector('.ra-text');
+            if (playBtn && !playBtn.dataset.raBound) {
+                playBtn.dataset.raBound = '1';
+                playBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (!playing && t >= totalMs) {
+                        t = 0;
+                        paint();
+                    }
+                    setPlaying(!playing);
+                });
+            }
+            if (textEl && !textEl.dataset.raBound) {
+                textEl.dataset.raBound = '1';
+                textEl.addEventListener('click', (e) => {
+                    const target = e.target.closest('.ra-w');
+                    if (!target) return;
+                    e.stopPropagation();
+                    const idx = words.findIndex((w) => w.el === target);
+                    if (idx < 0) return;
+                    t = words[idx].start;
+                    curWord = -2;
+                    if (root) root.classList.add('is-active');
+                    paint();
+                    setPlaying(true, idx);
+                });
+            }
+        }
         words = [];
         fullText = sentence || '';
         totalMs = 0;
@@ -979,32 +1010,6 @@ function createReadAloudController() {
         paint();
     }
 
-    if (playBtn) {
-        playBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (!playing && t >= totalMs) {
-                t = 0;
-                paint();
-            }
-            setPlaying(!playing);
-        });
-    }
-
-    if (textEl) {
-        textEl.addEventListener('click', (e) => {
-            const target = e.target.closest('.ra-w');
-            if (!target) return;
-            e.stopPropagation();
-            const idx = words.findIndex((w) => w.el === target);
-            if (idx < 0) return;
-            t = words[idx].start;
-            curWord = -2;
-            if (root) root.classList.add('is-active');
-            paint();
-            setPlaying(true, idx);
-        });
-    }
-
     return {
         load,
         stop: () => setPlaying(false),
@@ -1013,86 +1018,246 @@ function createReadAloudController() {
 
 let readAloud = null;
 
-/* ---------- CHẾ ĐỘ 1: FLASHCARD ---------- */
-function renderFlashcard() {
-    const box = getActiveBox();
-    if (!box || box.items.length === 0) return;
+/* ---------- CHẾ ĐỘ 1: FLASHCARD STACK SWIPE (LUCIAN #053) ---------- */
+let deckCards = [];
+let deckHistory = [];
 
-    if (state.fcIndex >= box.items.length) state.fcIndex = 0;
-    if (state.fcIndex < 0) state.fcIndex = box.items.length - 1;
+function updateDeckStamps(cardEl, x) {
+    if (!cardEl) return;
+    const yesSt = cardEl.querySelector('.rd-yes');
+    const noSt = cardEl.querySelector('.rd-no');
+    if (yesSt) yesSt.style.opacity = String(Math.max(0, Math.min(1, x / 90)));
+    if (noSt) noSt.style.opacity = String(Math.max(0, Math.min(1, -x / 90)));
+}
 
-    const item = box.items[state.fcIndex];
-    const status = state.progress[getItemKey(item)] || '';
+function updateDeckMeta(box) {
+    const total = box.items.length;
+    const shownCount = Math.min(total, state.fcIndex + 1);
+    const done = state.fcIndex >= total;
 
-    document.getElementById('fc-counter').textContent = `${state.fcIndex + 1} / ${box.items.length}`;
-    document.getElementById('fc-progress-fill').style.width = `${((state.fcIndex + 1) / box.items.length) * 100}%`;
+    document.getElementById('fc-counter').textContent = done ? `${total} / ${total}` : `${shownCount} / ${total}`;
+    document.getElementById('fc-progress-fill').style.width = `${total ? ((done ? total : shownCount) / total) * 100 : 0}%`;
 
     const tag = document.getElementById('fc-status-tag');
     tag.className = 'card-state-tag';
-    if (status === 'mastered') {
-        tag.textContent = 'Mastered';
+    if (done) {
+        tag.textContent = 'Completed';
         tag.classList.add('is-mastered');
-    } else if (status === 'review') {
-        tag.textContent = 'Needs Review';
-        tag.classList.add('is-review');
     } else {
-        tag.textContent = 'Unmarked';
+        const item = box.items[state.fcIndex];
+        const status = state.progress[getItemKey(item)] || '';
+        if (status === 'mastered') {
+            tag.textContent = 'Mastered';
+            tag.classList.add('is-mastered');
+        } else if (status === 'review') {
+            tag.textContent = 'Needs Review';
+            tag.classList.add('is-review');
+        } else {
+            tag.textContent = 'Unmarked';
+        }
     }
 
-    document.getElementById('fc-pos').textContent = item.partOfSpeech;
-    document.getElementById('fc-pos-back').textContent = item.partOfSpeech;
-    document.getElementById('fc-term').textContent = item.term;
-    document.getElementById('fc-term-back').textContent = item.term;
-    document.getElementById('fc-meaning').textContent = item.meaning || 'No meaning yet';
+    const undoBtn = document.getElementById('fc-undo');
+    const yesBtn = document.getElementById('fc-mark-mastered');
+    const noBtn = document.getElementById('fc-mark-review');
+    if (undoBtn) undoBtn.setAttribute('aria-disabled', String(deckHistory.length === 0));
+    if (yesBtn) yesBtn.setAttribute('aria-disabled', String(done));
+    if (noBtn) noBtn.setAttribute('aria-disabled', String(done));
+}
 
-    if (readAloud) {
-        readAloud.load(item.example, item.term);
-    } else {
-        document.getElementById('fc-example').innerHTML = item.example
-            ? highlightTermInSentence(item.example, item.term)
-            : '<span class="muted-text">No example sentence yet</span>';
+function layoutDeck(box) {
+    if (!box) return;
+    const endEl = document.getElementById('rd-end');
+    const endSummary = document.getElementById('rd-end-summary');
+    const done = state.fcIndex >= box.items.length;
+
+    deckCards.forEach((cardEl, i) => {
+        const d = i - state.fcIndex;
+        if (d < 0) return;
+        cardEl.style.setProperty('--d', Math.min(d, 2));
+        cardEl.style.zIndex = String(10 - d);
+        cardEl.classList.toggle('hide', d > 2);
+        cardEl.classList.toggle('top', d === 0);
+        cardEl.setAttribute('aria-hidden', String(d !== 0));
+    });
+
+    if (endEl) {
+        endEl.classList.toggle('on', done);
+        endEl.setAttribute('aria-hidden', String(!done));
+    }
+    if (endSummary) {
+        const stats = getBoxStats(box);
+        endSummary.textContent = `${stats.mastered} / ${box.items.length} mastered`;
     }
 
-    const synWrap = document.getElementById('fc-synonyms-wrap');
-    const synContainer = document.getElementById('fc-synonyms');
-    if (item.synonyms.length > 0) {
-        synWrap.classList.remove('hidden');
-        synContainer.innerHTML = item.synonyms
-            .map((s) => `<span class="synonym-chip">${escapeHtml(s)}</span>`)
-            .join('');
-    } else {
-        synWrap.classList.add('hidden');
-    }
+    updateDeckMeta(box);
 
-    document.getElementById('flashcard-inner').classList.toggle('is-flipped', state.fcFlipped);
+    if (!done && deckCards[state.fcIndex] && readAloud) {
+        const item = box.items[state.fcIndex];
+        const raRoot = deckCards[state.fcIndex].querySelector('.rd-ra-root');
+        if (raRoot) readAloud.load(item.example, item.term, raRoot);
+    }
+}
+
+function renderFlashcard() {
+    const box = getActiveBox();
+    const deck = document.getElementById('rd-deck');
+    if (!box || !deck) return;
+
+    if (readAloud) readAloud.stop();
+    state.fcFlipped = false;
+    state.fcIndex = 0;
+    deckHistory = [];
+    deckCards = [];
+
+    deck.querySelectorAll('.rd-card').forEach((el) => el.remove());
+
+    box.items.forEach((item, idx) => {
+        const card = document.createElement('article');
+        card.className = 'rd-card';
+        card.dataset.cardIdx = String(idx);
+        card.setAttribute('aria-label', `${item.term}, ${item.partOfSpeech}`);
+
+        const synsHtml = item.synonyms.length
+            ? `<div class="detail-block"><span class="detail-label">Synonyms / Paraphrases</span><div class="synonyms-list">${item.synonyms
+                .map((s) => `<span class="synonym-chip">${escapeHtml(s)}</span>`)
+                .join('')}</div></div>`
+            : '';
+
+        card.innerHTML = `
+      <span class="rd-st rd-yes" aria-hidden="true">Mastered</span>
+      <span class="rd-st rd-no" aria-hidden="true">Review</span>
+      <div class="rd-card-inner">
+        <div class="card-face card-front glass-panel">
+          <div class="card-top-row">
+            <span class="pos-pill">${escapeHtml(item.partOfSpeech)}</span>
+            <button class="glass-icon-btn rd-speak-btn" type="button" title="Listen (UK English)" aria-label="Pronounce">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="card-center">
+            <h3 class="term-display">${escapeHtml(item.term)}</h3>
+          </div>
+          <div class="card-bottom-hint">Tap to flip · Swipe left/right to grade</div>
+        </div>
+        <div class="card-face card-back glass-panel">
+          <div class="card-top-row">
+            <span class="pos-pill">${escapeHtml(item.partOfSpeech)}</span>
+            <span class="back-term-mini">${escapeHtml(item.term)}</span>
+          </div>
+          <div class="card-back-body">
+            <div class="detail-block">
+              <p class="meaning-display">${escapeHtml(item.meaning || 'No meaning yet')}</p>
+            </div>
+            <div class="detail-block rd-ra-root">
+              <div class="ra-header">
+                <div class="ra-controls">
+                  <span class="ra-time" aria-hidden="true">0:00 / 0:00</span>
+                  <button type="button" class="ra-play-btn" aria-label="Read aloud" title="Listen & follow words">
+                    <svg class="ra-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" /></svg>
+                    <span class="ra-ic" aria-hidden="true"><i></i><i></i></span>
+                  </button>
+                </div>
+              </div>
+              <p class="example-display ra-text">${item.example ? highlightTermInSentence(item.example, item.term) : '<span class="muted-text">No example sentence yet</span>'}</p>
+            </div>
+            ${synsHtml}
+          </div>
+        </div>
+      </div>
+    `;
+
+        deck.appendChild(card);
+        deckCards.push(card);
+    });
+
+    layoutDeck(box);
 }
 
 function flipFlashcard() {
+    const topCard = deckCards[state.fcIndex];
+    if (!topCard) return;
     state.fcFlipped = !state.fcFlipped;
     if (!state.fcFlipped && readAloud) readAloud.stop();
-    document.getElementById('flashcard-inner').classList.toggle('is-flipped', state.fcFlipped);
+    topCard.classList.toggle('is-flipped', state.fcFlipped);
+}
+
+function flingDeckCard(dir) {
+    const box = getActiveBox();
+    const c = deckCards[state.fcIndex];
+    if (!box || !c) return;
+
+    if (readAloud) readAloud.stop();
+    const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const item = box.items[state.fcIndex];
+    const key = getItemKey(item);
+    const prevStatus = state.progress[key] || '';
+    const nextStatus = dir > 0 ? 'mastered' : 'review';
+
+    deckHistory.push({ index: state.fcIndex, key, prevStatus, dir });
+    state.progress[key] = nextStatus;
+    saveProgress();
+    renderStudyHeader();
+
+    const sr = document.getElementById('rd-sr');
+    if (sr) sr.textContent = `${item.term} marked ${nextStatus}`;
+
+    updateDeckStamps(c, dir * 120);
+    c.classList.remove('drag', 'top', 'is-flipped');
+    c.style.transition = rm ? 'opacity .2s' : 'transform .55s cubic-bezier(.3,.6,.4,1),opacity .55s';
+    c.style.transform = `translate(${dir * 420}px,-40px) rotate(${dir * 28}deg)`;
+    c.style.opacity = '0';
+
+    state.fcIndex++;
+    state.fcFlipped = false;
+    layoutDeck(box);
+}
+
+function undoDeckCard() {
+    const box = getActiveBox();
+    if (!box || !deckHistory.length) return;
+
+    if (readAloud) readAloud.stop();
+    const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const last = deckHistory.pop();
+
+    if (last.prevStatus) state.progress[last.key] = last.prevStatus;
+    else delete state.progress[last.key];
+    saveProgress();
+    renderStudyHeader();
+
+    state.fcIndex = last.index;
+    state.fcFlipped = false;
+
+    const c = deckCards[state.fcIndex];
+    if (c) {
+        c.classList.remove('is-flipped');
+        c.style.transition = rm ? 'none' : 'transform .6s cubic-bezier(0.34,1.45,0.64,1),opacity .3s';
+        c.style.transform = '';
+        c.style.opacity = '';
+        updateDeckStamps(c, 0);
+        setTimeout(() => {
+            if (c.isConnected) c.style.transition = '';
+        }, 650);
+    }
+
+    const sr = document.getElementById('rd-sr');
+    if (sr && box.items[state.fcIndex]) sr.textContent = `${box.items[state.fcIndex].term} is back`;
+
+    layoutDeck(box);
 }
 
 function stepFlashcard(delta) {
-    const box = getActiveBox();
-    if (!box) return;
-    clearTimeout(state.fcAdvanceTimer);
-    if (readAloud) readAloud.stop();
-    state.fcFlipped = false;
-    state.fcIndex = (state.fcIndex + delta + box.items.length) % box.items.length;
-    renderFlashcard();
+    if (delta > 0) flingDeckCard(1);
+    else undoDeckCard();
 }
 
 function markCurrentFlashcard(status) {
-    const box = getActiveBox();
-    if (!box) return;
-    const item = box.items[state.fcIndex];
-    state.progress[getItemKey(item)] = status;
-    saveProgress();
-    renderStudyView();
-
-    clearTimeout(state.fcAdvanceTimer);
-    state.fcAdvanceTimer = setTimeout(() => stepFlashcard(1), 220);
+    flingDeckCard(status === 'mastered' ? 1 : -1);
 }
 
 /* ---------- CHẾ ĐỘ 2: DANH SÁCH ĐỌC ---------- */
@@ -1555,7 +1720,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const sortMenu = document.getElementById('sort-menu');
     const sortHl = document.getElementById('sort-hl');
     const sortLabel = document.getElementById('sort-label');
-    const sortOptions = Array.from(sortMenu.querySelectorAll('.sort-option'));
+    if (sortDropdown && sortTrigger && sortMenu) {
+        const sortOptions = Array.from(sortMenu.querySelectorAll('.sort-option'));
     let sortOpen = false;
     let sortCur = -1;
     let sortOpenTimer = 0;
@@ -1656,32 +1822,88 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    document.addEventListener('pointerdown', (e) => {
-        if (sortOpen && !sortDropdown.contains(e.target)) {
-            setSortOpen(false);
-        }
-    });
+        document.addEventListener('pointerdown', (e) => {
+            if (sortOpen && !sortDropdown.contains(e.target)) {
+                setSortOpen(false);
+            }
+        });
+    }
 
-    // Tương tác Flashcard dùng chung
-    document.getElementById('flashcard-click-area').addEventListener('click', (e) => {
-        if (e.target.closest('#fc-speak') || e.target.closest('#fc-ra-play') || e.target.closest('.ra-w')) return;
-        if (e.currentTarget.dataset.swipeHandled === '1') {
-            e.currentTarget.dataset.swipeHandled = '0';
-            return;
-        }
-        flipFlashcard();
-    });
+    // Tương tác Card Stack Swipe (Lucian #053)
+    const rdDeck = document.getElementById('rd-deck');
+    if (rdDeck) {
+        let sx = 0;
+        let sy = 0;
+        let lx = 0;
+        let vx = 0;
+        let activeCard = null;
+        let moved = false;
 
-    document.getElementById('fc-speak').addEventListener('click', (e) => {
-        e.stopPropagation();
-        const box = getActiveBox();
-        if (box && box.items[state.fcIndex]) speakText(box.items[state.fcIndex].term);
-    });
+        rdDeck.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('.rd-speak-btn') || e.target.closest('.ra-play-btn') || e.target.closest('.ra-w')) return;
+            const c = deckCards[state.fcIndex];
+            if (!c || !c.contains(e.target) || e.button !== 0) return;
+            activeCard = c;
+            sx = lx = e.clientX;
+            sy = e.clientY;
+            vx = 0;
+            moved = false;
+            c.classList.add('drag');
+            try { c.setPointerCapture(e.pointerId); } catch { }
+        });
 
-    document.getElementById('fc-prev').addEventListener('click', () => stepFlashcard(-1));
-    document.getElementById('fc-next').addEventListener('click', () => stepFlashcard(1));
-    document.getElementById('fc-mark-mastered').addEventListener('click', () => markCurrentFlashcard('mastered'));
-    document.getElementById('fc-mark-review').addEventListener('click', () => markCurrentFlashcard('review'));
+        rdDeck.addEventListener('pointermove', (e) => {
+            if (!activeCard) return;
+            const x = e.clientX - sx;
+            const y = e.clientY - sy;
+            if (Math.abs(x) > 6 || Math.abs(y) > 6) moved = true;
+            vx = e.clientX - lx;
+            lx = e.clientX;
+            activeCard.style.transform = `translate(${x}px,${y * 0.4}px) rotate(${x * 0.07}deg)`;
+            updateDeckStamps(activeCard, x);
+        });
+
+        const releaseDeckCard = (e) => {
+            if (!activeCard) return;
+            const c = activeCard;
+            const x = e.clientX - sx;
+            activeCard = null;
+            c.classList.remove('drag');
+
+            if (Math.abs(x) > 110 || Math.abs(vx) > 12) {
+                flingDeckCard(x + vx * 6 > 0 ? 1 : -1);
+            } else {
+                c.style.transform = '';
+                updateDeckStamps(c, 0);
+                if (!moved) flipFlashcard();
+            }
+        };
+
+        rdDeck.addEventListener('pointerup', releaseDeckCard);
+        rdDeck.addEventListener('pointercancel', releaseDeckCard);
+
+        rdDeck.addEventListener('click', (e) => {
+            const speakBtn = e.target.closest('.rd-speak-btn');
+            if (speakBtn) {
+                e.stopPropagation();
+                const box = getActiveBox();
+                if (box && box.items[state.fcIndex]) speakText(box.items[state.fcIndex].term);
+            }
+        });
+
+        rdDeck.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') { e.preventDefault(); flingDeckCard(1); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); flingDeckCard(-1); }
+            else if (e.key === 'Backspace' || (e.key === 'z' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); undoDeckCard(); }
+        });
+    }
+
+    const undoBtn = document.getElementById('fc-undo');
+    if (undoBtn) undoBtn.addEventListener('click', undoDeckCard);
+    const restartBtn = document.getElementById('rd-restart-btn');
+    if (restartBtn) restartBtn.addEventListener('click', renderFlashcard);
+    document.getElementById('fc-mark-mastered').addEventListener('click', () => flingDeckCard(1));
+    document.getElementById('fc-mark-review').addEventListener('click', () => flingDeckCard(-1));
 
     // Chế độ danh sách
     document.querySelectorAll('.filter-pill').forEach((pill) => {

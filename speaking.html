@@ -14,7 +14,7 @@
     <script src="speaking-app.js" defer></script>
     <script src="ui-desktop.js" defer></script>
     <script src="ui-mobile.js" defer></script>
-    <link rel="icon" href="IELTS Snap Icon.webp" type="image/webp" />
+    <link rel="icon" href="IELTS Snap Icon.png" type="image/png" />
 </head>
 
 <body>
@@ -35,7 +35,7 @@
                     </svg>
                 </button>
                 <a href="index.html" class="brand-home-link" aria-label="IELTS Snap Home">
-                    <img src="IELTS Snap Icon.webp" alt="IELTS Snap logo" class="brand-logo" />
+                    <img src="IELTS Snap Icon.png" alt="IELTS Snap logo" class="brand-logo" />
                     <span class="brand-wordmark"><strong>IELTS</strong><span>SNAP</span></span>
                 </a>
                 <div class="brand" id="brand-title" role="button" tabindex="0" aria-label="Speaking Topics">
@@ -95,58 +95,20 @@
                             <span class="metric-value" id="stat-boxes">0</span>
                             <span class="metric-label">Topics</span>
                         </div>
-                        <div class="metric-sep"></div>
-                        <div class="metric-item">
-                            <span class="metric-value" id="stat-mastered">0%</span>
-                            <span class="metric-label">Mastered</span>
-                        </div>
                     </div>
 
-                    <!-- Sort Dropdown theo Topic / Số câu / Tiến độ -->
+                    <!-- Toolbar: Grid/List Morph -->
                     <div class="boxes-toolbar" id="boxes-toolbar">
-                        <div class="sort-dropdown" id="sort-dropdown">
-                            <button class="sort-trigger" id="sort-trigger" type="button" aria-haspopup="listbox"
-                                aria-expanded="false" aria-controls="sort-menu">
-                                <span id="sort-label">Topic: Default Order</span>
-                                <svg class="sort-chevron" viewBox="0 0 12 12" aria-hidden="true">
-                                    <path d="M3 4.8 6 7.8l3-3" />
-                                </svg>
+                        <div class="view-morph-toggle" id="view-morph-toggle" role="group" aria-label="Layout view">
+                            <span class="view-morph-pill" aria-hidden="true"></span>
+                            <button class="view-morph-btn active" data-layout="grid" type="button" aria-pressed="true"
+                                title="Grid view" aria-label="Grid view">
+                                <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>
                             </button>
-                            <div class="sort-menu" id="sort-menu" role="listbox" aria-label="Sort topics">
-                                <span class="sort-hl" id="sort-hl" aria-hidden="true"></span>
-                                <div class="sort-list">
-                                    <button class="sort-option active" data-sort="default"
-                                        data-label="Topic: Default Order" role="option" aria-selected="true"
-                                        type="button" style="--i:0">
-                                        <span class="sort-copy">
-                                            <b>Default Order</b>
-                                            <small>Original curriculum sequence</small>
-                                        </span>
-                                    </button>
-                                    <button class="sort-option" data-sort="topic-asc" data-label="Topic: A → Z"
-                                        role="option" aria-selected="false" type="button" style="--i:1">
-                                        <span class="sort-copy">
-                                            <b>Topic: A → Z</b>
-                                            <small>Alphabetical ascending</small>
-                                        </span>
-                                    </button>
-                                    <button class="sort-option" data-sort="topic-desc" data-label="Topic: Z → A"
-                                        role="option" aria-selected="false" type="button" style="--i:2">
-                                        <span class="sort-copy">
-                                            <b>Topic: Z → A</b>
-                                            <small>Alphabetical descending</small>
-                                        </span>
-                                    </button>
-                                    <button class="sort-option" data-sort="progress-asc"
-                                        data-label="Mastered: Low to High" role="option" aria-selected="false"
-                                        type="button" style="--i:3">
-                                        <span class="sort-copy">
-                                            <b>Least Mastered</b>
-                                            <small>Focus on weaker topics first</small>
-                                        </span>
-                                    </button>
-                                </div>
-                            </div>
+                            <button class="view-morph-btn" data-layout="list" type="button" aria-pressed="false"
+                                title="List view" aria-label="List view">
+                                <i class="fa-solid fa-list" aria-hidden="true"></i>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -178,93 +140,15 @@
                     </div>
                 </div>
 
-                <!-- CHẾ ĐỘ 1: THẺ LUYỆN NÓI (QUESTION -> SAMPLE + READ ALOUD + NOTICES) -->
+                <!-- CHẾ ĐỘ 1: DANH SÁCH CÂU HỎI ACCORDION (Q1 -> SAMPLE + READ ALOUD -> KEYS) -->
                 <div id="mode-flashcard" class="study-mode active">
-                    <div class="flashcard-stage">
-                        <div class="flashcard-progress">
-                            <span id="fc-counter">0 / 0</span>
-                            <div class="progress-track">
-                                <div class="progress-fill" id="fc-progress-fill"></div>
-                            </div>
-                            <span id="fc-status-tag" class="card-state-tag">Unmarked</span>
-                        </div>
-
-                        <div class="flashcard-perspective" id="flashcard-click-area">
-                            <div class="flashcard" id="flashcard-inner">
-                                <!-- Mặt trước: Câu hỏi Speaking -->
-                                <div class="card-face card-front glass-panel">
-                                    <div class="card-top-row">
-                                        <span class="pos-pill" id="fc-pos"></span>
-                                        <button class="glass-icon-btn" id="fc-speak" type="button"
-                                            title="Listen to question" aria-label="Listen to question">
-                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                                                stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
-                                                stroke-linejoin="round">
-                                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-                                            </svg>
-                                        </button>
-                                    </div>
-                                    <div class="card-center">
-                                        <h3 class="term-display is-question" id="fc-term"></h3>
-                                    </div>
-                                    <div class="card-bottom-hint">Tap card to reveal sample answer &amp; key phrases</div>
-                                </div>
-
-                                <!-- Mặt sau: Sample Answer (Read-Aloud) + Notices & Meanings -->
-                                <div class="card-face card-back glass-panel">
-                                    <div class="card-top-row">
-                                        <span class="pos-pill" id="fc-pos-back"></span>
-                                        <span class="back-term-mini" id="fc-term-back"></span>
-                                    </div>
-                                    <div class="card-back-body">
-                                        <div class="detail-block" id="fc-read-aloud">
-                                            <div class="ra-header">
-                                                <div class="ra-controls">
-                                                    <span class="ra-time" id="fc-ra-time" aria-hidden="true">0:00 /
-                                                        0:00</span>
-                                                    <button type="button" class="ra-play-btn" id="fc-ra-play"
-                                                        aria-label="Read sample aloud" title="Listen &amp; follow words">
-                                                        <svg class="ra-ring" viewBox="0 0 44 44" aria-hidden="true">
-                                                            <circle cx="22" cy="22" r="20" />
-                                                        </svg>
-                                                        <span class="ra-ic" aria-hidden="true"><i></i><i></i></span>
-                                                    </button>
-                                                </div>
-                                            </div>
-                                            <p class="example-display ra-text" id="fc-example"></p>
-                                        </div>
-                                        <div class="detail-block" id="fc-synonyms-wrap">
-                                            <span class="detail-label">Key Phrases &amp; Meanings</span>
-                                            <div class="synonyms-list" id="fc-synonyms"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flashcard-controls">
-                            <button id="fc-prev" class="glass-btn btn-subtle" type="button">Previous</button>
-                            <div class="review-actions">
-                                <button id="fc-mark-review" class="glass-btn btn-review" type="button">Needs
-                                    Review</button>
-                                <button id="fc-mark-mastered" class="glass-btn btn-mastered"
-                                    type="button">Mastered</button>
-                            </div>
-                            <button id="fc-next" class="glass-btn btn-subtle" type="button">Next</button>
-                        </div>
-                    </div>
+                    <div id="sp-question-accordion" class="sp-accordion-list"></div>
+                    <div id="sp-questions-pagination" class="pagination-wrap hidden"></div>
                 </div>
 
                 <!-- CHẾ ĐỘ 2: DANH SÁCH CÂU HỎI & CỤM TỪ -->
                 <div id="mode-list" class="study-mode hidden">
-                    <div class="list-toolbar">
-                        <div class="filter-pills">
-                            <button class="filter-pill active" data-filter="all" type="button">All</button>
-                            <button class="filter-pill" data-filter="review" type="button">Needs Review</button>
-                            <button class="filter-pill" data-filter="mastered" type="button">Mastered</button>
-                        </div>
+                    <div class="list-toolbar" style="justify-content: flex-end;">
                         <label class="toggle-switch">
                             <input type="checkbox" id="toggle-blur-meaning" />
                             <span class="toggle-track"><span class="toggle-thumb"></span></span>

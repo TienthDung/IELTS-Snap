@@ -579,73 +579,75 @@
 
         /* ---------- Mobile Touch Swipe cho Flashcard (trượt theo tay + Next/Prev) ---------- */
         const fcArea = document.getElementById('flashcard-click-area');
-        let touchStartX = 0;
-        let touchStartY = 0;
-        let currentDx = 0;
-        let isSwipingCard = false;
+        if (fcArea) {
+            let touchStartX = 0;
+            let touchStartY = 0;
+            let currentDx = 0;
+            let isSwipingCard = false;
 
-        fcArea.addEventListener(
-            'touchstart',
-            (e) => {
-                if (!isMobile() || e.touches.length !== 1) return;
-                touchStartX = e.touches[0].clientX;
-                touchStartY = e.touches[0].clientY;
-                currentDx = 0;
+            fcArea.addEventListener(
+                'touchstart',
+                (e) => {
+                    if (!isMobile() || e.touches.length !== 1) return;
+                    touchStartX = e.touches[0].clientX;
+                    touchStartY = e.touches[0].clientY;
+                    currentDx = 0;
+                    isSwipingCard = false;
+                    fcArea.style.transition = 'none';
+                },
+                { passive: true }
+            );
+
+            fcArea.addEventListener(
+                'touchmove',
+                (e) => {
+                    if (!isMobile() || e.touches.length !== 1) return;
+                    const dx = e.touches[0].clientX - touchStartX;
+                    const dy = e.touches[0].clientY - touchStartY;
+
+                    if (!isSwipingCard && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+                        isSwipingCard = true;
+                    }
+
+                    if (isSwipingCard) {
+                        currentDx = dx;
+                        const offset = dx * 0.42;
+                        const tilt = Math.max(-4, Math.min(4, dx * 0.02));
+                        fcArea.style.transform = `translate3d(${offset}px, 0, 0) rotate(${tilt}deg)`;
+                    }
+                },
+                { passive: true }
+            );
+
+            const resetCardTransform = () => {
+                fcArea.style.transition = 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1)';
+                fcArea.style.transform = 'translate3d(0, 0, 0) rotate(0deg)';
+            };
+
+            fcArea.addEventListener(
+                'touchend',
+                () => {
+                    if (!isMobile()) return;
+                    if (isSwipingCard && Math.abs(currentDx) > 40) {
+                        fcArea.dataset.swipeHandled = '1';
+                        const goNext = currentDx < 0;
+                        resetCardTransform();
+                        App.stepFlashcard(goNext ? 1 : -1);
+                    } else {
+                        resetCardTransform();
+                    }
+                    isSwipingCard = false;
+                    currentDx = 0;
+                },
+                { passive: true }
+            );
+
+            fcArea.addEventListener('touchcancel', () => {
                 isSwipingCard = false;
-                fcArea.style.transition = 'none';
-            },
-            { passive: true }
-        );
-
-        fcArea.addEventListener(
-            'touchmove',
-            (e) => {
-                if (!isMobile() || e.touches.length !== 1) return;
-                const dx = e.touches[0].clientX - touchStartX;
-                const dy = e.touches[0].clientY - touchStartY;
-
-                if (!isSwipingCard && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.15) {
-                    isSwipingCard = true;
-                }
-
-                if (isSwipingCard) {
-                    currentDx = dx;
-                    const offset = dx * 0.42;
-                    const tilt = Math.max(-4, Math.min(4, dx * 0.02));
-                    fcArea.style.transform = `translate3d(${offset}px, 0, 0) rotate(${tilt}deg)`;
-                }
-            },
-            { passive: true }
-        );
-
-        const resetCardTransform = () => {
-            fcArea.style.transition = 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1)';
-            fcArea.style.transform = 'translate3d(0, 0, 0) rotate(0deg)';
-        };
-
-        fcArea.addEventListener(
-            'touchend',
-            () => {
-                if (!isMobile()) return;
-                if (isSwipingCard && Math.abs(currentDx) > 40) {
-                    fcArea.dataset.swipeHandled = '1';
-                    const goNext = currentDx < 0;
-                    resetCardTransform();
-                    App.stepFlashcard(goNext ? 1 : -1);
-                } else {
-                    resetCardTransform();
-                }
-                isSwipingCard = false;
                 currentDx = 0;
-            },
-            { passive: true }
-        );
-
-        fcArea.addEventListener('touchcancel', () => {
-            isSwipingCard = false;
-            currentDx = 0;
-            resetCardTransform();
-        });
+                resetCardTransform();
+            });
+        }
 
         /* ---------- Đồng bộ kích thước khi xoay màn hình / đổi Viewport ---------- */
         const syncAllMobileDocks = () => {

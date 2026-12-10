@@ -1,0 +1,21 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE8DF"/>
+      <stop offset="55%" stop-color="#F4D8F8"/>
+      <stop offset="100%" stop-color="#DCEBFF"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="160" y1="60" x2="480" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.22"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="0.5" cy="0.4" r="0.6">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="140" cy="80" r="160" fill="url(#orb)"/>
+  <circle cx="510" cy="290" r="180" fill="url(#orb)" opacity="0.7"/>
+  <rect x="215" y="95" width="120" height="120" rx="28" fill="url(#glass)" stroke="#fff" stroke-opacity="0.8" stroke-width="2"/><circle cx="375" cy="185" r="72" fill="#FF7E6B" fill-opacity="0.78"/><path d="M250 235 L315 110 L355 215 Z" fill="#6A57F2" fill-opacity="0.72" stroke="#fff" stroke-opacity="0.7" stroke-width="2"/>
+</svg>

@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="stylesheet" href="landing.css" />
-    <link rel="icon" href="IELTS Snap Icon.webp" type="image/webp" />
+    <link rel="icon" href="IELTS Snap Icon.png" type="image/png" />
 </head>
 
 <body>
@@ -53,7 +53,7 @@
         <!-- Thanh điều hướng kính nổi tối giản -->
         <header class="lp-nav">
             <a href="index.html" class="lp-brand" aria-label="IELTS Snap Home">
-                <img src="IELTS Snap Icon.webp" alt="IELTS Snap logo" class="lp-logo-img" />
+                <img src="IELTS Snap Icon.png" alt="IELTS Snap logo" class="lp-logo-img" />
                 <span class="lp-wordmark"><strong>IELTS</strong><span>SNAP</span></span>
             </a>
 
@@ -64,16 +64,18 @@
         </header>
 
         <main class="lp-main">
-            <!-- Stagger Hero Entrance -->
+            <!-- Stagger Hero Entrance + Kinetic Quotes (Lucian UX/UI #237) -->
             <section class="lp-hero">
-                <h1 class="stagger" style="--s: 1">
-                    Small words<br />
-                    <span class="lp-hero-accent">Big bands</span>
+                <h1 class="lp-kinetic-h stagger" id="lp-hero-quotes" style="--s: 1">
+                    <svg class="lp-kinetic-u" viewBox="0 0 210 22" aria-hidden="true">
+                        <path d="M3 14c30-8 62-9 96-5s70 6 108-4" />
+                    </svg>
                 </h1>
 
                 <p class="lp-hero-sub stagger" style="--s: 2">
-                    A calm, focused workspace for daily IELTS practice across Reading, Speaking, and Writing — built for
-                    instant recall and band-boosting precision.
+                    A calm, distraction-free workspace designed for consistent daily IELTS practice across Reading,
+                    Speaking, and Writing — helping you sharpen your reflexes, retain vocabulary effortlessly, and build
+                    the precision needed to boost your band score.
                 </p>
             </section>
 
@@ -81,64 +83,117 @@
             <section class="lp-modules" id="modules" aria-label="IELTS Study Modules">
                 <!-- Panel 1: Reading -->
                 <a href="reading.html" class="module-panel stagger" style="--s: 4">
+                    <div class="panel-media">
+                        <img src="assets/images/reading.jpg" alt="IELTS Reading illustration" loading="lazy" />
+                    </div>
                     <div class="panel-head">
                         <h2>Reading</h2>
                         <p>Academic collocations with 3D flashcards, read-aloud context, and fill-in drills.</p>
                     </div>
                     <div class="panel-footer">
-                        <div class="panel-tags">
-                            <span class="panel-tag">Collocations</span>
-                            <span class="panel-tag">Flashcards</span>
-                            <span class="panel-tag">Context</span>
+                        <div class="u002 lp-u002" data-state="idle">
+                            <span class="u002-glow" aria-hidden="true"></span>
+                            <div class="u002-mag">
+                                <span class="u002-btn">
+                                    <span class="u002-fill" aria-hidden="true"></span>
+                                    <span class="u002-txt"><span>Start Reading</span><span aria-hidden="true">Let’s
+                                            go!</span></span>
+                                    <span class="u002-orb" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M5 12h13M13 6l6 6-6 6" />
+                                        </svg>
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M5 12h13M13 6l6 6-6 6" />
+                                        </svg>
+                                    </span>
+                                </span>
+                            </div>
                         </div>
-                        <span class="panel-arrow" aria-hidden="true">
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </span>
                     </div>
                 </a>
 
                 <!-- Panel 2: Speaking -->
                 <a href="speaking.html" class="module-panel stagger" style="--s: 5">
+                    <div class="panel-media">
+                        <img src="assets/images/speaking.jpg" alt="IELTS Speaking illustration" loading="lazy" />
+                    </div>
                     <div class="panel-head">
                         <h2>Speaking</h2>
                         <p>Natural fluency with high-scoring expressions, cue-card structures, and pronunciation.</p>
                     </div>
                     <div class="panel-footer">
-                        <div class="panel-tags">
-                            <span class="panel-tag">Parts 1–3</span>
-                            <span class="panel-tag">Fluency</span>
-                            <span class="panel-tag">Idioms</span>
+                        <div class="u002 lp-u002" data-state="idle">
+                            <span class="u002-glow" aria-hidden="true"></span>
+                            <div class="u002-mag">
+                                <span class="u002-btn">
+                                    <span class="u002-fill" aria-hidden="true"></span>
+                                    <span class="u002-txt"><span>Start Speaking</span><span aria-hidden="true">Let’s
+                                            go!</span></span>
+                                    <span class="u002-orb" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M5 12h13M13 6l6 6-6 6" />
+                                        </svg>
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M5 12h13M13 6l6 6-6 6" />
+                                        </svg>
+                                    </span>
+                                </span>
+                            </div>
                         </div>
-                        <span class="panel-arrow" aria-hidden="true">
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </span>
                     </div>
                 </a>
 
                 <!-- Panel 3: Writing -->
                 <a href="writing.html" class="module-panel stagger" style="--s: 6">
+                    <div class="panel-media">
+                        <img src="assets/images/writing.jpg" alt="IELTS Writing illustration" loading="lazy" />
+                    </div>
                     <div class="panel-head">
                         <h2>Writing</h2>
                         <p>Structured Task 1 &amp; Task 2 academic frameworks for lexical resource and cohesion.</p>
                     </div>
                     <div class="panel-footer">
-                        <div class="panel-tags">
-                            <span class="panel-tag">Task 1 &amp; 2</span>
-                            <span class="panel-tag">Lexis</span>
-                            <span class="panel-tag">Cohesion</span>
+                        <div class="u002 lp-u002" data-state="idle">
+                            <span class="u002-glow" aria-hidden="true"></span>
+                            <div class="u002-mag">
+                                <span class="u002-btn">
+                                    <span class="u002-fill" aria-hidden="true"></span>
+                                    <span class="u002-txt"><span>Start Writing</span><span aria-hidden="true">Let’s
+                                            go!</span></span>
+                                    <span class="u002-orb" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M5 12h13M13 6l6 6-6 6" />
+                                        </svg>
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M5 12h13M13 6l6 6-6 6" />
+                                        </svg>
+                                    </span>
+                                </span>
+                            </div>
                         </div>
-                        <span class="panel-arrow" aria-hidden="true">
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </span>
                     </div>
                 </a>
             </section>
         </main>
-
-        <footer class="lp-footer stagger" style="--s: 7">
-            <span>IELTS Snap · Focused Academic Practice</span>
-        </footer>
     </div>
+
+    <footer class="lp-footer stagger" style="--s: 7">
+        <div class="lp-footer-container">
+            <div class="lp-footer-inner">
+                <div class="lp-footer-brand">
+                    <img src="IELTS Snap Icon.png" alt="IELTS Snap" />
+                    <div>
+                        <strong>IELTS Snap</strong>
+                        <p>Quiet mind. Sharp words. Higher bands. </p>
+                    </div>
+                </div>
+            </div>
+            <div class="lp-footer-bottom">
+                <span>Designed &amp; Developed by <strong>Than Tien Dung</strong></span>
+                <span>&copy; 2026 IELTS Snap. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
 
     <script>
         (function () {
@@ -161,6 +216,135 @@
             btn.addEventListener('click', () => {
                 const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
                 applyTheme(next);
+            });
+        })();
+
+        /* Lucian UX/UI Prompt #237 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#237 */
+        (function () {
+            const hero = document.querySelector('.lp-hero');
+            const h = document.getElementById('lp-hero-quotes');
+            const underlineEl = h && h.querySelector('.lp-kinetic-u');
+            if (!hero || !h || !underlineEl) return;
+
+            const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const QUOTES = [
+                ['Small words', 'Big bands'],
+                ['Tiny habits,', 'target bands.'],
+                ['Smart prep,', 'peak score.'],
+                ['Daily steps,', 'dream band.'],
+                ['Steady progress,', 'solid bands.'],
+                ['Simple tools,', 'serious results.']
+            ];
+
+            let cur = -1;
+            let drawTimer = 0;
+            let cycleTimer = 0;
+
+            const blocks = QUOTES.map((lines) => {
+                const b = document.createElement('span');
+                b.className = 'lp-k-cp';
+                b.setAttribute('aria-hidden', 'true');
+                lines.forEach((txt, i) => {
+                    const ln = document.createElement('span');
+                    const inn = document.createElement('span');
+                    ln.className = 'lp-k-ln';
+                    inn.className = i === 1 ? 'lp-k-in lp-hero-accent' : 'lp-k-in';
+                    inn.textContent = txt;
+                    inn.style.setProperty('--i', i);
+                    ln.appendChild(inn);
+                    b.appendChild(ln);
+                });
+                h.insertBefore(b, h.firstChild);
+                return b;
+            });
+
+            function positionUnderline(i) {
+                const second = blocks[i].querySelectorAll('.lp-k-in')[1];
+                if (!second) return;
+                underlineEl.style.width = Math.max(96, second.offsetWidth + 14) + 'px';
+            }
+
+            function show(i) {
+                clearTimeout(drawTimer);
+                hero.classList.remove('is-drawn');
+                const prev = cur;
+                cur = i;
+                h.setAttribute('aria-label', QUOTES[i].join(' '));
+
+                blocks.forEach((b, k) => {
+                    if (k === prev && k !== i) {
+                        b.classList.remove('is-in');
+                        b.classList.add('is-out');
+                    } else if (k !== i) {
+                        b.classList.remove('is-in', 'is-out');
+                    }
+                });
+
+                const b = blocks[i];
+                b.classList.remove('is-out');
+                b.style.visibility = 'hidden';
+                void b.offsetWidth;
+                b.style.visibility = '';
+                b.classList.add('is-in');
+                positionUnderline(i);
+
+                drawTimer = setTimeout(() => {
+                    if (h.isConnected) hero.classList.add('is-drawn');
+                }, rm ? 0 : 950);
+            }
+
+            requestAnimationFrame(() => show(0));
+            window.addEventListener('resize', () => {
+                if (cur >= 0) positionUnderline(cur);
+            });
+
+            if (!rm) {
+                cycleTimer = setInterval(() => {
+                    if (!document.hidden && h.isConnected) {
+                        show((cur + 1) % QUOTES.length);
+                    }
+                }, 4200);
+            }
+        })();
+
+        /* Lucian UX/UI Prompt #002 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#002 */
+        (function () {
+            const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            document.querySelectorAll('.module-panel').forEach((panel) => {
+                const root = panel.querySelector('.lp-u002');
+                if (!root) return;
+                const btn = root.querySelector('.u002-btn');
+                const mag = root.querySelector('.u002-mag');
+                const txt = root.querySelector('.u002-txt');
+                const orb = root.querySelector('.u002-orb');
+
+                panel.addEventListener('pointermove', (e) => {
+                    if (rm) return;
+                    const r = btn.getBoundingClientRect();
+                    const dx = e.clientX - (r.left + r.width / 2);
+                    const dy = e.clientY - (r.top + r.height / 2);
+                    const p = Math.max(0, 1 - Math.hypot(dx, dy) / 240);
+                    mag.style.translate = (dx * 0.12 * p).toFixed(1) + 'px ' + (dy * 0.22 * p).toFixed(1) + 'px';
+                    txt.style.translate = (dx * 0.05 * p).toFixed(1) + 'px ' + (dy * 0.08 * p).toFixed(1) + 'px';
+                    orb.style.translate = (dx * 0.1 * p).toFixed(1) + 'px ' + (dy * 0.14 * p).toFixed(1) + 'px';
+                });
+
+                panel.addEventListener('pointerleave', () => {
+                    mag.style.translate = txt.style.translate = orb.style.translate = '0px 0px';
+                });
+
+                panel.addEventListener('click', (e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    const href = panel.getAttribute('href');
+                    if (!href) return;
+                    e.preventDefault();
+                    root.dataset.state = 'idle';
+                    void btn.offsetWidth;
+                    root.dataset.state = 'go';
+                    setTimeout(() => {
+                        window.location.href = href;
+                    }, rm ? 40 : 420);
+                });
             });
         })();
     </script>
