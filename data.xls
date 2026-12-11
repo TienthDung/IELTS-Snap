@@ -59,3 +59,61 @@ id	term	partOfSpeech	meaning	example	synonyms	date
 28	captured in the wild	collocation	bị đánh bắt ngoài tự nhiên	Illegal wildlife trafficking remains a serious threat, with hundreds of sloths captured in the wild and sold abroad.	trapped in nature, taken from natural habitats	08.12.2026
 29	for commercial purposes	prepositional phrase	vì mục đích thương mại	Customs records show that hundreds of wild animals were imported into the country for commercial purposes.	for profit, for trade, for business gain	08.12.2026
 30	protective plastic covers	noun phrase	lớp vỏ nhựa bảo vệ	Conservationists persuaded utility companies to fit protective plastic covers over exposed overhead power lines.	insulating shields, safety casings	08.12.2026
+
+id	term	partOfSpeech	meaning	example	synonyms	date
+1	attract little attention	collocation	thu hút ít sự chú ý	Despite its historical significance, the unsigned sketch initially attracted little attention at the auction.	draw minimal interest, go largely unnoticed	11.12.2026
+2	date back to	phrasal verb	có niên đại từ, bắt nguồn từ	Archaeologists discovered pottery fragments that date back to the Bronze Age.	originate in, trace back to, hail from	11.12.2026
+3	barely	adverb	hầu như không, chỉ vừa đủ	The market value of the artwork had barely changed over the course of a decade.	hardly, scarcely, marginally	11.12.2026
+4	authentication	noun	sự xác thực, chứng thực nguồn gốc	The authentication of ancient manuscripts requires both historical research and chemical testing.	verification, validation, certification	11.12.2026
+5	authentic	adjective	thật, nguyên bản, chính xác	Experts used advanced imaging techniques to confirm that the signature was authentic.	genuine, original, bona fide	11.12.2026
+6	renowned	adjective	nổi tiếng, lừng danh	She is a renowned art historian specializing in Italian Renaissance paintings.	celebrated, distinguished, eminent	11.12.2026
+7	distinctive	adjective	đặc trưng, dễ phân biệt	The artist is famous for his distinctive use of light and shadow.	characteristic, unique, unmistakable	11.12.2026
+8	stroke	noun	nét vẽ, nét cọ	Closer inspection revealed delicate brush strokes typical of 15th-century masters.	brushwork, mark, line	11.12.2026
+9	convey	verb	truyền tải, thể hiện	A successful portrait should convey the subject's inner emotions rather than just their appearance.	express, communicate, portray	11.12.2026
+10	carbon-date	verb	xác định niên đại bằng đồng vị carbon	Scientists carbon-dated the parchment to verify whether it was produced during the 15th century.	determine the age of, date scientifically	11.12.2026
+11	elaborately	adverb	một cách công phu, tinh xảo	Noblewomen of the royal court often wore elaborately styled hair and intricate jewelry.	intricately, ornately, lavishly	11.12.2026
+12	accept a commission	collocation	nhận đơn đặt hàng (tác phẩm nghệ thuật)	Many Renaissance painters relied on wealthy families and accepted commissions for portraits.	take on an assignment, be hired to create	11.12.2026
+13	commemorate	verb	kỷ niệm, tưởng nhớ	The lavishly illustrated book was created to commemorate a royal wedding.	celebrate, memorialize, honor	11.12.2026
+14	patron	noun	người bảo trợ (nghệ thuật)	Wealthy merchants often acted as patrons for emerging artists and scholars.	sponsor, benefactor, supporter	11.12.2026
+15	prominent	adjective	nổi bật, lỗi lạc, có tầm ảnh hưởng	Several prominent scholars supported the new theory, while others remained unconvinced.	leading, notable, influential	11.12.2026
+16	sceptical	adjective	hoài nghi, nghi ngờ	Many critics were initially sceptical about the sudden discovery of a lost masterpiece.	doubtful, dubious, unconvinced	11.12.2026
+17	forgery	noun	tác phẩm giả, sự giả mạo	Advanced forensic analysis helped museum curators detect a sophisticated forgery.	counterfeit, fake, imitation	11.12.2026
+18	miraculous	adjective	kỳ diệu, thần kỳ	The survival of the fragile drawing for over five centuries seemed almost miraculous.	extraordinary, remarkable, phenomenal	11.12.2026
+19	dispute	noun	cuộc tranh luận, sự tranh chấp	The origin of the painting sparked a fierce dispute among international art experts.	controversy, debate, disagreement	11.12.2026
+20	iconography	noun	biểu tượng học, hệ thống hình tượng nghệ thuật	Understanding religious iconography is essential for interpreting medieval European art.	symbolism, imagery, visual representation	11.12.2026
+21	commemorative volume	noun phrase	cuốn sách/ấn phẩm kỷ niệm	The rare portrait was originally bound inside a commemorative volume belonging to a noble family.	memorial edition, keepsake book	11.12.2026
+22	the trail grows faint	verb phrase	dấu vết dần mờ nhạt, manh mối mất dần	Historians tracked the ownership of the artifact until the 18th century, when the trail grew faint.	clues disappear, records vanish	11.12.2026
+23	acquire	verb	có được, mua lại, sở hữu	The national museum recently acquired a rare collection of Renaissance sketches.	obtain, purchase, come into possession of	11.12.2026
+24	art restoration	noun phrase	sự phục chế nghệ thuật	Specialists in art restoration work carefully to preserve damaged paintings without altering the original style.	conservation, refurbishment, preservation	11.12.2026
+25	put something up for sale	verb phrase	rao bán, đưa ra bán	After her husband passed away, she decided to put his private art collection up for sale.	offer for purchase, place on the market	11.12.2026
+26	exhibit	verb	trưng bày, triển lãm	The gallery will exhibit the newly restored masterpiece to the public next month.	display, showcase, put on show	11.12.2026
+27	resolve an issue	collocation	giải quyết một vấn đề	Researchers are using non-invasive scanning technology to resolve the issue of where the fresco is hidden.	settle a matter, solve a problem, clear up	11.12.2026
+28	seldom	adverb	hiếm khi	Evaluating the authenticity of centuries-old artworks is seldom a purely scientific process.	rarely, infrequently, hardly ever	11.12.2026
+29	objective	adjective	khách quan	Personal bias and financial interests often prevent experts from making completely objective judgments.	impartial, unbiased, neutral	11.12.2026
+30	consensus	noun	sự đồng thuận, nhất trí chung	It often takes years for historians to reach a consensus on newly discovered artifacts.	agreement, unanimity, accord	11.12.2026
+31	decline to comment	collocation	từ chối bình luận	Several leading specialists declined to comment on the findings due to fears of legal disputes.	refuse to respond, withhold remarks	11.12.2026
+32	concede	verb	thừa nhận (một điều gì đó đúng dù miễn cưỡng)	The researcher conceded that convincing the wider academic community would take considerable time.	admit, acknowledge, grant	11.12.2026
+id	term	partOfSpeech	meaning	example	synonyms	date
+33	catalogue	noun	danh mục (triển lãm, đấu giá)	The auction catalogue erroneously attributed the unsigned sketch to a 19th-century German artist.	directory, inventory, listing	11.12.2026
+34	collector	noun	nhà sưu tầm	Private art collectors often store valuable paintings in high-security bank vaults.	connoisseur, curator, enthusiast	11.12.2026
+35	bank vault	noun phrase	hầm lưu trữ an toàn của ngân hàng	The rare Renaissance portrait was kept inside a climate-controlled bank vault in Zurich.	safe deposit, strongroom, treasury	11.12.2026
+36	multispectral scan	noun phrase	quét đa phổ (công nghệ phân tích lớp màu)	High-resolution multispectral scans allow conservators to examine hidden layers beneath a painting's surface.	spectral imaging, advanced scanning	11.12.2026
+37	evidence of someone's hand	noun phrase	dấu ấn bàn tay/phong cách sáng tác của ai	Art historians examined the delicate brushwork for clear evidence of the master's hand.	signature style, artistic touch, authorship	11.12.2026
+38	shaded area	noun phrase	vùng đổ bóng (trong tranh)	The parallel diagonal lines in the shaded areas were characteristic of a left-handed artist.	shadowed section, darkened region	11.12.2026
+39	thoughtful	adjective	trầm tư, sâu sắc, đăm chiêu	The portrait captures a young noblewoman with a poised yet deeply thoughtful expression.	pensive, reflective, contemplative	11.12.2026
+40	fit someone's biography	verb phrase	khớp với tiểu sử của ai	Historians verified that the historical details of the portrait accurately fitted the artist's biography.	align with one's life history, match records	11.12.2026
+41	material analysis	noun phrase	phân tích vật liệu/chất liệu	Scientific material analysis confirmed that the portrait was drawn on 15th-century calfskin.	substance testing, composition study	11.12.2026
+42	calfskin	noun	da bê (dùng làm giấy vẽ thời xưa)	Renaissance artists frequently used prepared calfskin parchment for fine ink and chalk drawings.	vellum, parchment, animal hide	11.12.2026
+43	royal court	noun phrase	triều đình hoàng gia	During the 1490s, Leonardo worked in Milan painting portraits of members of the royal court.	palace circle, aristocracy, monarchy	11.12.2026
+44	stitch marks	noun phrase	dấu vết đường khâu (đóng gáy sách)	Faint stitch marks along the left margin indicated that the page had been cut from a bound book.	sewing holes, binding traces	11.12.2026
+45	detective work	noun phrase	công tác điều tra, truy tìm manh mối	Years of archival detective work finally enabled researchers to identify the sitter in the portrait.	investigation, sleuthing, inquiry	11.12.2026
+46	tragically	adverb	một cách bi thảm, đáng tiếc	Shortly after her grand wedding in Milan, the young noblewoman tragically passed away.	unfortunately, sadly, catastrophically	11.12.2026
+47	raise the possibility of	collocation	đặt ra khả năng về	Several sceptical critics raised the possibility of the drawing being a sophisticated modern forgery.	suggest the likelihood of, bring up	11.12.2026
+48	centre around	phrasal verb	xoay quanh, tập trung vào	Much of the scholarly debate centred around the drawing's sudden appearance after five centuries.	focus on, revolve around, hinge on	11.12.2026
+49	public dispute	noun phrase	cuộc tranh luận/tranh chấp công khai	The publication of the book triggered a heated public dispute among Renaissance art specialists.	open controversy, public debate, quarrel	11.12.2026
+50	suitable occasion	noun phrase	dịp thích hợp	A royal marriage was considered a suitable occasion to commission a portrait from a master painter.	appropriate event, fitting milestone	11.12.2026
+51	macrophotography	noun	nhiếp ảnh cận cảnh phóng đại	Using macrophotography, researchers detected tiny fragments of calfskin left inside the book's binding.	close-up photography, magnified imaging	11.12.2026
+52	rebinding	noun	việc đóng lại gáy sách	The missing portrait was likely removed when the antique volume underwent rebinding in the 18th century.	restoration, re-stitching, cover replacement	11.12.2026
+53	contribute to	verb phrase	góp phần vào, tác động đến	Personal ego and fear of litigation often contribute to disagreements over artwork authentication.	play a part in, influence, lead to	11.12.2026
+54	mixed reactions	noun phrase	những phản ứng trái chiều	The researchers' bold claim met with mixed reactions from the international academic community.	divided opinions, varied responses	11.12.2026
+55	contradict	verb	mâu thuẫn với, trái ngược với	New archival evidence emerged that directly contradicted earlier assumptions about the painting's origin.	refute, oppose, conflict with	11.12.2026
