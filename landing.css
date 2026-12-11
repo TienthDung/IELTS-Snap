@@ -16,11 +16,13 @@
     --lp-ink: #0e1d34;
     --lp-ink-2: #4b5565;
     --lp-ink-3: #7d8696;
+    --lp-icon-active: #111318;
+    --lp-icon-inactive: rgba(17, 19, 24, 0.72);
 
     /* Váº­t liá»‡u Apple Liquid Glass */
-    --lp-glass: rgba(255, 255, 255, 0.68);
-    --lp-glass-strong: rgba(255, 255, 255, 0.86);
-    --lp-glass-hover: rgba(255, 255, 255, 0.94);
+    --lp-glass: rgba(255, 255, 255, 0.44);
+    --lp-glass-strong: rgba(255, 255, 255, 0.62);
+    --lp-glass-hover: rgba(255, 255, 255, 0.78);
     --lp-border: rgba(255, 255, 255, 0.85);
     --lp-border-outer: rgba(14, 29, 52, 0.08);
     --lp-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.96),
@@ -49,10 +51,12 @@
     --lp-ink: #f3f5f9;
     --lp-ink-2: #a8b1c0;
     --lp-ink-3: #6e7787;
+    --lp-icon-active: #ffffff;
+    --lp-icon-inactive: rgba(255, 255, 255, 0.68);
 
-    --lp-glass: rgba(22, 27, 37, 0.72);
-    --lp-glass-strong: rgba(26, 32, 44, 0.86);
-    --lp-glass-hover: rgba(33, 40, 54, 0.94);
+    --lp-glass: rgba(22, 27, 37, 0.44);
+    --lp-glass-strong: rgba(26, 32, 44, 0.62);
+    --lp-glass-hover: rgba(33, 40, 54, 0.78);
     --lp-border: rgba(255, 255, 255, 0.11);
     --lp-border-outer: rgba(255, 255, 255, 0.06);
     --lp-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.12),
@@ -347,15 +351,15 @@ body {
     gap: 16px;
     padding: 8px 12px 8px 14px;
     border-radius: var(--radius-pill);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.38) 100%);
-    backdrop-filter: blur(24px) saturate(200%);
-    -webkit-backdrop-filter: blur(24px) saturate(200%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.14) 100%);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
     border: 1px solid var(--lp-border);
-    box-shadow: var(--lp-highlight), 0 12px 32px -12px rgba(14, 29, 52, 0.1);
+    box-shadow: var(--lp-highlight), 0 12px 32px -12px rgba(14, 29, 52, 0.08);
 }
 
 [data-theme="dark"] .lp-nav {
-    background: linear-gradient(180deg, rgba(24, 30, 42, 0.68) 0%, rgba(16, 20, 29, 0.54) 100%);
+    background: linear-gradient(180deg, rgba(20, 25, 35, 0.34) 0%, rgba(14, 18, 26, 0.22) 100%);
 }
 
 .lp-brand {
@@ -397,8 +401,10 @@ body {
     height: 38px;
     border-radius: 50%;
     border: 1px solid var(--lp-border);
-    background: var(--lp-glass-strong);
-    color: var(--lp-ink-2);
+    background: rgba(255, 255, 255, 0.30);
+    backdrop-filter: blur(10px) saturate(155%);
+    -webkit-backdrop-filter: blur(10px) saturate(155%);
+    color: var(--lp-icon-inactive);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -408,8 +414,12 @@ body {
     transition: transform 0.3s var(--elastic), color 0.2s ease, background-color 0.2s ease;
 }
 
+[data-theme="dark"] .lp-theme-btn {
+    background: rgba(255, 255, 255, 0.06);
+}
+
 .lp-theme-btn:hover {
-    color: var(--lp-gold);
+    color: var(--lp-icon-active);
     transform: scale(1.06);
 }
 
@@ -441,8 +451,8 @@ body {
     padding: 6px 14px 6px 8px;
     border-radius: var(--radius-pill);
     background: var(--lp-glass-strong);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
     border: 1px solid var(--lp-border);
     box-shadow: var(--lp-highlight), 0 8px 24px -10px rgba(14, 29, 52, 0.1);
     font-size: 0.8rem;
@@ -614,8 +624,8 @@ body {
     padding: 13px 22px;
     border-radius: var(--radius-pill);
     background: var(--lp-glass);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
     border: 1px solid var(--lp-border);
     box-shadow: var(--lp-highlight), 0 6px 18px -8px rgba(14, 29, 52, 0.08);
     color: var(--lp-ink);
@@ -653,8 +663,8 @@ body {
     padding: 24px 26px;
     border-radius: 26px;
     background: var(--lp-glass);
-    backdrop-filter: blur(30px) saturate(190%);
-    -webkit-backdrop-filter: blur(30px) saturate(190%);
+    backdrop-filter: blur(14px) saturate(165%);
+    -webkit-backdrop-filter: blur(14px) saturate(165%);
     border: 1px solid var(--lp-border);
     box-shadow: var(--lp-highlight), var(--lp-shadow), 0 0 0 0.5px var(--lp-border-outer);
     text-decoration: none;
@@ -838,8 +848,8 @@ body {
     margin-top: 40px;
     padding: 26px 24px calc(26px + env(safe-area-inset-bottom, 0px));
     background: var(--lp-glass);
-    backdrop-filter: blur(22px) saturate(180%);
-    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
     border-top: 1px solid var(--lp-border);
     box-shadow: var(--lp-highlight);
     font-size: 0.82rem;
@@ -1165,19 +1175,24 @@ body {
     width: 76px;
     height: 76px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.72);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.2) 100%);
-    backdrop-filter: blur(22px) saturate(195%);
-    -webkit-backdrop-filter: blur(22px) saturate(195%);
-    color: var(--lp-ink);
+    border: 1px solid rgba(255, 255, 255, 0.68);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.14) 100%);
+    backdrop-filter: blur(12px) saturate(165%);
+    -webkit-backdrop-filter: blur(12px) saturate(165%);
+    color: var(--lp-icon-inactive);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 14px 32px -10px rgba(14, 29, 52, 0.24);
-    transition: transform 0.36s var(--elastic), background-color 0.22s ease;
+        inset 0 1px 0 rgba(255, 255, 255, 0.88),
+        0 14px 32px -10px rgba(14, 29, 52, 0.2);
+    transition: transform 0.36s var(--elastic), background-color 0.22s ease, color 0.2s ease;
+}
+
+.corner-nav-fab:hover,
+.corner-nav-wrap.is-open .corner-nav-fab {
+    color: var(--lp-icon-active);
 }
 
 .corner-nav-fab:hover {
@@ -1250,11 +1265,11 @@ body {
     width: 76px;
     height: 76px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.76);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.28) 100%);
-    backdrop-filter: blur(22px) saturate(195%);
-    -webkit-backdrop-filter: blur(22px) saturate(195%);
-    color: var(--lp-ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.14) 100%);
+    backdrop-filter: blur(12px) saturate(165%);
+    -webkit-backdrop-filter: blur(12px) saturate(165%);
+    color: var(--lp-icon-inactive);
     font-size: 1.42rem;
     text-decoration: none;
     display: inline-flex;
@@ -1262,30 +1277,29 @@ body {
     justify-content: center;
     cursor: pointer;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.92),
-        0 14px 30px -10px rgba(14, 29, 52, 0.2);
+        inset 0 1px 0 rgba(255, 255, 255, 0.88),
+        0 14px 30px -10px rgba(14, 29, 52, 0.18);
     transition: transform 0.34s var(--elastic), color 0.2s ease;
     user-select: none;
     -webkit-touch-callout: none;
 }
 
 .corner-orb-btn:hover {
-    color: var(--lp-ink);
+    color: var(--lp-icon-active);
     transform: scale(1.05);
 }
 
 .corner-orb-btn.is-current {
-    background: var(--lp-navy);
-    color: var(--lp-bg-elevated);
-    border-color: transparent;
+    color: var(--lp-icon-active);
 }
 
 .corner-orb-btn:active {
+    color: var(--lp-icon-active);
     transform: scale(0.92);
 }
 
 .corner-home-wrap.is-hold-open .corner-home-orb {
-    color: var(--lp-ink);
+    color: var(--lp-icon-active);
     transform: scale(0.94);
 }
 
@@ -1305,11 +1319,11 @@ body {
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.78);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.38) 100%);
-    backdrop-filter: blur(20px) saturate(195%);
-    -webkit-backdrop-filter: blur(20px) saturate(195%);
-    color: var(--lp-ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.74);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.18) 100%);
+    backdrop-filter: blur(12px) saturate(165%);
+    -webkit-backdrop-filter: blur(12px) saturate(165%);
+    color: var(--lp-icon-inactive);
     font-size: 1.22rem;
     text-decoration: none;
     display: grid;
@@ -1344,7 +1358,7 @@ body {
 
 .corner-bubble-a:hover,
 .corner-bubble-a.is-current {
-    color: var(--lp-ink);
+    color: var(--lp-icon-active);
 }
 
 .corner-dock-pill {
@@ -1356,13 +1370,13 @@ body {
     padding: 5px;
     gap: 2px;
     border-radius: 38px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.3) 100%);
-    backdrop-filter: blur(22px) saturate(195%);
-    -webkit-backdrop-filter: blur(22px) saturate(195%);
-    border: 1px solid rgba(255, 255, 255, 0.78);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.14) 100%);
+    backdrop-filter: blur(12px) saturate(165%);
+    -webkit-backdrop-filter: blur(12px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.72);
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.92),
-        0 16px 34px -12px rgba(14, 29, 52, 0.2);
+        inset 0 1px 0 rgba(255, 255, 255, 0.88),
+        0 16px 34px -12px rgba(14, 29, 52, 0.18);
 }
 
 .corner-dock-pill .mobile-dock-indicator {
@@ -1372,8 +1386,8 @@ body {
     top: 0;
     height: var(--ind-h, 64px);
     border-radius: 33px;
-    background: rgba(255, 255, 255, 0.68);
-    border: 1px solid rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.82);
     transform: translate3d(0, var(--ind-y, 5px), 0);
     transition: transform 0.42s var(--elastic), height 0.32s var(--spring);
     pointer-events: none;
@@ -1386,7 +1400,7 @@ body {
     width: 66px;
     height: 64px;
     border-radius: 33px;
-    color: var(--lp-ink-2);
+    color: var(--lp-icon-inactive);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1397,29 +1411,27 @@ body {
 
 .corner-dock-pill .mobile-dock-tab:hover,
 .corner-dock-pill .mobile-dock-tab.active {
-    color: var(--lp-ink);
+    color: var(--lp-icon-active);
 }
 
 [data-theme="dark"] .corner-nav-fab,
 [data-theme="dark"] .corner-orb-btn,
 [data-theme="dark"] .corner-bubble-a,
 [data-theme="dark"] .corner-dock-pill {
-    background: linear-gradient(180deg, rgba(32, 37, 48, 0.58) 0%, rgba(20, 24, 32, 0.44) 100%);
-    border-color: rgba(255, 255, 255, 0.16);
+    background: linear-gradient(180deg, rgba(24, 29, 40, 0.36) 0%, rgba(16, 20, 28, 0.24) 100%);
+    border-color: rgba(255, 255, 255, 0.15);
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.16),
-        0 16px 34px -10px rgba(0, 0, 0, 0.55);
+        0 16px 34px -10px rgba(0, 0, 0, 0.48);
 }
 
 [data-theme="dark"] .corner-dock-pill .mobile-dock-indicator {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.22);
 }
 
 [data-theme="dark"] .corner-orb-btn.is-current {
-    background: #f2f3f7;
-    color: #111318;
-    border-color: transparent;
+    color: var(--lp-icon-active);
 }
 
 @media (max-width: 720px) {
@@ -1517,5 +1529,29 @@ body {
         padding: 20px 22px;
         gap: 16px;
     }
+}
+
+.state-icon-outline {
+    display: block;
+}
+
+.state-icon-filled {
+    display: none;
+}
+
+.active > .state-icon-outline,
+.is-current > .state-icon-outline,
+[aria-expanded="true"] > .state-icon-outline,
+.corner-orb-btn:active > .state-icon-outline,
+.corner-home-wrap.is-hold-open .corner-home-orb > .state-icon-outline {
+    display: none;
+}
+
+.active > .state-icon-filled,
+.is-current > .state-icon-filled,
+[aria-expanded="true"] > .state-icon-filled,
+.corner-orb-btn:active > .state-icon-filled,
+.corner-home-wrap.is-hold-open .corner-home-orb > .state-icon-filled {
+    display: block;
 }
 
