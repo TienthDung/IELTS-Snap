@@ -494,7 +494,7 @@
                 const duration = opening ? 660 + idx * 65 : 390;
 
                 if (opening) {
-                    el.animate(
+                    const anim = el.animate(
                         [
                             { opacity: 0, transform: `translate3d(0, ${dy}px, 0) scale(0.48, 0.54)` },
                             { opacity: 0.98, transform: `translate3d(0, ${dy * 0.66}px, 0) scale(0.75, 1.2)`, offset: 0.3 },
@@ -508,6 +508,9 @@
                             fill: 'both',
                         }
                     );
+                    anim.onfinish = () => {
+                        try { anim.cancel(); } catch { }
+                    };
                 } else {
                     el.animate(
                         [
