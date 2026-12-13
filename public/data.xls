@@ -117,3 +117,100 @@ id	term	partOfSpeech	meaning	example	synonyms	date
 53	contribute to	verb phrase	góp phần vào, tác động đến	Personal ego and fear of litigation often contribute to disagreements over artwork authentication.	play a part in, influence, lead to	11.12.2026
 54	mixed reactions	noun phrase	những phản ứng trái chiều	The researchers' bold claim met with mixed reactions from the international academic community.	divided opinions, varied responses	11.12.2026
 55	contradict	verb	mâu thuẫn với, trái ngược với	New archival evidence emerged that directly contradicted earlier assumptions about the painting's origin.	refute, oppose, conflict with	11.12.2026
+
+id	term	partOfSpeech	meaning	example	synonyms	date
+1	at the height of	prepositional phrase	vào thời kỳ đỉnh cao của	At the height of its power, the empire controlled trade routes across three continents.	at the peak of, at the zenith of	12.12.2026
+2	not uncommon	adjective phrase	không hiếm, khá phổ biến	It was not uncommon for ancient merchants to travel thousands of kilometres by sea.	fairly common, frequent, widespread	12.12.2026
+3	be classified as	verb phrase	được phân loại là	Major highways were classified as public roads, whereas strategic routes were built for military use.	be categorized as, be designated as	12.12.2026
+4	play a crucial role in	collocation	đóng vai trò then chốt trong	Efficient infrastructure played a crucial role in maintaining political stability across the provinces.	play a vital part in, be instrumental in	12.12.2026
+5	maintenance	noun	sự duy trì, bảo dưỡng	Tax revenues were allocated to the regular maintenance of bridges and city gates.	upkeep, preservation, conservation	12.12.2026
+6	swiftly	adverb	một cách nhanh chóng	Well-paved roads enabled messengers and troops to move swiftly across rugged terrain.	rapidly, promptly, speedily	12.12.2026
+7	toll	noun	phí cầu đường, trạm thu phí	Travellers had to pay a toll at city gates before entering major commercial hubs.	fee, tariff, levy, charge	12.12.2026
+8	elaborate	adjective	công phu, quy mô, có tổ chức chặt chẽ	The Romans engineered an elaborate network of roads connecting distant territories to the capital.	intricate, complex, extensive	12.12.2026
+9	in the event of	prepositional phrase	trong trường hợp xảy ra	In the event of a border emergency, reinforcements could be dispatched within days.	in case of, should there be	12.12.2026
+10	internal revolt	noun phrase	cuộc nổi loạn nội bộ	Rapid military deployment helped authorities suppress any internal revolt before it spread.	domestic uprising, rebellion, insurrection	12.12.2026
+11	external threat	noun phrase	mối đe dọa từ bên ngoài	Strong frontier defences protected the territory against external threats from neighbouring tribes.	foreign danger, outside aggression	12.12.2026
+12	garrison	noun	đơn vị đồn trú, pháo đài quân sự	Maintaining large garrisons in every province was both logistically difficult and expensive.	fortress, military post, troop station	12.12.2026
+13	the equivalent of	noun phrase	thứ tương đương với	In ancient Rome, a four-wheeled horse-drawn carriage served as the equivalent of a modern public bus.	counterpart to, parallel to	12.12.2026
+14	incorporate	verb	tích hợp, kết hợp	Luxury carriages incorporated primitive suspension systems to ensure a smoother journey.	integrate, include, build in	12.12.2026
+15	suspension	noun	hệ thống giảm xóc (của xe)	Without proper suspension, riding in a wooden-wheeled wagon over stone roads was exhausting.	shock absorption, cushioning	12.12.2026
+16	disagreeable	adjective	khó chịu, không thoải mái	Passengers often found long-distance travel dusty, noisy, and thoroughly disagreeable.	unpleasant, uncomfortable, irksome	12.12.2026
+17	heavily trafficked	adjective phrase	có mật độ giao thông đông đúc	Relay stations were positioned along heavily trafficked routes to keep official couriers moving.	congested, busy, high-volume	12.12.2026
+18	state-run	adjective	do nhà nước điều hành, quốc doanh	The state-run postal network was reserved strictly for government officials and military dispatches.	government-operated, public, nationalized	12.12.2026
+19	issue a certificate	collocation	cấp giấy chứng nhận/giấy phép	Only individuals who had been issued a certificate by the emperor could use the official relay service.	grant a permit, authorize documentation	12.12.2026
+20	at regular intervals	prepositional phrase	theo những khoảng cách/thời gian đều đặn	Rest stops and stables were constructed at regular intervals of roughly 25 kilometres along main highways.	periodically, at fixed distances	12.12.2026
+21	relay	noun	sự tiếp sức, chặng đổi ngựa/xe	Using a relay of fresh horses allowed urgent messages to cover over a hundred kilometres a day.	shift, changeover, succession	12.12.2026
+22	at a rate of	prepositional phrase	với tốc độ/mức độ là	Heavy ox-drawn carts moved slowly, travelling at a rate of only 20 kilometres per day.	at a speed of, at a pace of	12.12.2026
+23	forbidden by law	adjective phrase	bị pháp luật nghiêm cấm	Heavy wheeled vehicles were forbidden by law from entering urban centres during daylight hours.	prohibited by legislation, illegal, banned	12.12.2026
+24	vicinity	noun	vùng lân cận, khu vực xung quanh	Noise regulations prevented iron-rimmed carts from operating in the vicinity of residential districts.	surrounding area, proximity, neighbourhood	12.12.2026
+25	break one's journey	verb phrase	dừng chân nghỉ giữa hành trình	Travellers frequently stopped at roadside inns to break their journey and rest overnight.	make a stopover, pause a trip	12.12.2026
+26	patrol	verb	tuần tra, canh gác	Soldiers regularly patrolled major trade routes to deter criminals and protect merchants.	guard, police, monitor	12.12.2026
+27	bandit	noun	kẻ cướp (thường hoạt động theo băng nhóm)	Without military protection, valuable cargo convoys were vulnerable to attacks by bandits.	outlaw, brigand, robber	12.12.2026
+28	well-to-do	adjective	giàu có, khá giả	Well-to-do citizens often embarked on cultural tours to Greece and Egypt during the summer months.	affluent, wealthy, prosperous	12.12.2026
+29	negotiate a price	collocation	thương lượng giá cả	Since there were no fixed passenger fares, travellers had to negotiate a price directly with the ship's captain.	bargain over cost, settle on a fare	12.12.2026
+30	merchant ship	noun phrase	tàu buôn, tàu chở hàng	Tourists commonly booked passage aboard merchant ships carrying grain and olive oil across the sea.	cargo vessel, trading ship, freighter	12.12.2026
+31	established route	noun phrase	tuyến đường cố định/đã được thiết lập sẵn	Commercial vessels sailed back and forth along established routes linking major Mediterranean ports.	regular course, standard itinerary	12.12.2026
+32	open deck	noun phrase	boong tàu lộ thiên	Most ordinary passengers endured the voyage crowded together on the open deck without shelter.	exposed upper platform, main deck	12.12.2026
+33	at the rear	prepositional phrase	ở phía sau, đuôi (tàu/xe)	Wealthier travellers could afford private cabins located at the rear of the vessel.	at the back, in the stern	12.12.2026
+34	accommodate	verb	cung cấp chỗ ở, chứa được	Larger trading vessels were able to accommodate hundreds of passengers alongside their commercial cargo.	house, lodge, hold	12.12.2026
+35	commercial navigation	noun phrase	hoạt động hàng hải thương mại	Severe winter storms forced authorities to halt commercial navigation until sea conditions improved.	maritime trade, merchant shipping	12.12.2026
+36	suspend	verb	đình chỉ, tạm ngưng	Sailing schedules were routinely suspended whenever violent gales made the Mediterranean unsafe.	halt, postpone, pause, put on hold	12.12.2026
+
+id	term	partOfSpeech	meaning	example	synonyms	date
+1	underestimate	verb	đánh giá thấp, ước tính thấp hơn thực tế	Conservationists warn that official statistics significantly underestimate the true scale of species loss.	undervalue, misjudge, downplay	13.12.2026
+2	crisis	noun	cuộc khủng hoảng	Habitat destruction and climate change have triggered a global biodiversity crisis.	emergency, catastrophe, predicament	13.12.2026
+3	susceptible	adjective	dễ bị tổn thương, dễ chịu ảnh hưởng	Amphibians are highly susceptible to subtle changes in water quality and temperature.	vulnerable, sensitive, prone	13.12.2026
+4	pollinator	noun	sinh vật thụ phấn (ong, bướm, chim...)	Declining insect populations pose a severe threat to wild plants that depend on natural pollinators.	fertilizing agent, pollen carrier	13.12.2026
+5	wasp	noun	ong bắp cày	Each species of fig tree in the tropical rainforest relies on a specific type of wasp for reproduction.	stinging insect, hornet	13.12.2026
+6	pollinate	verb	thụ phấn	Many flowering crops require bees and other insects to pollinate them in order to bear fruit.	fertilize, cross-pollinate	13.12.2026
+7	catastrophe	noun	thảm họa, tai ương lớn	The sudden extinction of a keystone species can trigger an ecological catastrophe across the region.	disaster, calamity, devastation	13.12.2026
+8	invertebrate	noun	động vật không xương sống	Kelp forests provide essential shelter for a vast array of fish and marine invertebrates.	spineless creature, mollusc, arthropod	13.12.2026
+9	buzzword	noun	từ thời thượng, thuật ngữ thông dụng	Sustainability has become a popular buzzword among policymakers and corporate leaders alike.	catchphrase, trendy term, slogan	13.12.2026
+10	comprise	verb	bao gồm, cấu thành từ	A healthy forest ecosystem comprises countless interdependent microorganisms, plants, and animals.	consist of, encompass, contain	13.12.2026
+11	face extinction	collocation	đối mặt với nguy cơ tuyệt chủng	Thousands of poorly studied plant and animal species are currently facing extinction.	be threatened with annihilation, be endangered	13.12.2026
+12	a fraction of	noun phrase	một phần rất nhỏ của	Scientists have managed to evaluate the conservation status of only a fraction of known species.	a tiny portion of, a small percentage of	13.12.2026
+13	get a snapshot of	verb phrase	có được cái nhìn tổng quan/nhanh về	Monitoring sensitive species allows ecologists to get a snapshot of overall environmental health.	gain a brief overview of, capture a glimpse of	13.12.2026
+14	keystone species	noun phrase	loài chủ chốt (giữ vai trò quyết định trong hệ sinh thái)	Sea otters act as a keystone species by keeping sea urchin populations under control.	foundational organism, ecological anchor	13.12.2026
+15	staple food	noun phrase	nguồn thức ăn chủ yếu, lương thực chính	In many tropical forests, wild figs serve as a staple food for birds, bats, and primates.	primary diet, main sustenance, basic food	13.12.2026
+16	detach	verb	tách ra, gỡ ra	Sea otters dive to the seabed to detach shellfish and urchins from the rocks.	separate, unfasten, pull off	13.12.2026
+17	crevice	noun	khe nứt, kẽ đá	Small marine creatures often hide inside narrow rock crevices to escape larger predators.	crack, fissure, cleft	13.12.2026
+18	thrive	verb	phát triển mạnh, sinh sôi nảy nở	Native wildlife can thrive when invasive predators are removed from the habitat.	flourish, prosper, boom	13.12.2026
+19	wipe out	phrasal verb	xóa sổ, tiêu diệt hoàn toàn	Overhunting and infectious diseases nearly wiped out sea otter populations along the Pacific coast.	eradicate, exterminate, annihilate	13.12.2026
+20	grow unchecked	verb phrase	phát triển không kiểm soát	Without natural predators, herbivore populations can grow unchecked and strip vegetation bare.	proliferate uncontrollably, expand rapidly	13.12.2026
+21	wreak havoc	collocation	gây ra sự tàn phá nặng nề, tàn phá	Introducing non-native species into fragile environments can wreak havoc on local ecosystems.	cause widespread damage, devastate, ruin	13.12.2026
+22	voracious	adjective	phàm ăn, ngấu nghiến	The caterpillar is a voracious eater capable of stripping an entire cactus plant within days.	insatiable, ravenous, gluttonous	13.12.2026
+23	rampant	adjective	lan tràn, hoành hành không kiểm soát	Authorities introduced biological controls to curb the spread of rampant invasive weeds.	uncontrolled, unrestrained, widespread	13.12.2026
+24	menace	noun	mối đe dọa, hiểm họa	Illegal wildlife trafficking remains a serious menace to endangered mammals worldwide.	threat, hazard, peril	13.12.2026
+25	devastate	verb	tàn phá, hủy hoại nghiêm trọng	Accidental insect introductions have devastated native flora across several coastal regions.	destroy, ravage, decimate	13.12.2026
+26	prove of limited value	verb phrase	tỏ ra ít có giá trị/hiệu quả	International environmental treaties will prove of limited value unless nations enforce them strictly.	be largely ineffective, have minimal impact	13.12.2026
+27	implement	verb	thi hành, thực hiện	Governments must allocate sufficient funding to implement sustainable forestry regulations.	execute, enforce, carry out	13.12.2026
+28	cause for optimism	noun phrase	lý do để lạc quan	Growing public support for conservation projects provides genuine cause for optimism.	reason for hope, encouraging sign	13.12.2026
+29	illegal logging	noun phrase	nạn khai thác gỗ trái phép	Strict international trade controls are essential to combat illegal logging in tropical rainforests.	unlawful deforestation, illicit timber harvesting	13.12.2026
+30	rigorous	adjective	nghiêm ngặt, khắt khe	Sustainable timber certification requires rigorous replanting programs after trees are harvested.	strict, stringent, thorough	13.12.2026
+31	monoculture	noun	độc canh (chỉ trồng một loại cây duy nhất)	Modern agricultural practices often avoid monoculture to preserve soil nutrients and insect diversity.	single-crop farming, uniform cultivation	13.12.2026
+32	emit	verb	thải ra, phát ra	Landfill sites and waste incinerators emit substantial amounts of greenhouse gases.	release, discharge, give off	13.12.2026
+33	intact	adjective	nguyên vẹn, không bị tổn hại	Preserving primary forests intact is far more effective than attempting to restore degraded land.	undamaged, unspoiled, whole	13.12.2026
+34	more often than not	idiom	thường xuyên, hầu như là	Media coverage more often than not highlights charismatic mammals while ignoring vital insects.	usually, typically, predominantly	13.12.2026
+
+id	term	partOfSpeech	meaning	example	synonyms	date
+35	general perception	collocation	nhận thức chung, quan niệm phổ biến	The general perception of desert plants is that they grow slowly, yet some species thrive rapidly after rain.	common belief, prevailing view, public opinion	13.12.2026
+36	defenceless	adjective	không có khả năng tự vệ, yếu ớt	Contrary to popular belief, stationary plants are far from defenceless against herbivorous insects.	vulnerable, helpless, unprotected	13.12.2026
+37	physical attribute	noun phrase	đặc điểm vật lý/hình thể	Thick waxy leaves and sharp thorns are physical attributes that help desert flora survive harsh conditions.	physical trait, bodily characteristic, feature	13.12.2026
+38	native to	adjective phrase	có nguồn gốc bản địa từ	Spinifex grass is native to the arid inland regions of Australia and thrives in sandy soils.	indigenous to, endemic to, originating in	13.12.2026
+39	drought stress	noun phrase	tình trạng căng thẳng/suy kiệt do hạn hán	Tightly rolled leaves enable desert grasses to minimize evaporation and endure prolonged drought stress.	water scarcity strain, dehydration pressure	13.12.2026
+40	rough to the touch	adjective phrase	thô ráp khi chạm vào	Many wild herbs possess tiny surface hairs that make their foliage feel rough to the touch.	coarse, abrasive, uneven	13.12.2026
+41	grazing animal	noun phrase	động vật ăn cỏ	Unpleasant leaf textures discourage grazing animals from consuming young shoots before they mature.	herbivore, browser, pasture livestock	13.12.2026
+42	palatable	adjective	ngon miệng, dễ ăn	Livestock naturally abandon bitter weeds in search of more palatable grasses in the meadow.	edible, appetizing, agreeable	13.12.2026
+43	rupture	verb	làm vỡ, làm rách (màng/túi)	When an insect lands on the leaf and ruptures the microscopic sac, toxic compounds are immediately released.	burst, puncture, break open	13.12.2026
+44	deter someone/something from	verb phrase	ngăn cản, làm nản lòng ai/cái gì khỏi việc gì	Bitter chemical secretions effectively deter pests from feeding on vulnerable agricultural crops.	discourage from, dissuade from, prevent from	13.12.2026
+45	adhesive	noun	chất kết dính, chất keo	Certain carnivorous and defensive plants secrete a natural adhesive to trap invading insects on their leaves.	glue, sealant, sticky substance	13.12.2026
+46	unsuspecting	adjective	không hề hay biết, không nghi ngờ	The sticky resin immobilized the unsuspecting beetle the moment it touched the stem.	unaware, unwary, oblivious	13.12.2026
+47	irritant	noun	chất gây kích ứng	Nettle leaves store a potent chemical irritant that causes an immediate stinging sensation upon contact.	inflammatory agent, allergen, toxin	13.12.2026
+48	discharge	verb	tiết ra, phóng ra, xả ra	Brushing against the plant triggers hollow needles to discharge a defensive fluid into the skin.	release, eject, emit, expel	13.12.2026
+49	deterrent	noun	yếu tố ngăn chặn, rào cản răn đe	Painful skin irritation serves as a powerful deterrent against repeated attacks by mammals.	disincentive, obstacle, curb, hindrance	13.12.2026
+50	suppression	noun	sự kìm hãm, ngăn chặn phát triển	The suppression of undergrowth beneath eucalyptus trees is largely driven by chemical compounds in fallen leaves.	inhibition, restraint, curbing	13.12.2026
+51	to the disadvantage of	prepositional phrase	gây bất lợi cho	Invasive weeds rapidly absorb soil nutrients and sunlight to the disadvantage of surrounding crops.	to the detriment of, harming, against the interest of	13.12.2026
+52	germinate	verb	nảy mầm	Some seeds must release inhibitory toxins into the surrounding soil before they can safely germinate.	sprout, bud, take root	13.12.2026
+53	inhibit	verb	ức chế, kìm hãm	Natural compounds released by seedlings can inhibit the growth of competing flora nearby.	impede, hinder, suppress, restrict	13.12.2026
+54	subtle	adjective	tinh vi, tế nhị, khó nhận thấy	Allelopathic interactions often operate in subtle ways that are difficult to detect without laboratory testing.	delicate, understated, nuanced, indirect	13.12.2026
+55	disrupt	verb	l

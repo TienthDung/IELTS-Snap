@@ -5680,3 +5680,40 @@ body {
 .home-orb-wrap.is-open #mobile-dock-home>.state-icon-filled {
     display: block;
 }
+
+
+/* ==========================================================================
+   LIQUID-GLASS-REACT SAFE HOST OVERRIDES (NO TAILWIND DEPENDENCY)
+   ========================================================================== */
+.lg-optical-host .pointer-events-none {
+    pointer-events: none;
+}
+
+.lg-optical-host .opacity-0 {
+    opacity: 0;
+}
+
+.lg-optical-host .opacity-20 {
+    opacity: 0.14;
+}
+
+.lg-optical-host .opacity-100 {
+    opacity: 0.18;
+}
+
+.lg-optical-host .relative {
+    position: relative;
+}
+
+.lg-optical-host .cursor-pointer {
+    cursor: pointer;
+}
+
+.lg-optical-host .lg-optical-content {
+    color: var(--text-primary);
+    font: inherit;
+    text-shadow: none;
+    display: inline-flex;
+    align-items: center;
+    gap: inherit;
+}
