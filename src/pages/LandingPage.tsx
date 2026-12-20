@@ -1,6 +1,27 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTheme } from '../contexts/ThemeContext';
+import type { BandLevel } from '../types';
+
+const BAND_OPTIONS: {
+  value: BandLevel;
+  label: string;
+  title: string;
+  desc: string;
+}[] = [
+  {
+    value: '7.0-7.5',
+    label: 'Target Band: 7.0 – 7.5',
+    title: 'Band 7.0 – 7.5',
+    desc: 'Standard academic & fluency set',
+  },
+  {
+    value: '5.5-6.0',
+    label: 'Target Band: 5.5 – 6.0',
+    title: 'Band 5.5 – 6.0',
+    desc: 'Core Speaking expressions (6.0)',
+  },
+];
 
 const TWINKLES = [
   { x: '8%', y: '12%', d: '0s' },
@@ -174,16 +195,52 @@ const ModulePanel: React.FC<{ item: ModuleCardConfig }> = ({ item }) => {
 };
 
 export const LandingPage: React.FC = () => {
-  const { isDark, toggleTheme } = useTheme();
+  const { isDark, toggleTheme, bandLevel, setBandLevel } = useTheme();
   const [curQuote, setCurQuote] = useState(0);
   const [prevQuote, setPrevQuote] = useState(-1);
   const [isDrawn, setIsDrawn] = useState(false);
   const [underlineWidth, setUnderlineWidth] = useState(210);
   const secondLineRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
+  // Band selector dropdown state
+  const bandWrapRef = useRef<HTMLDivElement | null>(null);
+  const bandOptRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const bandOpenTimerRef = useRef<number>(0);
+  const bandCloseTimerRef = useRef<number>(0);
+  const bandHoverAtRef = useRef<number>(0);
+  const [bandOpen, setBandOpen] = useState(false);
+  const [bandHoverIdx, setBandHoverIdx] = useState(-1);
+  const [bandHlY, setBandHlY] = useState(6);
+
   useEffect(() => {
     document.title = 'IELTS Snap — Reading, Speaking & Writing';
+    return () => {
+      window.clearTimeout(bandOpenTimerRef.current);
+      window.clearTimeout(bandCloseTimerRef.current);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!bandOpen) return;
+    const onDown = (e: PointerEvent) => {
+      if (bandWrapRef.current && !bandWrapRef.current.contains(e.target as Node)) {
+        setBandOpen(false);
+        setBandHoverIdx(-1);
+      }
+    };
+    document.addEventListener('pointerdown', onDown);
+    return () => document.removeEventListener('pointerdown', onDown);
+  }, [bandOpen]);
+
+  const markBandIdx = (idx: number, focus = false) => {
+    setBandHoverIdx(idx);
+    if (idx >= 0 && bandOptRefs.current[idx]) {
+      setBandHlY((bandOptRefs.current[idx]?.offsetTop || 0) + 6);
+      if (focus) bandOptRefs.current[idx]?.focus({ preventScroll: true });
+    }
+  };
+
+  const currentBandMeta = BAND_OPTIONS.find((o) => o.value === bandLevel) || BAND_OPTIONS[0];
 
   // Measure underline width & draw delay (Lucian UX/UI #237)
   useEffect(() => {
@@ -334,6 +391,135 @@ export const LandingPage: React.FC = () => {
               the precision needed to boost your band score.
             </p>
           </section>
+
+          {/* Band Level Selector Dropdown (7.0-7.5 / 5.5-6.0) */}
+          <div className="lp-band-bar stagger" style={{ '--s': 3 } as React.CSSProperties}>
+            <div
+              ref={bandWrapRef}
+              className={`lp-band-dropdown${bandOpen ? ' is-open' : ''}`}
+              id="lp-band-dropdown"
+              onPointerEnter={(e) => {
+                if (e.pointerType !== 'mouse') return;
+                window.clearTimeout(bandCloseTimerRef.current);
+                if (!bandOpen) {
+                  window.clearTimeout(bandOpenTimerRef.current);
+                  bandOpenTimerRef.current = window.setTimeout(() => {
+                    bandHoverAtRef.current = Date.now();
+                    setBandOpen(true);
+                  }, 110);
+                }
+              }}
+              onPointerLeave={(e) => {
+                if (e.pointerType !== 'mouse') return;
+                window.clearTimeout(bandOpenTimerRef.current);
+                setBandHoverIdx(-1);
+                if (bandOpen) {
+                  window.clearTimeout(bandCloseTimerRef.current);
+                  bandCloseTimerRef.current = window.setTimeout(() => setBandOpen(false), 220);
+                }
+              }}
+            >
+              <button
+                type="button"
+                className="lp-band-trigger"
+                id="lp-band-trigger"
+                aria-haspopup="listbox"
+                aria-expanded={bandOpen}
+                aria-controls="lp-band-menu"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (bandOpen && Date.now() - bandHoverAtRef.current < 450) return;
+                  setBandOpen((prev) => !prev);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    setBandOpen(true);
+                    markBandIdx(e.key === 'ArrowDown' ? 0 : BAND_OPTIONS.length - 1, true);
+                  } else if (e.key === 'Escape' && bandOpen) {
+                    e.preventDefault();
+                    setBandOpen(false);
+                  }
+                }}
+              >
+                <span className="lp-band-dot" aria-hidden="true" />
+                <span id="lp-band-label">{currentBandMeta.label}</span>
+                <svg className="lp-band-chevron" viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M3 4.8 6 7.8l3-3" />
+                </svg>
+              </button>
+
+              <div
+                className={`lp-band-menu${bandHoverIdx >= 0 ? ' is-hl' : ''}`}
+                id="lp-band-menu"
+                role="listbox"
+                aria-label="Select IELTS target band"
+                onPointerLeave={() => setBandHoverIdx(-1)}
+                onKeyDown={(e) => {
+                  const n = BAND_OPTIONS.length;
+                  if (e.key === 'Escape') {
+                    e.preventDefault();
+                    setBandOpen(false);
+                    return;
+                  }
+                  const base = bandHoverIdx < 0 ? 0 : bandHoverIdx;
+                  const to =
+                    e.key === 'ArrowDown'
+                      ? base + 1
+                      : e.key === 'ArrowUp'
+                      ? base - 1
+                      : e.key === 'Home'
+                      ? 0
+                      : e.key === 'End'
+                      ? n - 1
+                      : null;
+                  if (to === null) return;
+                  e.preventDefault();
+                  markBandIdx((to + n) % n, true);
+                }}
+              >
+                <span
+                  className="lp-band-hl"
+                  aria-hidden="true"
+                  style={{ '--hy': `${bandHlY}px` } as React.CSSProperties}
+                />
+                <div className="lp-band-list">
+                  {BAND_OPTIONS.map((opt, idx) => {
+                    const isActive = opt.value === bandLevel;
+                    return (
+                      <button
+                        key={opt.value}
+                        ref={(el) => {
+                          bandOptRefs.current[idx] = el;
+                        }}
+                        type="button"
+                        role="option"
+                        aria-selected={isActive}
+                        className={`lp-band-option${isActive ? ' active' : ''}${
+                          bandHoverIdx === idx ? ' is-on' : ''
+                        }`}
+                        style={{ '--i': idx } as React.CSSProperties}
+                        onPointerEnter={() => markBandIdx(idx)}
+                        onClick={() => {
+                          setBandLevel(opt.value);
+                          setBandOpen(false);
+                          setBandHoverIdx(-1);
+                        }}
+                      >
+                        <span className="lp-band-copy">
+                          <b>{opt.title}</b>
+                          <small>{opt.desc}</small>
+                        </span>
+                        <svg className="lp-band-check" viewBox="0 0 16 16" aria-hidden="true">
+                          <path d="M3.5 8.5 6.6 11.5 12.5 4.8" />
+                        </svg>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
 
           {/* 3 Box Panels tinh gọn: Reading · Speaking · Writing */}
           <section className="lp-modules" id="modules" aria-label="IELTS Study Modules">

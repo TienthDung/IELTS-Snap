@@ -359,11 +359,11 @@ export function parseSpeakingBuffer(arrayBuffer: ArrayBuffer): {
   return { items, boxes: Array.from(map.values()) };
 }
 
-export async function fetchSpeakingDataset(): Promise<{
+export async function fetchSpeakingDataset(url = '/speaking.xls'): Promise<{
   items: SpeakingItem[];
   boxes: SpeakingBox[];
 }> {
-  const res = await fetch('/speaking.xls', { cache: 'no-store' });
+  const res = await fetch(url, { cache: 'no-store' });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const buffer = await res.arrayBuffer();
   return parseSpeakingBuffer(buffer);

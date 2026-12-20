@@ -1,4 +1,4 @@
-import type { NavSide, ProgressMap, ThemeMode, WritingDraftsMap } from '../types';
+import type { BandLevel, NavSide, ProgressMap, ThemeMode, WritingDraftsMap } from '../types';
 
 export const STORAGE_KEYS = {
   THEME: 'lexicon_ielts_theme_v1',
@@ -6,6 +6,7 @@ export const STORAGE_KEYS = {
   SPEAKING_PROGRESS: 'lexicon_ielts_speaking_progress_v1',
   WRITING_DRAFTS: 'lexicon_ielts_writing_drafts_v1',
   NAV_SIDE: 'lexicon_ielts_nav_side_v1',
+  BAND_LEVEL: 'ielts_snap_band_level_v1',
   VOICE_URI: 'ielts_snap_voice_uri_v1',
   VOICE_RATE: 'ielts_snap_voice_rate_v1',
 } as const;
@@ -48,6 +49,14 @@ export function loadNavSide(): NavSide {
 
 export function saveNavSide(side: NavSide): void {
   safeSetStorage(STORAGE_KEYS.NAV_SIDE, side);
+}
+
+export function loadBandLevel(): BandLevel {
+  return safeGetStorage(STORAGE_KEYS.BAND_LEVEL) === '5.5-6.0' ? '5.5-6.0' : '7.0-7.5';
+}
+
+export function saveBandLevel(band: BandLevel): void {
+  safeSetStorage(STORAGE_KEYS.BAND_LEVEL, band);
 }
 
 export function loadReadingProgress(): ProgressMap {

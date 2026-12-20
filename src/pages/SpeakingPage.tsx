@@ -8,6 +8,7 @@ import { Pagination } from '../components/common/Pagination';
 import { ReadAloudPlayer } from '../components/common/ReadAloudPlayer';
 import { SettingsView } from '../components/common/SettingsView';
 import { SpeakerIcon } from '../components/icons/NavIcons';
+import { useTheme } from '../contexts/ThemeContext';
 import { useToast } from '../contexts/ToastContext';
 import { voiceEngine } from '../services/voiceEngine';
 import {
@@ -92,6 +93,7 @@ function renderSpeakingQuizSentence(
 }
 
 export const SpeakingPage: React.FC = () => {
+  const { bandLevel } = useTheme();
   const { showToast } = useToast();
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
@@ -140,8 +142,14 @@ export const SpeakingPage: React.FC = () => {
   useEffect(() => {
     document.title = 'Speaking — IELTS Snap';
     let cancelled = false;
+    const datasetUrl = bandLevel === '5.5-6.0' ? '/speaking6.xls' : '/speaking.xls';
+    const fileLabel = bandLevel === '5.5-6.0' ? 'speaking6.xls' : 'speaking.xls';
 
-    fetchSpeakingDataset()
+    setLoading(true);
+    setActiveBoxKey(null);
+    setBoxesPage(1);
+
+    fetchSpeakingDataset(datasetUrl)
       .then(({ items: loadedItems, boxes: loadedBoxes }) => {
         if (cancelled) return;
         setItems(loadedItems);
@@ -150,11 +158,11 @@ export const SpeakingPage: React.FC = () => {
         setLoading(false);
       })
       .catch((err) => {
-        console.error('Failed to load speaking.xls:', err);
+        console.error(`Failed to load ${fileLabel}:`, err);
         if (cancelled) return;
         setItems([]);
         setBoxes([]);
-        setLoadError('Unable to load data from speaking.xls. Please ensure speaking.xls is available in public/.');
+        setLoadError(`Unable to load data from ${fileLabel}. Please ensure ${fileLabel} is available in public/.`);
         setLoading(false);
       });
 
@@ -168,7 +176,7 @@ export const SpeakingPage: React.FC = () => {
       window.removeEventListener('resize', onResize);
       voiceEngine.stop();
     };
-  }, []);
+  }, [bandLevel]);
 
   // FLIP animation after boxesLayout changes
   useLayoutEffect(() => {

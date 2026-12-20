@@ -1,5 +1,6 @@
 export type ThemeMode = 'light' | 'dark';
 export type NavSide = 'left' | 'right';
+export type BandLevel = '7.0-7.5' | '5.5-6.0';
 export type StudyMode = 'flashcard' | 'list' | 'context';
 export type WorkspacePageId = 'reading' | 'speaking' | 'writing';
 export type PageId = 'index' | WorkspacePageId;
