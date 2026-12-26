@@ -102,6 +102,15 @@ const MODULES: ModuleCardConfig[] = [
     description: 'Structured Task 1 & Task 2 academic frameworks for lexical resource and cohesion.',
     cta: 'Start Writing',
   },
+  {
+    to: '/collocation',
+    stagger: 7,
+    image: '/assets/images/collocation.jpg',
+    imageAlt: 'IELTS Collocation illustration',
+    title: 'Collocation',
+    description: 'Topic-based collocations with gerund forms, flashcards, audio examples, and drills.',
+    cta: 'Start Collocation',
+  },
 ];
 
 const ModulePanel: React.FC<{ item: ModuleCardConfig }> = ({ item }) => {

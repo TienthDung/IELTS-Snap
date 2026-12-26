@@ -1,5 +1,7 @@
 import * as XLSX from 'xlsx';
 import type {
+  CollocationBox,
+  CollocationItem,
   PhraseMeaningPair,
   ReadingBox,
   ReadingItem,
@@ -367,4 +369,104 @@ export async function fetchSpeakingDataset(url = '/speaking.xls'): Promise<{
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const buffer = await res.arrayBuffer();
   return parseSpeakingBuffer(buffer);
+}
+
+/* ---------- COLLOCATION PARSER ---------- */
+
+export const COLLOCATION_TOPIC_IMAGE_MAP: Record<string, string> = {
+  'Work & Study': '/assets/images/topic-work-studies.jpg',
+  'Hometown & Accommodation': '/assets/images/topic-hometown.jpg',
+  'Family & Friends': '/assets/images/topic-family-friends.jpg',
+  'Daily Routine & Time Management': '/assets/images/topic-daily-routine.jpg',
+};
+
+export function getCollocationItemKey(
+  item: Pick<CollocationItem, 'topic' | 'collocation' | 'id'>
+): string {
+  return `${item.topic}__${item.collocation.toLowerCase().trim()}__${item.id}`;
+}
+
+export function parseCollocationBuffer(arrayBuffer: ArrayBuffer): {
+  items: CollocationItem[];
+  boxes: CollocationBox[];
+} {
+  const rows = extractRowsFromBuffer(arrayBuffer);
+  const items: CollocationItem[] = [];
+  const seenKeys = new Set<string>();
+
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i].map(cleanCell);
+    if (row.every((cell) => cell === '')) continue;
+
+    const firstCol = row[0].toLowerCase();
+    const secondCol = (row[1] || '').toLowerCase();
+    if (
+      (firstCol === 'id' && secondCol === 'topic') ||
+      (firstCol === 'stt' && secondCol === 'topic')
+    ) {
+      continue;
+    }
+
+    const id = row[0] || String(items.length + 1);
+    const topic = row[1] || 'General';
+    const collocation = row[2] || '';
+    const gerund = row[3] || '';
+    const vietnamese = row[4] || '';
+    const example = row[5] || '';
+    const exampleTranslation = row[6] || '';
+
+    if (!collocation) continue;
+
+    const item: CollocationItem = {
+      id,
+      topic,
+      collocation,
+      gerund,
+      vietnamese,
+      example,
+      exampleTranslation,
+      shortLabel: topic,
+      fullLabel: topic,
+      searchText: [topic, collocation, gerund, vietnamese, example, exampleTranslation]
+        .join(' ')
+        .toLowerCase(),
+    };
+
+    const uniqueKey = getCollocationItemKey(item);
+    if (seenKeys.has(uniqueKey)) continue;
+    seenKeys.add(uniqueKey);
+
+    items.push(item);
+  }
+
+  const map = new Map<string, CollocationBox>();
+  let order = 0;
+  for (const item of items) {
+    let box = map.get(item.topic);
+    if (!box) {
+      box = {
+        dateKey: item.topic,
+        shortLabel: item.topic,
+        fullLabel: item.topic,
+        order: order++,
+        items: [],
+      };
+      map.set(item.topic, box);
+    }
+    box.items.push(item);
+  }
+
+  return { items, boxes: Array.from(map.values()) };
+}
+
+export async function fetchCollocationDataset(
+  url = '/collocation_upgrading.xls'
+): Promise<{
+  items: CollocationItem[];
+  boxes: CollocationBox[];
+}> {
+  const res = await fetch(url, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const buffer = await res.arrayBuffer();
+  return parseCollocationBuffer(buffer);
 }

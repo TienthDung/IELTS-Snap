@@ -4,6 +4,7 @@ export const STORAGE_KEYS = {
   THEME: 'lexicon_ielts_theme_v1',
   READING_PROGRESS: 'lexicon_ielts_progress_v1',
   SPEAKING_PROGRESS: 'lexicon_ielts_speaking_progress_v1',
+  COLLOCATION_PROGRESS: 'lexicon_ielts_collocation_progress_v1',
   WRITING_DRAFTS: 'lexicon_ielts_writing_drafts_v1',
   NAV_SIDE: 'lexicon_ielts_nav_side_v1',
   BAND_LEVEL: 'ielts_snap_band_level_v1',
@@ -72,6 +73,19 @@ export function loadReadingProgress(): ProgressMap {
 
 export function saveReadingProgress(progress: ProgressMap): void {
   safeSetStorage(STORAGE_KEYS.READING_PROGRESS, JSON.stringify(progress));
+}
+
+export function loadCollocationProgress(): ProgressMap {
+  try {
+    const raw = safeGetStorage(STORAGE_KEYS.COLLOCATION_PROGRESS);
+    return raw ? (JSON.parse(raw) as ProgressMap) : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveCollocationProgress(progress: ProgressMap): void {
+  safeSetStorage(STORAGE_KEYS.COLLOCATION_PROGRESS, JSON.stringify(progress));
 }
 
 export function loadWritingDrafts(): WritingDraftsMap {

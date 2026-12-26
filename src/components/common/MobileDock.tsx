@@ -4,6 +4,7 @@ import type { StudyMode, WorkspacePageId } from '../../types';
 import {
   BackIcon,
   BookDualIcon,
+  CollocationDualIcon,
   HomeDualIcon,
   LibraryDualIcon,
   ListDualIcon,
@@ -30,13 +31,14 @@ interface MobileDockProps {
 
 const STUDY_MODES: StudyMode[] = ['flashcard', 'list', 'context'];
 
-const HOME_ANGLES = [-94, -63, -32] as const;
-const HOME_RADIUS = 92;
+const HOME_ANGLES = [-108, -78, -48, -18] as const;
+const HOME_RADIUS = 96;
 
 const MODULE_BUBBLES: { page: WorkspacePageId; to: string; label: string }[] = [
   { page: 'reading', to: '/reading', label: 'Reading' },
   { page: 'speaking', to: '/speaking', label: 'Speaking' },
   { page: 'writing', to: '/writing', label: 'Writing' },
+  { page: 'collocation', to: '/collocation', label: 'Collocation' },
 ];
 
 function useHorizontalLiquidScrub(
@@ -436,6 +438,8 @@ export const MobileDock: React.FC<MobileDockProps> = ({
       <MicDualIcon size={22} />
     ) : currentPage === 'writing' ? (
       <PenNibDualIcon size={22} />
+    ) : currentPage === 'collocation' ? (
+      <CollocationDualIcon size={22} />
     ) : (
       <BookDualIcon size={22} />
     );
@@ -537,6 +541,8 @@ export const MobileDock: React.FC<MobileDockProps> = ({
                   <BookDualIcon size={18} />
                 ) : item.page === 'speaking' ? (
                   <MicDualIcon size={18} />
+                ) : item.page === 'collocation' ? (
+                  <CollocationDualIcon size={18} />
                 ) : (
                   <PenNibDualIcon size={18} />
                 )}

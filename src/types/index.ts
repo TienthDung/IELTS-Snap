@@ -2,7 +2,7 @@ export type ThemeMode = 'light' | 'dark';
 export type NavSide = 'left' | 'right';
 export type BandLevel = '7.0-7.5' | '5.5-6.0';
 export type StudyMode = 'flashcard' | 'list' | 'context';
-export type WorkspacePageId = 'reading' | 'speaking' | 'writing';
+export type WorkspacePageId = 'reading' | 'speaking' | 'writing' | 'collocation';
 export type PageId = 'index' | WorkspacePageId;
 export type CardProgressStatus = 'mastered' | 'review';
 export type ProgressMap = Record<string, CardProgressStatus>;
@@ -108,6 +108,34 @@ export interface WritingPrompt {
 }
 
 export type WritingDraftsMap = Record<string, string>;
+
+/* ---------- COLLOCATION ---------- */
+export interface CollocationItem {
+  id: string;
+  topic: string;
+  collocation: string;
+  gerund: string;
+  vietnamese: string;
+  example: string;
+  exampleTranslation: string;
+  shortLabel: string;
+  fullLabel: string;
+  searchText: string;
+}
+
+export interface CollocationBox {
+  dateKey: string;
+  shortLabel: string;
+  fullLabel: string;
+  order: number;
+  items: CollocationItem[];
+}
+
+export interface CollocationQuizQuestion {
+  item: CollocationItem;
+  matchedForm: string;
+  choices: string[];
+}
 
 /* ---------- VOICE ENGINE ---------- */
 export type AllowedVoiceRate = 0.8 | 0.95 | 1.1;

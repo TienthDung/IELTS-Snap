@@ -15,6 +15,9 @@ const SpeakingPage = lazy(() =>
 const WritingPage = lazy(() =>
   import('./pages/WritingPage').then((m) => ({ default: m.WritingPage }))
 );
+const CollocationPage = lazy(() =>
+  import('./pages/CollocationPage').then((m) => ({ default: m.CollocationPage }))
+);
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -113,6 +116,9 @@ export const App: React.FC = () => {
 
                   <Route path="/writing" element={<WritingPage />} />
                   <Route path="/writing.html" element={<Navigate to="/writing" replace />} />
+
+                  <Route path="/collocation" element={<CollocationPage />} />
+                  <Route path="/collocation.html" element={<Navigate to="/collocation" replace />} />
 
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>

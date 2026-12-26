@@ -5,6 +5,7 @@ import type { StudyMode, WorkspacePageId } from '../../types';
 import {
   BackIcon,
   BookDualIcon,
+  CollocationDualIcon,
   HomeDualIcon,
   LibraryDualIcon,
   ListDualIcon,
@@ -36,6 +37,7 @@ const MODULE_BUBBLES: { page: WorkspacePageId; to: string; label: string }[] = [
   { page: 'reading', to: '/reading', label: 'Reading' },
   { page: 'speaking', to: '/speaking', label: 'Speaking' },
   { page: 'writing', to: '/writing', label: 'Writing' },
+  { page: 'collocation', to: '/collocation', label: 'Collocation' },
 ];
 
 function isIpadViewport(): boolean {
@@ -83,7 +85,7 @@ export const CornerNav: React.FC<CornerNavProps> = ({
 
   const useLeft = navSide === 'left' && isIpad;
 
-  const bubbleCoords = (useLeft ? [-42, 0, 42] : [-142, 180, 142]).map((deg) => {
+  const bubbleCoords = (useLeft ? [-52, -17, 17, 52] : [-128, -163, 163, 128]).map((deg) => {
     const rad = (deg * Math.PI) / 180;
     return {
       x: `${(Math.cos(rad) * BUBBLE_RADIUS).toFixed(1)}px`,
@@ -476,6 +478,8 @@ export const CornerNav: React.FC<CornerNavProps> = ({
       <MicDualIcon size={24} />
     ) : currentPage === 'writing' ? (
       <PenNibDualIcon size={24} />
+    ) : currentPage === 'collocation' ? (
+      <CollocationDualIcon size={24} />
     ) : (
       <BookDualIcon size={24} />
     );
@@ -567,6 +571,8 @@ export const CornerNav: React.FC<CornerNavProps> = ({
                     <BookDualIcon size={24} />
                   ) : item.page === 'speaking' ? (
                     <MicDualIcon size={24} />
+                  ) : item.page === 'collocation' ? (
+                    <CollocationDualIcon size={24} />
                   ) : (
                     <PenNibDualIcon size={24} />
                   )}
